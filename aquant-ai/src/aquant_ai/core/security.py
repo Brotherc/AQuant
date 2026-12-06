@@ -1,4 +1,5 @@
 import base64
+import hashlib
 import ipaddress
 import os
 from dataclasses import dataclass
@@ -13,6 +14,9 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from aquant_ai.core.config import Settings, get_settings
 
 bearer_scheme = HTTPBearer(auto_error=False)
+INTERNAL_KEY_HEADER = "X-AQuant-Internal-Key"
+INTERNAL_KEY_NAMESPACE = "aquant-internal-runtime:"
+CIPHER_VERSION_PREFIX = "v1:"
 
 
 @dataclass(frozen=True)
@@ -24,7 +28,7 @@ class CurrentUser:
 
 
 class CredentialCipher:
-    """使用 AES-256-GCM 加解密用户的模型 API Key。"""
+    """使用 AES-256-GCM 加解密模型 API Key，与 Java AesUtils 统一采用 v1: 标准 Base64 格式。"""
 
     def __init__(self, plaintext_key: str | None):
         if not plaintext_key:
@@ -35,17 +39,28 @@ class CredentialCipher:
         self._aes = AESGCM(key)
 
     def encrypt(self, plaintext: str) -> str:
-        """使用随机 nonce 加密明文，返回可直接入库的 Base64 文本。"""
+        """使用随机 nonce 加密明文，返回带 v1: 版本前缀的标准 Base64 密文。"""
         nonce = os.urandom(12)
         ciphertext = self._aes.encrypt(nonce, plaintext.encode("utf-8"), None)
-        return base64.urlsafe_b64encode(nonce + ciphertext).decode("ascii")
+        return CIPHER_VERSION_PREFIX + base64.b64encode(nonce + ciphertext).decode("ascii")
 
     def decrypt(self, encrypted: str) -> str:
-        """解密数据库中的 API Key 密文。"""
-        payload = base64.urlsafe_b64decode(encrypted.encode("ascii"))
-        if len(payload) <= 12:
+        """解密并验证带 v1: 版本前缀的 API Key 密文。"""
+        if not encrypted or not encrypted.startswith(CIPHER_VERSION_PREFIX):
+            raise RuntimeError("凭据密文版本不受支持")
+        raw_b64 = encrypted[len(CIPHER_VERSION_PREFIX) :].encode("ascii")
+        payload = base64.b64decode(raw_b64)
+        if len(payload) < 28:
             raise RuntimeError("模型密钥密文格式无效")
         return self._aes.decrypt(payload[:12], payload[12:], None).decode("utf-8")
+
+
+def build_internal_runtime_key(plaintext_key: str | None) -> str:
+    """根据共享凭据主密钥派生服务间内部鉴权摘要，避免在请求头暴露原始主密钥。"""
+    if not plaintext_key:
+        raise RuntimeError("未配置 MODEL_CREDENTIAL_MASTER_KEY")
+    raw = f"{INTERNAL_KEY_NAMESPACE}{plaintext_key}".encode()
+    return hashlib.sha256(raw).hexdigest()
 
 
 def validate_public_https_url(value: str) -> str:
@@ -71,6 +86,13 @@ BearerCredentials = Annotated[
     Depends(bearer_scheme),
 ]
 SettingsDep = Annotated[Settings, Depends(get_settings)]
+
+
+def get_bearer_authorization(credentials: BearerCredentials) -> str:
+    """提取原始 Bearer Authorization 头，用于向 Java 主服务转发用户身份。"""
+    if credentials is None or credentials.scheme.lower() != "bearer":
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="请先登录")
+    return f"Bearer {credentials.credentials}"
 
 
 def get_current_user(credentials: BearerCredentials, settings: SettingsDep) -> CurrentUser:

@@ -1,9 +1,14 @@
 import asyncio
+import base64
 
 import httpx
 import pytest
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 from aquant_ai.core.config import Settings
+from aquant_ai.core.security import INTERNAL_KEY_HEADER, build_internal_runtime_key
+from aquant_ai.model_config.provider_factory import ModelProviderFactory
+from aquant_ai.model_config.schema import ApiMode, ProviderType
 from aquant_ai.portfolio_diagnosis.client import AQuantBackendClient, AQuantBackendError
 
 
@@ -110,4 +115,61 @@ def test_client_retries_a_temporary_backend_failure() -> None:
 
     assert result.portfolio.id == 5
     assert request_count == 2
+    asyncio.run(http_client.aclose())
+
+
+def test_client_fetches_runtime_model_and_factory_builds_run_config() -> None:
+    master_key = "AQuant@2026!ModelCredentialKey#1"
+    nonce = b"\x01" * 12
+    encrypted_bytes = AESGCM(master_key.encode("utf-8")).encrypt(
+        nonce, b"sk-runtime-key", None
+    )
+    java_cipher_text = "v1:" + base64.b64encode(nonce + encrypted_bytes).decode("ascii")
+    expected_internal_key = build_internal_runtime_key(master_key)
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert request.url.path == "/modelConfig/internal/runtime"
+        assert request.url.params["modelId"] == "12"
+        assert request.headers["Authorization"] == "Bearer user-token"
+        assert request.headers[INTERNAL_KEY_HEADER] == expected_internal_key
+        return httpx.Response(
+            200,
+            json={
+                "success": True,
+                "code": 0,
+                "message": None,
+                "data": {
+                    "id": 12,
+                    "providerId": 3,
+                    "providerType": "DEEPSEEK",
+                    "baseUrl": "https://api.deepseek.com",
+                    "apiKeyEncrypted": java_cipher_text,
+                    "modelName": "deepseek-chat",
+                    "apiMode": "CHAT_COMPLETIONS",
+                    "supportsToolCalling": True,
+                    "supportsStructuredOutput": False,
+                    "supportsStreaming": True,
+                    "supportsReasoning": False,
+                },
+            },
+        )
+
+    settings = Settings(
+        aquant_backend_max_retries=0,
+        model_credential_master_key=master_key,
+    )
+    http_client = httpx.AsyncClient(
+        base_url="http://backend.test",
+        transport=httpx.MockTransport(handler),
+    )
+    client = AQuantBackendClient(settings, http_client)
+    factory = ModelProviderFactory(client, settings)
+
+    runtime_model = asyncio.run(factory.create("Bearer user-token", model_id=12))
+
+    assert runtime_model.model_id == 12
+    assert runtime_model.model_name == "deepseek-chat"
+    assert runtime_model.config.provider_type == ProviderType.DEEPSEEK
+    assert runtime_model.config.api_mode == ApiMode.CHAT_COMPLETIONS
+    assert runtime_model.run_config.tracing_disabled is True
     asyncio.run(http_client.aclose())

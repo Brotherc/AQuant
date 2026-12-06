@@ -1,10 +1,13 @@
+from collections.abc import AsyncIterator
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from aquant_ai.core.config import Settings, get_settings
 from aquant_ai.core.database import get_db_session
-from aquant_ai.core.security import CurrentUser, get_current_user
+from aquant_ai.core.security import CurrentUser, get_bearer_authorization, get_current_user
+from aquant_ai.portfolio_diagnosis.client import AQuantBackendClient
 from aquant_ai.portfolio_diagnosis.service import PortfolioDiagnosisService
 from aquant_ai.portfolio_diagnosis.task_schema import (
     DiagnosisActionRequest,
@@ -16,14 +19,30 @@ from aquant_ai.portfolio_diagnosis.task_schema import (
 router = APIRouter(prefix="/portfolioDiagnosis", tags=["portfolioDiagnosis"])
 
 SessionDep = Annotated[AsyncSession, Depends(get_db_session)]
+SettingsDep = Annotated[Settings, Depends(get_settings)]
 CurrentUserDep = Annotated[CurrentUser, Depends(get_current_user)]
+BearerAuthDep = Annotated[str, Depends(get_bearer_authorization)]
 DiagnosisIdQuery = Annotated[int, Query(alias="diagnosisId")]
 PortfolioIdQuery = Annotated[int, Query(alias="portfolioId")]
 
 
-def get_service(session: SessionDep) -> PortfolioDiagnosisService:
+async def get_backend_client(
+    settings: SettingsDep,
+) -> AsyncIterator[AQuantBackendClient]:
+    """按请求创建并自动关闭 Java 主服务客户端。"""
+    async with AQuantBackendClient(settings) as client:
+        yield client
+
+
+BackendClientDep = Annotated[AQuantBackendClient, Depends(get_backend_client)]
+
+
+def get_service(
+    session: SessionDep,
+    backend_client: BackendClientDep,
+) -> PortfolioDiagnosisService:
     """按请求创建会诊服务实例。"""
-    return PortfolioDiagnosisService(session)
+    return PortfolioDiagnosisService(session, backend_client)
 
 
 ServiceDep = Annotated[PortfolioDiagnosisService, Depends(get_service)]
@@ -37,9 +56,10 @@ ServiceDep = Annotated[PortfolioDiagnosisService, Depends(get_service)]
 async def start_diagnosis(
     payload: DiagnosisStartRequest,
     user: CurrentUserDep,
+    authorization: BearerAuthDep,
     service: ServiceDep,
 ) -> DiagnosisDetailResponse:
-    return await service.start(user.user_id, payload)
+    return await service.start(user.user_id, payload, authorization)
 
 
 @router.get("/detail", response_model=DiagnosisDetailResponse)

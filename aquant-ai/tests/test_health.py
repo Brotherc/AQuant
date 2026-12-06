@@ -1,7 +1,6 @@
 from fastapi.testclient import TestClient
 
 from aquant_ai.main import app
-from aquant_ai.model_config.router import router as model_config_router
 
 
 def test_health() -> None:
@@ -17,10 +16,6 @@ def test_health() -> None:
     }
 
 
-def test_model_config_routes_only_use_get_or_post_without_path_parameters() -> None:
-    routes = model_config_router.routes
-
-    assert routes
-    for route in routes:
-        assert "{" not in route.path
-        assert route.methods <= {"GET", "POST"}
+def test_model_config_routes_are_no_longer_exposed_on_ai_service() -> None:
+    paths = {route.path for route in app.routes if hasattr(route, "path")}
+    assert not any(path.startswith("/api/modelConfig") for path in paths)

@@ -2,11 +2,11 @@ from datetime import datetime
 from uuid import uuid4
 
 from fastapi import HTTPException, status
-from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from aquant_ai.model_config.entity import ModelConfig
+from aquant_ai.model_config.provider_factory import RuntimeModelClientProtocol
+from aquant_ai.portfolio_diagnosis.client import AQuantBackendError
 from aquant_ai.portfolio_diagnosis.entity import PortfolioDiagnosis
 from aquant_ai.portfolio_diagnosis.repository import PortfolioDiagnosisRepository
 from aquant_ai.portfolio_diagnosis.task_schema import (
@@ -18,6 +18,7 @@ from aquant_ai.portfolio_diagnosis.task_schema import (
 )
 
 WORKFLOW_VERSION = "portfolio-diagnosis-v1"
+MODEL_NOT_FOUND_CODES = {1000503}
 TERMINAL_STATUSES = {
     DiagnosisStatus.SUCCESS,
     DiagnosisStatus.PARTIAL_SUCCESS,
@@ -48,12 +49,20 @@ ALLOWED_TRANSITIONS = {
 class PortfolioDiagnosisService:
     """管理会诊任务的持久化、用户隔离、幂等和状态流转。"""
 
-    def __init__(self, session: AsyncSession):
+    def __init__(
+        self,
+        session: AsyncSession,
+        backend_client: RuntimeModelClientProtocol,
+    ):
         self.session = session
         self.repository = PortfolioDiagnosisRepository(session)
+        self.backend_client = backend_client
 
     async def start(
-        self, user_id: int, payload: DiagnosisStartRequest
+        self,
+        user_id: int,
+        payload: DiagnosisStartRequest,
+        authorization: str,
     ) -> DiagnosisDetailResponse:
         """创建待执行任务，阶段二不调用模型或启动 Workflow。"""
         request_id = payload.request_id or uuid4().hex
@@ -65,7 +74,7 @@ class PortfolioDiagnosisService:
                 raise HTTPException(status_code=409, detail="请求幂等标识已被其他会诊任务使用")
             return await self._detail_response(existing)
 
-        model_id = await self._resolve_model_id(user_id, payload.model_id)
+        model_id = await self._resolve_model_id(authorization, payload.model_id)
         diagnosis = PortfolioDiagnosis(
             user_id=user_id,
             portfolio_id=payload.portfolio_id,
@@ -150,16 +159,14 @@ class PortfolioDiagnosisService:
         await self.session.refresh(diagnosis)
         return await self._detail_response(diagnosis)
 
-    async def _resolve_model_id(self, user_id: int, model_id: int | None) -> int:
-        statement = select(ModelConfig.id).where(ModelConfig.user_id == user_id)
-        if model_id is None:
-            statement = statement.where(ModelConfig.is_default.is_(True))
-        else:
-            statement = statement.where(ModelConfig.id == model_id)
-        resolved = await self.session.scalar(statement.limit(1))
-        if resolved is None:
-            raise HTTPException(status_code=422, detail="未找到可用于会诊的模型配置")
-        return resolved
+    async def _resolve_model_id(self, authorization: str, model_id: int) -> int:
+        try:
+            runtime_model = await self.backend_client.get_runtime_model(authorization, model_id)
+            return runtime_model.id
+        except AQuantBackendError as exc:
+            if exc.code in MODEL_NOT_FOUND_CODES:
+                raise HTTPException(status_code=422, detail="未找到可用于会诊的模型配置") from exc
+            raise HTTPException(status_code=502, detail=str(exc)) from exc
 
     async def _get_owned(self, user_id: int, diagnosis_id: int) -> PortfolioDiagnosis:
         diagnosis = await self.repository.get_owned(user_id, diagnosis_id)

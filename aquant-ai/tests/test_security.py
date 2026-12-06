@@ -1,15 +1,31 @@
+import hashlib
+
 import pytest
 
-from aquant_ai.core.security import CredentialCipher, validate_public_https_url
+from aquant_ai.core.security import (
+    CredentialCipher,
+    build_internal_runtime_key,
+    validate_public_https_url,
+)
 
 
-def test_credential_cipher_round_trip() -> None:
-    cipher = CredentialCipher("AQuant@2025!ModelCredentialKey#1")
+def test_credential_cipher_uses_v1_standard_base64_and_rejects_unversioned() -> None:
+    cipher = CredentialCipher("AQuant@2026!ModelCredentialKey#1")
 
     encrypted = cipher.encrypt("sk-test-secret")
 
-    assert encrypted != "sk-test-secret"
+    assert encrypted.startswith("v1:")
     assert cipher.decrypt(encrypted) == "sk-test-secret"
+    with pytest.raises(RuntimeError, match="版本不受支持"):
+        cipher.decrypt("unversioned-ciphertext")
+
+
+def test_build_internal_runtime_key_matches_java_sha256_derivation() -> None:
+    master_key = "AQuant@2026!ModelCredentialKey#1"
+    expected = hashlib.sha256(
+        f"aquant-internal-runtime:{master_key}".encode()
+    ).hexdigest()
+    assert build_internal_runtime_key(master_key) == expected
 
 
 @pytest.mark.parametrize(

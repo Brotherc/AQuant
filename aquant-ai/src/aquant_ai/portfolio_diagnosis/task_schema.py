@@ -32,7 +32,7 @@ class DiagnosisStartRequest(BaseModel):
     """创建持仓会诊任务的请求。"""
 
     portfolio_id: int
-    model_id: int | None = None
+    model_id: int
     request_id: str | None = Field(default=None, max_length=64)
 
     @field_validator("request_id")

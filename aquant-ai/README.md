@@ -50,18 +50,18 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 - 健康检查：`http://localhost:8085/api/health`
 - OpenAPI 文档：`http://localhost:8085/docs`
 
-## 模型配置
+## 模型配置与运行凭据
 
-模型配置由 `aquant-ai` 独立保存。启动前至少需要在 `.env` 中配置：
+模型供应商（`ai_model_provider`）与模型配置（`ai_model_config`）两张表已统一由 `aquant-backend`（`a-quant`）维护，`aquant-ai` 在运行时通过内部鉴权接口按需读取用户模型连接配置并在内存中解密 API Key。启动前至少需要在 `.env` 中配置：
 
 ```dotenv
 # 与 aquant-backend 的 jwt.secret 保持一致，用于识别当前登录用户
 AQUANT_JWT_SECRET=replace-with-backend-jwt-secret
 
-# 普通字符串形式的 AES-256 密钥，按 UTF-8 编码后必须正好为 32 字节
-MODEL_CREDENTIAL_MASTER_KEY=AQuant@2025!ModelCredentialKey#1
+# 与 aquant-backend 的 aquant.ai.credential-aes-key 保持一致（UTF-8 编码后恰好 32 字节）
+MODEL_CREDENTIAL_MASTER_KEY=AQuant@2026!ModelCredentialKey#1
 
-# 与 Java 服务连接同一个 MySQL 数据库
+# 与 Java 服务连接同一个 MySQL 数据库（用于持久化会诊任务与角色结果）
 DATABASE_URL=mysql+asyncmy://test:testtest@127.0.0.1:3306/nocobase?charset=utf8mb4
 ```
 
@@ -71,7 +71,7 @@ DATABASE_URL=mysql+asyncmy://test:testtest@127.0.0.1:3306/nocobase?charset=utf8m
 python -c "import secrets,string; chars=string.ascii_letters+string.digits; print(''.join(secrets.choice(chars) for _ in range(32)))"
 ```
 
-主密钥一旦用于加密模型 API Key 就不能随意更换，否则已有密文将无法解密。
+主密钥需在 `aquant-backend` 与 `aquant-ai` 之间保持一致，一旦用于加密模型 API Key 就不能随意更换，否则已有密文将无法解密。
 
 生产环境请通过环境变量替换真实账号和密码，例如：
 
@@ -79,15 +79,8 @@ python -c "import secrets,string; chars=string.ascii_letters+string.digits; prin
 DATABASE_URL=mysql+asyncmy://user:password@127.0.0.1:3306/nocobase?charset=utf8mb4
 ```
 
-服务不会自动创建或修改数据库表，使用模型配置功能前需要手工创建所需表。登录
-AQuant 后，可从右上角用户头像菜单进入“模型配置”，添加供应商、模型、能力标记并测试连接。
-API Key 使用 AES-GCM 加密保存，接口只返回末四位提示，不回显明文。
-
-前端开发环境通过 `/ai-api` 代理访问 `http://localhost:8085/api`，因此使用模型配置页面时
-需要同时启动 `aquant-backend`、`aquant-ai` 和 `aquant-frontend`。
-
-生产环境需要由网关或 Nginx 将浏览器的 `/ai-api/*` 请求转发到 `aquant-ai:8085/api/*`。
-模型配置相关表结构发生变化时，需要配套执行手工 DDL。
+登录 AQuant 后，可从右上角用户头像菜单进入“模型配置”，直接通过 `aquant-backend`（`/api/modelConfig/*`）添加供应商、拉取可用模型、测试连通性并设置默认主模型，日常模型管理无需依赖 `aquant-ai` 启动。
+前端访问持仓会诊等 AI 编排能力时，开发环境通过 `/ai-api` 代理访问 `http://localhost:8085/api`，生产环境由网关或 Nginx 将 `/ai-api/*` 转发到 `aquant-ai:8085/api/*`。
 
 ## 质量检查
 
@@ -105,7 +98,7 @@ src/aquant_ai/
 ├── clients/      # Java 后端及外部服务客户端
 ├── core/         # 配置和基础设施
 ├── health/       # 健康检查业务
-├── model_config/ # 模型配置业务的路由、服务、实体、Schema 和运行时工厂
+├── model_config/ # 运行时模型连接契约与 OpenAI Agents SDK 运行配置工厂
 ├── portfolio_diagnosis/ # 持仓会诊的数据契约、任务状态机、持久化和接口
 ├── workflows/    # 固定 AI Workflow
 └── main.py       # 应用入口
