@@ -104,14 +104,21 @@ class PortfolioBrokerSyncServiceTest {
     }
 
     @Test
-    void rejectsEmptyTradesFromChannel() {
+    void syncsPositionsEvenWhenTradesAreEmpty() {
         when(accountRepository.findByIdAndUserIdAndDeletedFalse(1L, 9L))
                 .thenReturn(Optional.of(account("EASYTRADER")));
         when(easytraderProvider.fetchTrades()).thenReturn(List.of());
+        BrokerPositionSnapshotVO snapshot = new BrokerPositionSnapshotVO();
+        snapshot.setChannel("EASYTRADER");
+        when(easytraderProvider.fetchPositions()).thenReturn(snapshot);
 
-        assertThatThrownBy(() -> service().syncTrades(1L, 9L))
-                .isInstanceOf(BusinessException.class)
-                .hasMessageContaining("未返回任何成交");
+        PortfolioImportResultVO result = service().syncTrades(1L, 9L);
+
+        assertThat(result.getTotalCount()).isZero();
+        assertThat(result.getSuccessCount()).isZero();
+        verify(portfolioService, org.mockito.Mockito.never()).saveTrades(any());
+        verify(portfolioService).replacePositionsFromBroker(1L, 9L, snapshot);
+        verify(portfolioService).saveBrokerSnapshot(1L, snapshot);
     }
 
     @Test

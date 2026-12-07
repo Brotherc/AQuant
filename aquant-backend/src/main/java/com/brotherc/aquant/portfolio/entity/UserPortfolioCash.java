@@ -30,6 +30,9 @@ public class UserPortfolioCash {
     @Column(name = "available_balance", precision = 24, scale = 4)
     private BigDecimal availableBalance;
 
+    @Column(name = "withdrawable_balance", precision = 24, scale = 4)
+    private BigDecimal withdrawableBalance;
+
     @Column(name = "frozen_balance", precision = 24, scale = 4)
     private BigDecimal frozenBalance;
 

@@ -13,11 +13,16 @@ public class PortfolioOverviewVO {
     private String portfolioName;
     private String baseCurrency;
     private BigDecimal cashAmount;
+    private BigDecimal availableCash;
+    private BigDecimal withdrawableCash;
+    private BigDecimal frozenCash;
     private BigDecimal marketValue;
     private BigDecimal totalAsset;
     private BigDecimal costAmount;
     private BigDecimal unrealizedProfit;
     private BigDecimal unrealizedProfitRate;
+    private BigDecimal dayIncome;
+    private BigDecimal dayIncomeRate;
     private Integer positionCount;
     private Integer unpricedAssetCount;
     private Integer unsupportedCurrencyCount;

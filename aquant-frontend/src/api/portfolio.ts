@@ -171,7 +171,7 @@ export const syncBrokerTrades = async (accountId: number): Promise<TradeImportRe
   const res = await request.post<ResponseDTO<TradeImportResult>>(
     `/portfolio/account/${accountId}/sync/trades`
   );
-  return res.data?.data;
+  return unwrapResponse(res);
 };
 
 /** 查询最近一次同步的券商持仓快照（持久化数据，Cookie 失效后仍可展示） */
@@ -229,13 +229,15 @@ export const getCashList = async (portfolioId: number, accountId?: number): Prom
 
 /** 更新现金余额，并将界面兼容字段转换为后端字段。 */
 export const saveCash = async (data: CashSaveReq): Promise<void> => {
-  await request.post<ResponseDTO<void>>('/portfolio/cash/save', {
+  const res = await request.post<ResponseDTO<void>>('/portfolio/cash/save', {
     accountId: data.accountId,
     currency: data.currency,
     totalBalance: data.totalBalance ?? data.balance,
     availableBalance: data.availableBalance,
+    withdrawableBalance: data.withdrawableBalance,
     frozenBalance: data.frozenBalance ?? data.frozenAmount
   });
+  unwrapResponse(res);
 };
 export const updateCashBalance = (_portfolioId: number, data: CashSaveReq) => {
   return saveCash(data);

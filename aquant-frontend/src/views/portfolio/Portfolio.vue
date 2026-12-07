@@ -6,11 +6,13 @@
       :has-trade="trades.length > 0 || !!tradeTotal"
       @step-click="handleStepClick"
       @cta-click="handleCtaClick"
+      @import-click="handleStepImportClick"
+      @sync-click="handleStepSyncClick"
     />
 
     <!-- 2. 二级导航 Tab 与筛选选择器栏 -->
     <div class="portfolio-nav-tabs-bar">
-      <div v-show="!activeSourceMeta.view" class="portfolio-nav-tabs">
+      <div class="portfolio-nav-tabs">
         <button
           v-for="tab in navTabs"
           :key="tab.key"
@@ -53,7 +55,7 @@
           </a-select>
         </div>
 
-        <div class="filter-select-group">
+        <div v-if="activeTabKey === 'overview'" class="filter-select-group">
           <span class="select-label">券商账户</span>
           <a-select
             v-model:value="selectedAccountId"
@@ -72,141 +74,85 @@
           </a-select>
         </div>
 
-        <div class="filter-select-group">
-          <a-button
-            type="primary"
-            ghost
-            size="small"
-            :loading="brokerSyncing"
-            :disabled="!selectedAccountId"
-            title="按选中账户的同步方式（网页交易/客户端）拉取最近成交并刷新持仓与收益"
-            @click="handleBrokerSync"
+        <div v-if="activeTabKey === 'overview' || activeTabKey === 'trades'" class="filter-select-group">
+          <button
+            type="button"
+            class="sync-position-btn"
+            :class="{ 'is-loading': brokerSyncing }"
+            :disabled="!canSyncSelectedAccount || brokerSyncing"
+            :title="syncButtonTitle"
+            @click="() => handleBrokerSync()"
           >
-            <template #icon><sync-outlined /></template>
-            同步持仓
-          </a-button>
-        </div>
-        <div class="filter-select-group" v-if="activeSourceMeta.view">
-          <a-button size="small" title="新增/管理投资组合与券商账户（本地数据）" @click="goToLocalTab('account')">
-            组合与账户管理
-          </a-button>
+            <sync-outlined :spin="brokerSyncing" class="sync-btn-icon" />
+            <span>{{ brokerSyncing ? '同步中...' : '同步持仓' }}</span>
+          </button>
         </div>
       </div>
     </div>
 
-    <!-- 4. 页面由「券商账户」所属券商决定：有专属视图的券商动态加载其页面，
-         其余（未选账户/手动导入券商）沿用本地计算页签 -->
-    <component
-      v-if="activeSourceMeta.view"
-      :is="activeSourceMeta.view"
-      :selected-account-id="selectedAccountId"
-    />
-    <div v-else class="tab-content-container">
+    <!-- 3. 持仓页签内容区域 -->
+    <div class="tab-content-container">
       <!-- Tab 1: 总览 -->
       <div v-show="activeTabKey === 'overview'" class="tab-pane-overview">
-        <a-row :gutter="[16, 16]">
-          <!-- 左侧主区域 (17/24) -->
-          <a-col :xs="24" :lg="17">
-            <!-- 6 张指标卡片 -->
-            <PortfolioSummary
-              :summary="summary"
-              :loading="summaryLoading"
-            />
+        <!-- 6 张指标卡片 -->
+        <PortfolioSummary
+          :summary="summary"
+          :loading="summaryLoading"
+        />
 
-            <!-- 持仓明细表格 -->
-            <PositionTable
-              :positions="positions"
-              :accounts="accounts"
-              :loading="positionLoading"
-              @quick-trade="handleQuickTrade"
-            />
-          </a-col>
+        <!-- 持仓明细表格 -->
+        <PositionTable
+          :positions="positions"
+          :accounts="accounts"
+          :loading="positionLoading"
+          @quick-trade="handleQuickTrade"
+        />
 
-          <!-- 右侧侧边栏 (7/24) -->
-          <a-col :xs="24" :lg="7">
-            <div class="overview-side-charts">
-              <!-- 资产配置 -->
-              <AssetAllocationPie
-                :summary="summary"
-                :loading="summaryLoading"
-              />
-
-              <!-- 资产走势 -->
-              <AssetHistoryChart
-                :snapshots="snapshots"
-                :loading="snapshotLoading"
-                :selected-account-id="selectedAccountId"
-              />
-            </div>
-          </a-col>
-        </a-row>
+        <!-- 资产走势 -->
+        <div class="overview-history-section">
+          <AssetHistoryChart
+            :snapshots="snapshots"
+            :loading="snapshotLoading"
+            :selected-account-id="selectedAccountId"
+          />
+        </div>
       </div>
 
       <!-- Tab 2: 交易流水 -->
       <div v-show="activeTabKey === 'trades'" class="tab-pane-trades">
-        <a-row :gutter="[16, 16]">
-          <!-- 左侧主区域 (17/24) -->
-          <a-col :xs="24" :lg="17">
-            <!-- 5 张流水统计卡片 -->
-            <TradeSummaryCards
-              :trades="trades"
-              :total-trades-count="tradeTotal"
-              :last-import-time="latestBatchTime"
-            />
+        <!-- 5 张流水统计卡片 -->
+        <TradeSummaryCards
+          :trades="trades"
+          :total-trades-count="tradeTotal"
+          :last-import-time="latestBatchTime"
+          :last-import-source="latestBatchSource"
+        />
 
-            <!-- 流水表格卡片 -->
-            <TradeTable
-              :trades="trades"
-              :accounts="accounts"
-              :loading="tradeLoading"
-              :total="tradeTotal"
-              :current="tradePage"
-              :page-size="tradePageSize"
-              @change-page="handleTradePageChange"
-              @open-trade-modal="openTradeModal"
-              @edit-trade="handleEditTrade"
-              @refresh="handleTradeRefresh"
-            />
-          </a-col>
-
-          <!-- 右侧侧边栏 (7/24) -->
-          <a-col :xs="24" :lg="7">
-            <TradeSideActions
-              :batches="importBatches"
-              @view-all-batches="activeTabKey = 'import'"
-              @open-trade-modal="openTradeModal"
-              @go-to-import="activeTabKey = 'import'"
-              @download-template="handleDownloadTemplate"
-              @show-help="activeTabKey = 'import'"
-            />
-          </a-col>
-        </a-row>
+        <!-- 流水表格卡片 -->
+        <TradeTable
+          :trades="trades"
+          :accounts="accounts"
+          :loading="tradeLoading"
+          :total="tradeTotal"
+          :current="tradePage"
+          :page-size="tradePageSize"
+          @change-page="handleTradePageChange"
+          @open-trade-modal="openTradeModal"
+          @edit-trade="handleEditTrade"
+          @refresh="handleTradeRefresh"
+        />
       </div>
 
       <!-- Tab 3: 账户与资金 -->
       <div v-show="activeTabKey === 'account'" class="tab-pane-account">
-        <a-row :gutter="[16, 16]">
-          <!-- 左侧券商账户管理 (14/24) -->
-          <a-col :xs="24" :lg="14">
-            <AccountManager
-              :current-portfolio-id="currentPortfolioId"
-              :accounts="accounts"
-              :loading="accountLoading"
-              @refresh="handleAccountManagerRefresh"
-            />
-          </a-col>
-
-          <!-- 右侧现金管理 (10/24) -->
-          <a-col :xs="24" :lg="10">
-            <CashManager
-              :portfolio-id="currentPortfolioId"
-              :cash-list="cashList"
-              :accounts="accounts"
-              :loading="cashLoading"
-              @refresh="loadCashData"
-            />
-          </a-col>
-        </a-row>
+        <AccountManager
+          :current-portfolio-id="currentPortfolioId"
+          :base-currency="currentPortfolioBaseCurrency"
+          :accounts="accounts"
+          :cash-list="cashList"
+          :loading="accountLoading || cashLoading"
+          @refresh="handleAccountManagerRefresh"
+        />
       </div>
 
       <!-- Tab 4: 数据导入 -->
@@ -300,17 +246,13 @@ import PortfolioStepBanner from './components/PortfolioStepBanner.vue';
 import PortfolioSummary from './components/PortfolioSummary.vue';
 import PositionTable from './components/PositionTable.vue';
 import AssetHistoryChart from './components/AssetHistoryChart.vue';
-import AssetAllocationPie from './components/AssetAllocationPie.vue';
 
 import TradeSummaryCards from './components/TradeSummaryCards.vue';
 import TradeTable from './components/TradeTable.vue';
-import TradeSideActions from './components/TradeSideActions.vue';
 
 import AccountManager from './components/AccountManager.vue';
-import CashManager from './components/CashManager.vue';
 
 import ImportUploadSection from './components/ImportUploadSection.vue';
-import { LOCAL_SOURCE, findSourceMeta, findSourceByBrokerCode, type PortfolioDataSource } from './sources/registry';
 import ImportBatchTable from './components/ImportBatchTable.vue';
 
 import PositionInitModal from './components/PositionInitModal.vue';
@@ -341,30 +283,30 @@ const openPortfolioManageModal = () => {
   portfolioManageVisible.value = true;
 };
 
-// 数据源驱动：不同券商指标不同，切换数据源即动态加载其专属页面（见 ./sources/registry.ts）。
-// 默认跟随选中账户所属券商（组合加载/切换账户时自动切换）；也可手动切回本地计算口径
-const dataSource = ref<PortfolioDataSource>('LOCAL');
+const currentPortfolioBaseCurrency = computed(
+  () => portfolioList.value.find((p) => p.id === currentPortfolioId.value)?.baseCurrency || 'CNY'
+);
 
-/** 组合内账户所属的券商数据源（去重） */
-const availableBrokerSources = computed(() => {
-  const seen = new Map<string, ReturnType<typeof findSourceMeta>>();
-  for (const acc of accounts.value) {
-    const meta = findSourceByBrokerCode(acc.brokerCode);
-    if (meta?.view && !seen.has(meta.key)) {
-      seen.set(meta.key, meta);
-    }
-  }
-  return [...seen.values()];
-});
+const activeSyncAccountId = computed(() =>
+  activeTabKey.value === 'trades' ? tradeQueryParams.value.accountId : selectedAccountId.value
+);
 
-// dataSource 是唯一权威：显式选择券商源即加载该源视图，选「本地计算」即回到本地页签。
-// 账户只是建议——切换券商账户时由 handleAccountChange 自动更新 dataSource，但绝不覆盖手动选择
-const activeSourceMeta = computed(() => {
-  if (dataSource.value !== 'LOCAL') {
-    const meta = availableBrokerSources.value.find((source) => source.key === dataSource.value);
-    if (meta) return meta;
+const selectedAccount = computed(() =>
+  accounts.value.find((item) => item.id === activeSyncAccountId.value)
+);
+
+const canSyncSelectedAccount = computed(() =>
+  Boolean(selectedAccount.value && selectedAccount.value.syncMode !== 'MANUAL')
+);
+
+const syncButtonTitle = computed(() => {
+  if (!activeSyncAccountId.value) {
+    return '请先选择要同步的券商账户';
   }
-  return LOCAL_SOURCE;
+  if (selectedAccount.value?.syncMode === 'MANUAL') {
+    return '当前账户为手动导入模式，请在「数据导入」页上传交割单';
+  }
+  return '按选中账户的同步方式（网页交易/客户端）拉取当日成交并刷新最新持仓与资金';
 });
 
 const navTabs = [
@@ -410,12 +352,16 @@ const quickTradeInitialData = ref<{
   tradeType?: TradeType;
 } | undefined>(undefined);
 
+const latestBatch = computed(() =>
+  importBatches.value && importBatches.value.length > 0 ? importBatches.value[0] : undefined
+);
+
 const latestBatchTime = computed(() => {
-  if (importBatches.value && importBatches.value.length > 0 && importBatches.value[0]) {
-    const first = importBatches.value[0];
-    return first.createdAt || first.createTime || '-';
-  }
-  return '-';
+  return latestBatch.value?.createdAt || latestBatch.value?.createTime || '-';
+});
+
+const latestBatchSource = computed(() => {
+  return latestBatch.value?.source || '';
 });
 
 // 加载投资组合列表
@@ -449,7 +395,6 @@ const loadAccounts = async () => {
     accounts.value = accList || [];
     if (selectedAccountId.value && !accounts.value.some((a) => a.id === selectedAccountId.value)) {
       selectedAccountId.value = undefined;
-      dataSource.value = 'LOCAL';
     }
   } catch (err: any) {
     message.error(err?.message || '获取券商账户失败');
@@ -490,7 +435,7 @@ const loadTradeData = async () => {
   try {
     const query: TradePageQuery = {
       ...tradeQueryParams.value,
-      accountId: selectedAccountId.value || tradeQueryParams.value.accountId,
+      accountId: tradeQueryParams.value.accountId,
       page: tradePage.value - 1,
       size: tradePageSize.value
     };
@@ -534,19 +479,12 @@ const loadImportBatches = async () => {
 
 const handlePortfolioChange = async () => {
   selectedAccountId.value = undefined;
-  dataSource.value = 'LOCAL';
   await loadAccounts();
   await loadActiveTabData();
 };
 
 const handleAccountChange = () => {
-  // 切换券商账户时数据源自动跟随该账户所属券商
-  const account = accounts.value.find((item) => item.id === selectedAccountId.value);
-  const matched = findSourceByBrokerCode(account?.brokerCode);
-  dataSource.value = matched?.key ?? 'LOCAL';
-  if (!activeSourceMeta.value.view) {
-    void loadActiveTabData();
-  }
+  void loadActiveTabData();
 };
 
 // 每个页签只加载自身可见区域依赖的数据，避免进入页面时请求所有接口。
@@ -571,10 +509,7 @@ watch(activeTabKey, (newTab) => {
   }
 });
 
-/** 跳转到本地口径的某个页签。本地页签（总览/交易/账户/导入）只在「本地计算」源下渲染，
- *  若当前处于券商数据源视图，需先切回本地来源，否则导航无效果 */
 const goToLocalTab = (tabKey: 'overview' | 'trades' | 'account' | 'import') => {
-  dataSource.value = 'LOCAL';
   activeTabKey.value = tabKey;
 };
 
@@ -648,12 +583,20 @@ const handleInitSuccess = () => {
   void loadActiveTabData();
 };
 
+const handleStepImportClick = () => {
+  goToLocalTab('import');
+};
+
+const handleStepSyncClick = () => {
+  goToLocalTab('trades');
+};
+
 // 手动同步：按选中账户的同步方式（EM_WEB/EASYTRADER）拉取最近成交，联动刷新持仓与收益
 const brokerSyncing = ref(false);
 const handleBrokerSync = async () => {
-  const accountId = selectedAccountId.value;
+  const accountId = activeSyncAccountId.value;
   if (!accountId) {
-    message.warning('请先在券商账户下拉中选择一个账户');
+    message.warning('请先选择一个券商账户');
     return;
   }
   const account = accounts.value.find((acc) => acc.id === accountId);
@@ -664,13 +607,19 @@ const handleBrokerSync = async () => {
   brokerSyncing.value = true;
   try {
     const result = await syncBrokerTrades(accountId);
-    message.success(
-      `同步完成！总计 ${result?.totalCount || 0} 笔，成功 ${result?.successCount || 0} 笔，跳过重复 ${result?.skipCount || 0} 笔`
-    );
+    if (result && result.totalCount > 0) {
+      message.success(
+        `同步完成！成交新增 ${result.successCount || 0} 笔（跳过重复 ${result.skipCount || 0} 笔），持仓与资金已刷新`
+      );
+    } else {
+      message.success('持仓与资金已同步（当日无新成交）');
+    }
     await loadOverviewData();
     await loadActiveTabData();
   } catch (err: any) {
-    message.error(err?.message || '同步失败，请确认交易 Cookie / 客户端服务是否就绪');
+    if (!err?.handled) {
+      message.error(err?.message || '同步失败，请确认交易 Cookie / 客户端服务是否就绪');
+    }
   } finally {
     brokerSyncing.value = false;
   }
@@ -725,7 +674,7 @@ const handleDownloadTemplate = async () => {
 };
 
 const handleViewBatch = (batch: PortfolioImportBatchVO) => {
-  const isTradeTabActive = activeTabKey.value === 'trades' && !activeSourceMeta.value.view;
+  const isTradeTabActive = activeTabKey.value === 'trades';
   tradeQueryParams.value = {
     accountId: batch.accountId
   };
@@ -866,14 +815,58 @@ const handleBrokerSyncStarted = () => {
   min-width: 170px;
 }
 
+.sync-position-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.sync-position-btn:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.sync-position-btn:active:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.sync-position-btn:disabled {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.sync-position-btn.is-loading {
+  color: #334155;
+  border-color: #cbd5e1;
+  cursor: wait;
+}
+
+.sync-btn-icon {
+  font-size: 13px;
+}
+
 .tab-content-container {
   min-height: 500px;
 }
 
-.overview-side-charts {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.overview-history-section {
+  margin-top: 16px;
 }
 
 .portfolio-dropdown-divider {

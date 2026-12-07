@@ -1,96 +1,113 @@
 <template>
   <div class="portfolio-summary-cards">
-    <a-row :gutter="[14, 14]">
+    <div class="summary-grid">
       <!-- 1. 总资产 -->
-      <a-col :xs="24" :sm="12" :md="8" :lg="4">
-        <div class="summary-metric-card">
-          <div class="card-label">总资产 ({{ summary?.baseCurrency || 'CNY' }})</div>
-          <div class="card-value main-value">
-            <a-spin :spinning="loading" size="small">
-              {{ formatMoney(summary?.totalAsset) }}
-            </a-spin>
-          </div>
-          <div class="card-sub-info">
-            <span>市值 + 现金</span>
-          </div>
+      <div class="summary-metric-card">
+        <div class="card-label">总资产 ({{ summary?.baseCurrency || 'CNY' }})</div>
+        <div class="card-value main-value">
+          <a-spin :spinning="loading" size="small">
+            {{ formatMoney(summary?.totalAsset) }}
+          </a-spin>
         </div>
-      </a-col>
+        <div class="card-sub-info">
+          <span>市值 + 现金</span>
+        </div>
+      </div>
 
       <!-- 2. 证券总市值 -->
-      <a-col :xs="24" :sm="12" :md="8" :lg="4">
-        <div class="summary-metric-card">
-          <div class="card-label">证券总市值</div>
-          <div class="card-value">
-            <a-spin :spinning="loading" size="small">
-              {{ formatMoney(summary?.marketValue) }}
-            </a-spin>
-          </div>
-          <div class="card-sub-info">
-            <span>占比 {{ calcAssetRatio(summary?.marketValue, summary?.totalAsset) }}</span>
-          </div>
+      <div class="summary-metric-card">
+        <div class="card-label">证券总市值</div>
+        <div class="card-value">
+          <a-spin :spinning="loading" size="small">
+            {{ formatMoney(summary?.marketValue) }}
+          </a-spin>
         </div>
-      </a-col>
+        <div class="card-sub-info">
+          <span>占比 {{ calcAssetRatio(summary?.marketValue, summary?.totalAsset) }}</span>
+        </div>
+      </div>
 
-      <!-- 3. 现金余额 -->
-      <a-col :xs="24" :sm="12" :md="8" :lg="4">
-        <div class="summary-metric-card">
-          <div class="card-label">现金余额</div>
-          <div class="card-value">
-            <a-spin :spinning="loading" size="small">
-              {{ formatMoney(summary?.cashAmount) }}
-            </a-spin>
-          </div>
-          <div class="card-sub-info">
-            <span>占比 {{ calcAssetRatio(summary?.cashAmount, summary?.totalAsset) }}</span>
-          </div>
+      <!-- 3. 持仓成本 -->
+      <div class="summary-metric-card">
+        <div class="card-label">持仓成本</div>
+        <div class="card-value">
+          <a-spin :spinning="loading" size="small">
+            {{ formatMoney(summary?.costAmount) }}
+          </a-spin>
         </div>
-      </a-col>
+        <div class="card-sub-info">
+          <span>持仓标的 {{ summary?.positionCount ?? (summary?.positions?.length || 0) }} 只</span>
+        </div>
+      </div>
 
-      <!-- 4. 持仓成本 -->
-      <a-col :xs="24" :sm="12" :md="8" :lg="4">
-        <div class="summary-metric-card">
-          <div class="card-label">持仓成本</div>
-          <div class="card-value">
-            <a-spin :spinning="loading" size="small">
-              {{ formatMoney(summary?.costAmount) }}
-            </a-spin>
-          </div>
-          <div class="card-sub-info">
-            <span>持仓标的 {{ summary?.positionCount ?? (summary?.positions?.length || 0) }} 只</span>
-          </div>
+      <!-- 4. 持仓浮动盈亏 -->
+      <div class="summary-metric-card">
+        <div class="card-label">持仓浮动盈亏</div>
+        <div class="card-value" :class="getProfitClass(summary?.unrealizedProfit)">
+          <a-spin :spinning="loading" size="small">
+            {{ formatSignedMoney(summary?.unrealizedProfit) }}
+          </a-spin>
         </div>
-      </a-col>
+        <div class="card-sub-info">
+          <span>收益率 <span :class="getProfitClass(summary?.unrealizedProfitRate)">{{ formatSignedRate(summary?.unrealizedProfitRate) }}</span></span>
+        </div>
+      </div>
 
-      <!-- 5. 持仓浮动盈亏 -->
-      <a-col :xs="24" :sm="12" :md="8" :lg="4">
-        <div class="summary-metric-card">
-          <div class="card-label">持仓浮动盈亏</div>
-          <div class="card-value" :class="getProfitClass(summary?.unrealizedProfit)">
-            <a-spin :spinning="loading" size="small">
-              {{ formatSignedMoney(summary?.unrealizedProfit) }}
-            </a-spin>
-          </div>
-          <div class="card-sub-info">
-            <span>盈亏金额</span>
-          </div>
+      <!-- 5. 当日盈亏 -->
+      <div class="summary-metric-card">
+        <div class="card-label">当日盈亏</div>
+        <div class="card-value" :class="getProfitClass(summary?.dayIncome)">
+          <a-spin :spinning="loading" size="small">
+            {{ formatOptionalSignedMoney(summary?.dayIncome) }}
+          </a-spin>
         </div>
-      </a-col>
+        <div class="card-sub-info">
+          <span v-if="summary?.dayIncomeRate !== null && summary?.dayIncomeRate !== undefined">
+            当日比例 <span :class="getProfitClass(summary?.dayIncomeRate)">{{ formatSignedRate(summary?.dayIncomeRate) }}</span>
+          </span>
+          <span v-else>今日盈亏变动</span>
+        </div>
+      </div>
 
-      <!-- 6. 浮动收益率 -->
-      <a-col :xs="24" :sm="12" :md="8" :lg="4">
-        <div class="summary-metric-card">
-          <div class="card-label">浮动收益率</div>
-          <div class="card-value" :class="getProfitClass(summary?.unrealizedProfitRate)">
-            <a-spin :spinning="loading" size="small">
-              {{ formatSignedRate(summary?.unrealizedProfitRate) }}
-            </a-spin>
-          </div>
-          <div class="card-sub-info">
-            <span>成本收益比</span>
-          </div>
+      <!-- 6. 可用资金 -->
+      <div class="summary-metric-card">
+        <div class="card-label">可用资金</div>
+        <div class="card-value">
+          <a-spin :spinning="loading" size="small">
+            {{ formatMoney(summary?.availableCash) }}
+          </a-spin>
         </div>
-      </a-col>
-    </a-row>
+        <div class="card-sub-info">
+          <span>可用于买入</span>
+        </div>
+      </div>
+
+      <!-- 7. 可取资金 -->
+      <div class="summary-metric-card">
+        <div class="card-label">可取资金</div>
+        <div class="card-value">
+          <a-spin :spinning="loading" size="small">
+            {{ formatMoney(summary?.withdrawableCash) }}
+          </a-spin>
+        </div>
+        <div class="card-sub-info">
+          <span>可转出银行卡</span>
+        </div>
+      </div>
+
+      <!-- 8. 冻结资金 -->
+      <div class="summary-metric-card">
+        <div class="card-label">冻结资金</div>
+        <div class="card-value">
+          <a-spin :spinning="loading" size="small">
+            {{ formatMoney(summary?.frozenCash) }}
+          </a-spin>
+        </div>
+        <div class="card-sub-info">
+          <span>挂单 / 在途冻结</span>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -112,6 +129,12 @@ const formatMoney = (val?: number | null): string => {
 
 const formatSignedMoney = (val?: number | null): string => {
   if (val === undefined || val === null || isNaN(val)) return '0.00';
+  const prefix = val > 0 ? '+' : '';
+  return prefix + formatMoney(val);
+};
+
+const formatOptionalSignedMoney = (val?: number | null): string => {
+  if (val === undefined || val === null || isNaN(val)) return '--';
   const prefix = val > 0 ? '+' : '';
   return prefix + formatMoney(val);
 };
@@ -138,13 +161,19 @@ const calcAssetRatio = (part?: number | null, total?: number | null): string => 
   margin-bottom: 16px;
 }
 
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 10px;
+}
+
 .summary-metric-card {
   background: #ffffff;
   border-radius: 10px;
-  padding: 16px 18px;
+  padding: 14px 12px;
   border: 1px solid #f1f5f9;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
-  min-height: 106px;
+  min-height: 94px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -157,22 +186,28 @@ const calcAssetRatio = (part?: number | null, total?: number | null): string => 
 }
 
 .card-label {
-  font-size: 13px;
+  font-size: 12px;
   color: #64748b;
   font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .card-value {
   font-family: 'DIN Alternate', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 22px;
+  font-size: clamp(15px, 1.25vw, 20px);
   font-weight: 700;
   color: #0f172a;
-  line-height: 1.2;
+  line-height: 1.25;
   margin: 4px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .main-value {
-  font-size: 24px;
+  font-size: clamp(16px, 1.35vw, 22px);
 }
 
 .text-up {
@@ -188,7 +223,22 @@ const calcAssetRatio = (part?: number | null, total?: number | null): string => 
 }
 
 .card-sub-info {
-  font-size: 12px;
+  font-size: 11px;
   color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 1280px) {
+  .summary-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 </style>

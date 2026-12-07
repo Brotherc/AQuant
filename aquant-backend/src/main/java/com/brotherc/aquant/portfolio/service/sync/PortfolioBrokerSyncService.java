@@ -107,28 +107,24 @@ public class PortfolioBrokerSyncService {
         }
     }
 
-    /** 单账户同步核心：按 syncMode 路由渠道，拉取成交与持仓快照落库 */
+    /** 单账户同步核心：按 syncMode 路由渠道，拉取成交（无成交跳过）并刷新持仓与资金快照落库 */
     private PortfolioImportResultVO syncAccount(UserBrokerAccount account) {
         PortfolioBrokerSyncProvider provider = route(account.getSyncMode());
         List<PortfolioTradeSaveReqVO> trades = provider.fetchTrades();
-        if (trades.isEmpty()) {
-            throw new BusinessException(ExceptionEnum.SYS_CHECK_ERROR,
-                    provider.channel() + " 渠道未返回任何成交（当日无交易或客户端/会话未就绪）");
+        PortfolioImportResultVO result;
+        if (trades == null || trades.isEmpty()) {
+            result = new PortfolioImportResultVO(null, 0, 0, 0);
+        } else {
+            PortfolioTradeBatchReqVO request = new PortfolioTradeBatchReqVO();
+            request.setAccountId(account.getId());
+            request.setSource(provider.channel());
+            request.setTrades(trades);
+            result = portfolioService.saveTrades(request);
         }
-        PortfolioTradeBatchReqVO request = new PortfolioTradeBatchReqVO();
-        request.setAccountId(account.getId());
-        request.setSource(provider.channel());
-        request.setTrades(trades);
-        PortfolioImportResultVO result = portfolioService.saveTrades(request);
-        // 券商渠道持仓以接口快照为准（成交流水只有增量，反推会把历史持仓算丢）；
-        // 快照失败不影响成交入库，持仓维持原值，下次同步重试
-        try {
-            BrokerPositionSnapshotVO snapshot = provider.fetchPositions();
-            portfolioService.replacePositionsFromBroker(account.getId(), account.getUserId(), snapshot);
-        } catch (RuntimeException exception) {
-            log.warn("券商持仓快照同步失败（成交已入库）：accountId={}, 原因={}",
-                    account.getId(), exception.getMessage());
-        }
+        // 券商渠道持仓以接口快照为准（成交流水只有增量，无成交时同样需要刷新最新持仓、资金与盈亏）
+        BrokerPositionSnapshotVO snapshot = provider.fetchPositions();
+        portfolioService.replacePositionsFromBroker(account.getId(), account.getUserId(), snapshot);
+        portfolioService.saveBrokerSnapshot(account.getId(), snapshot);
         return result;
     }
 

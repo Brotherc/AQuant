@@ -23,6 +23,9 @@ public class PortfolioCashSaveReqVO {
     @DecimalMin(value = "0", message = "可用余额不能小于0")
     private BigDecimal availableBalance;
 
+    @DecimalMin(value = "0", message = "可取余额不能小于0")
+    private BigDecimal withdrawableBalance;
+
     @DecimalMin(value = "0", message = "冻结余额不能小于0")
     private BigDecimal frozenBalance;
 }

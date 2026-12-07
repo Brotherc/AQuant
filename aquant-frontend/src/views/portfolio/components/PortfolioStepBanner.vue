@@ -2,7 +2,59 @@
   <div class="step-guide-banner">
     <div class="steps-wrapper">
       <template v-for="(step, index) in steps" :key="step.number">
+        <a-dropdown v-if="step.number === 2" :trigger="['click']" placement="bottomLeft">
+          <div
+            class="step-item"
+            :class="{
+              'is-completed': step.status === 'completed',
+              'is-current': step.status === 'current',
+              'is-pending': step.status === 'pending'
+            }"
+          >
+            <div class="step-icon-wrap">
+              <div v-if="step.status === 'completed'" class="step-icon step-icon-completed">
+                <svg viewBox="0 0 1024 1024" width="14" height="14">
+                  <path
+                    d="M912 190h-69.9c-9.8 0-19.1 4.5-25.1 12.2L404.7 724.5 207 474a32 32 0 0 0-25.1-12.2H112c-6.7 0-10.4 7.7-6.3 12.9l273.9 347c12.8 16.2 37.4 16.2 50.3 0l488.4-618.8c4.1-5.1.4-12.9-6.3-12.9z"
+                    fill="#ffffff"
+                  />
+                </svg>
+              </div>
+              <div v-else-if="step.status === 'current'" class="step-icon step-icon-current">
+                {{ step.number }}
+              </div>
+              <div v-else class="step-icon step-icon-pending">
+                {{ step.number }}
+              </div>
+            </div>
+            <div class="step-info">
+              <div class="step-title">
+                <span>{{ step.number }}. {{ step.title }}</span>
+                <down-outlined class="step-dropdown-arrow" />
+              </div>
+              <div class="step-desc">{{ step.desc }}</div>
+            </div>
+          </div>
+
+          <template #overlay>
+            <a-menu class="step-action-menu">
+              <a-menu-item key="import" @click="$emit('importClick')">
+                <upload-outlined />
+                <span class="menu-item-label">文件导入</span>
+                <span class="menu-item-hint">前往数据导入页</span>
+              </a-menu-item>
+
+              <a-menu-item key="sync" @click="$emit('syncClick')">
+                <sync-outlined />
+                <span class="menu-item-label">券商同步</span>
+                <span class="menu-item-hint">前往交易流水页</span>
+              </a-menu-item>
+            </a-menu>
+          </template>
+        </a-dropdown>
+
         <div
+          v-else
           class="step-item"
           :class="{
             'is-completed': step.status === 'completed',
@@ -43,7 +95,29 @@
     </div>
 
     <div class="banner-action-side">
-      <button class="banner-cta-btn" @click="$emit('ctaClick')">
+      <a-dropdown v-if="isTradeCta" :trigger="['click']" placement="bottomRight">
+        <button class="banner-cta-btn" type="button">
+          <span>{{ dynamicCtaText }}</span>
+          <down-outlined class="btn-arrow" />
+        </button>
+        <template #overlay>
+          <a-menu class="step-action-menu">
+            <a-menu-item key="cta-import" @click="$emit('importClick')">
+              <upload-outlined />
+              <span class="menu-item-label">文件导入</span>
+              <span class="menu-item-hint">前往数据导入页</span>
+            </a-menu-item>
+
+            <a-menu-item key="cta-sync" @click="$emit('syncClick')">
+              <sync-outlined />
+              <span class="menu-item-label">券商同步</span>
+              <span class="menu-item-hint">前往交易流水页</span>
+            </a-menu-item>
+          </a-menu>
+        </template>
+      </a-dropdown>
+
+      <button v-else class="banner-cta-btn" type="button" @click="$emit('ctaClick')">
         <span>{{ dynamicCtaText }}</span>
         <svg viewBox="0 0 1024 1024" width="14" height="14" class="btn-arrow">
           <path
@@ -59,6 +133,7 @@
 
 <script lang="ts" setup>
 import { computed } from 'vue';
+import { DownOutlined, UploadOutlined, SyncOutlined } from '@ant-design/icons-vue';
 
 const props = withDefaults(
   defineProps<{
@@ -76,19 +151,23 @@ const props = withDefaults(
 defineEmits<{
   (e: 'stepClick', stepNumber: number): void;
   (e: 'ctaClick'): void;
+  (e: 'importClick'): void;
+  (e: 'syncClick'): void;
 }>();
+
+const isTradeCta = computed(() => !props.ctaText && props.hasAccount && !props.hasTrade);
 
 const dynamicCtaText = computed(() => {
   if (props.ctaText) return props.ctaText;
   if (!props.hasAccount) return '添加账户';
-  if (!props.hasTrade) return '导入流水';
+  if (!props.hasTrade) return '导入 / 同步';
   return '查看持仓';
 });
 
 const dynamicCtaSubText = computed(() => {
   if (props.ctaSubText) return props.ctaSubText;
   if (!props.hasAccount) return '请绑定券商资金账户';
-  if (!props.hasTrade) return '请导入交易流水以生成持仓';
+  if (!props.hasTrade) return '支持文件导入或券商同步';
   return '已完成全部设置，开始管理您的持仓';
 });
 
@@ -101,8 +180,8 @@ const steps = computed(() => [
   },
   {
     number: 2,
-    title: '导入交易流水',
-    desc: '导入历史交易数据',
+    title: '导入 / 同步流水',
+    desc: '文件导入或券商同步',
     status: props.hasAccount ? (props.hasTrade ? 'completed' : 'current') : 'pending'
   },
   {
@@ -197,10 +276,30 @@ const steps = computed(() => [
 }
 
 .step-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 14px;
   font-weight: 600;
   color: #0f172a;
   line-height: 1.3;
+}
+
+.step-dropdown-arrow {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.menu-item-label {
+  margin-left: 8px;
+  font-weight: 500;
+  color: #0f172a;
+}
+
+.menu-item-hint {
+  margin-left: 10px;
+  font-size: 12px;
+  color: #94a3b8;
 }
 
 .is-pending .step-title {

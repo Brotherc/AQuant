@@ -434,6 +434,7 @@ public class UserPortfolioService {
     public void saveCash(PortfolioCashSaveReqVO reqVO) {
         getAccount(reqVO.getAccountId(), UserContext.requireCurrentUserId());
         if ((reqVO.getAvailableBalance() != null && reqVO.getAvailableBalance().compareTo(reqVO.getTotalBalance()) > 0)
+                || (reqVO.getWithdrawableBalance() != null && reqVO.getWithdrawableBalance().compareTo(reqVO.getTotalBalance()) > 0)
                 || (reqVO.getFrozenBalance() != null && reqVO.getFrozenBalance().compareTo(reqVO.getTotalBalance()) > 0)) {
             throw ExceptionEnum.PORTFOLIO_TRADE_PARAMS_ILLEGAL.toException();
         }
@@ -444,6 +445,7 @@ public class UserPortfolioService {
         cash.setCurrency(currency);
         cash.setTotalBalance(reqVO.getTotalBalance());
         cash.setAvailableBalance(reqVO.getAvailableBalance());
+        cash.setWithdrawableBalance(reqVO.getWithdrawableBalance());
         cash.setFrozenBalance(reqVO.getFrozenBalance());
         cashRepository.save(cash);
         UserBrokerAccount account = accountRepository.findById(reqVO.getAccountId()).orElse(null);
@@ -492,10 +494,23 @@ public class UserPortfolioService {
         List<Long> accountIds = accounts.stream().map(UserBrokerAccount::getId).toList();
         List<UserPortfolioCash> cashList = accountIds.isEmpty() ? List.of() : cashRepository.findAllByAccountIdIn(accountIds);
 
-        BigDecimal cashAmount = cashList.stream()
+        List<UserPortfolioCash> baseCurrencyCashList = cashList.stream()
                 .filter(cash -> portfolio.getBaseCurrency().equals(cash.getCurrency()))
-                .map(UserPortfolioCash::getTotalBalance).filter(Objects::nonNull)
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
+                .toList();
+        BigDecimal cashAmount = BigDecimal.ZERO;
+        BigDecimal availableCash = BigDecimal.ZERO;
+        BigDecimal withdrawableCash = BigDecimal.ZERO;
+        BigDecimal frozenCash = BigDecimal.ZERO;
+        for (UserPortfolioCash cash : baseCurrencyCashList) {
+            BigDecimal total = cash.getTotalBalance() != null ? cash.getTotalBalance() : BigDecimal.ZERO;
+            BigDecimal available = cash.getAvailableBalance() != null ? cash.getAvailableBalance() : total;
+            BigDecimal withdrawable = cash.getWithdrawableBalance() != null ? cash.getWithdrawableBalance() : available;
+            BigDecimal frozen = cash.getFrozenBalance() != null ? cash.getFrozenBalance() : BigDecimal.ZERO;
+            cashAmount = cashAmount.add(total);
+            availableCash = availableCash.add(available);
+            withdrawableCash = withdrawableCash.add(withdrawable);
+            frozenCash = frozenCash.add(frozen);
+        }
         BigDecimal marketValue = positions.stream().filter(item -> portfolio.getBaseCurrency().equals(item.getCurrency()))
                 .map(PortfolioPositionVO::getMarketValue).filter(Objects::nonNull)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
@@ -505,18 +520,34 @@ public class UserPortfolioService {
         BigDecimal unrealizedProfit = positions.stream().filter(item -> portfolio.getBaseCurrency().equals(item.getCurrency()))
                 .map(PortfolioPositionVO::getUnrealizedProfit).filter(Objects::nonNull)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
+        List<BigDecimal> dayIncomes = positions.stream()
+                .filter(item -> portfolio.getBaseCurrency().equals(item.getCurrency()))
+                .map(PortfolioPositionVO::getDayIncome)
+                .filter(Objects::nonNull)
+                .toList();
+        BigDecimal dayIncome = dayIncomes.isEmpty() ? null
+                : dayIncomes.stream().reduce(BigDecimal.ZERO, BigDecimal::add);
+        BigDecimal prevMarketValue = dayIncome == null ? null : marketValue.subtract(dayIncome);
+        BigDecimal dayIncomeRate = (dayIncome == null || prevMarketValue == null || prevMarketValue.signum() <= 0)
+                ? null
+                : dayIncome.multiply(BigDecimal.valueOf(100)).divide(prevMarketValue, 4, RoundingMode.HALF_UP);
 
         PortfolioOverviewVO result = new PortfolioOverviewVO();
         result.setPortfolioId(portfolio.getId());
         result.setPortfolioName(portfolio.getName());
         result.setBaseCurrency(portfolio.getBaseCurrency());
         result.setCashAmount(cashAmount);
+        result.setAvailableCash(availableCash);
+        result.setWithdrawableCash(withdrawableCash);
+        result.setFrozenCash(frozenCash);
         result.setMarketValue(marketValue);
         result.setTotalAsset(cashAmount.add(marketValue));
         result.setCostAmount(costAmount);
         result.setUnrealizedProfit(unrealizedProfit);
         result.setUnrealizedProfitRate(costAmount.signum() == 0 ? null
                 : unrealizedProfit.multiply(BigDecimal.valueOf(100)).divide(costAmount, 4, RoundingMode.HALF_UP));
+        result.setDayIncome(dayIncome);
+        result.setDayIncomeRate(dayIncomeRate);
         result.setPositionCount(positions.size());
         result.setUnpricedAssetCount((int) positions.stream().filter(item -> item.getLatestPrice() == null).count());
         result.setUnsupportedCurrencyCount((int) (cashList.stream()
@@ -749,6 +780,8 @@ public class UserPortfolioService {
             position.setAvailableQuantity(item.getEnableQuantity() == null
                     ? item.getHoldingQuantity() : item.getEnableQuantity());
             position.setCostPrice(item.getCostPrice());
+            position.setKeepCostPrice(item.getKeepCostPrice() != null ? item.getKeepCostPrice()
+                    : previous != null ? previous.getKeepCostPrice() : null);
             // 成本额按券商成本价×数量推算；摊薄成本价可为负，属券商正常口径，原样保留
             position.setCostAmount(item.getCostPrice() == null
                     ? null : item.getCostPrice().multiply(item.getHoldingQuantity()));
@@ -772,7 +805,9 @@ public class UserPortfolioService {
         positionRepository.deleteByAccountId(account.getId());
         positionRepository.saveAll(positions);
 
-        if (snapshot.getEnableBalance() != null || snapshot.getFrozenBalance() != null) {
+        if (snapshot.getEnableBalance() != null
+                || snapshot.getFetchBalance() != null
+                || snapshot.getFrozenBalance() != null) {
             BigDecimal available = snapshot.getEnableBalance() == null
                     ? BigDecimal.ZERO : snapshot.getEnableBalance();
             BigDecimal frozen = snapshot.getFrozenBalance() == null
@@ -782,6 +817,7 @@ public class UserPortfolioService {
             cash.setAccountId(account.getId());
             cash.setCurrency("CNY");
             cash.setAvailableBalance(available);
+            cash.setWithdrawableBalance(snapshot.getFetchBalance());
             cash.setFrozenBalance(frozen);
             cash.setTotalBalance(available.add(frozen));
             cashRepository.save(cash);
@@ -937,6 +973,7 @@ public class UserPortfolioService {
             vo.setQuantity(position.getQuantity());
             vo.setAvailableQuantity(position.getAvailableQuantity());
             vo.setCostPrice(position.getCostPrice());
+            vo.setKeepCostPrice(position.getKeepCostPrice());
             vo.setCostAmount(position.getCostAmount());
             vo.setLatestPrice(position.getLatestPrice());
             vo.setMarketValue(position.getMarketValue());

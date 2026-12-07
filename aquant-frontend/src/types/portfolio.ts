@@ -20,6 +20,8 @@ export type TradeType =
   | 'FEE'
   | 'TAX'
   | 'INTEREST'
+  | 'CASH_DEPOSIT'
+  | 'CASH_WITHDRAW'
   | 'POSITION_INIT';
 
 export type TradeStatus = 'NORMAL' | 'REVERSED';
@@ -87,7 +89,9 @@ export const TradeTypeLabels: Record<TradeType, string> = {
   DIVIDEND_CASH: '现金分红',
   FEE: '费用',
   TAX: '税费',
-  INTEREST: '利息',
+  INTEREST: '利息归本',
+  CASH_DEPOSIT: '银证转入',
+  CASH_WITHDRAW: '银证转出',
   POSITION_INIT: '期初持仓'
 };
 export const TRADE_TYPE_LABELS = TradeTypeLabels;
@@ -182,6 +186,7 @@ export interface PortfolioPosition {
   quantity: number;
   availableQuantity?: number;
   costPrice: number;
+  keepCostPrice?: number | null;
   costAmount?: number;
   totalCost?: number;
   latestPrice?: number | null;
@@ -202,9 +207,14 @@ export interface PortfolioOverview {
   totalAsset: number;
   marketValue?: number;
   cashAmount?: number;
+  availableCash?: number;
+  withdrawableCash?: number;
+  frozenCash?: number;
   costAmount?: number;
   unrealizedProfit: number;
   unrealizedProfitRate?: number;
+  dayIncome?: number | null;
+  dayIncomeRate?: number | null;
   positionCount?: number;
   unpricedAssetCount: number;
   unsupportedCurrencyCount: number;
@@ -288,6 +298,7 @@ export interface PortfolioCash {
   balance?: number;
   totalBalance?: number;
   availableBalance?: number;
+  withdrawableBalance?: number;
   frozenAmount?: number;
   frozenBalance?: number;
   updateTime?: string;
@@ -417,6 +428,7 @@ export interface CashSaveReq {
   balance?: number;
   totalBalance?: number;
   availableBalance?: number;
+  withdrawableBalance?: number;
   frozenAmount?: number;
   frozenBalance?: number;
   memo?: string;

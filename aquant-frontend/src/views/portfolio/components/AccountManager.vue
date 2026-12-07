@@ -3,10 +3,6 @@
     <!-- 券商账户管理卡片 -->
     <div class="mgmt-card account-mgmt-card">
       <div class="mgmt-header">
-        <div class="header-titles">
-          <div class="main-title">券商账户管理</div>
-          <div class="sub-title">添加您的券商资金账户，系统将自动关联交易数据和持仓信息。</div>
-        </div>
         <button class="btn-black-create" @click="openAccountModal()">
           <span class="plus-icon">+</span>
           <span>添加券商账户</span>
@@ -39,6 +35,10 @@
             </span>
           </template>
 
+          <template v-else-if="column.dataIndex === 'cashBalance'">
+            <span class="cash-balance-text">{{ formatAccountCash(record.id) }}</span>
+          </template>
+
           <template v-else-if="column.dataIndex === 'status'">
             <div class="status-dot-wrap">
               <span class="status-dot dot-green"></span>
@@ -48,6 +48,9 @@
 
           <template v-else-if="column.dataIndex === 'action'">
             <div class="action-btn-group">
+              <button class="table-op-btn op-edit" @click="openCashModal(record)">
+                调整资金
+              </button>
               <button class="table-op-btn op-edit" @click="openAccountModal(record)">
                 编辑
               </button>
@@ -85,6 +88,7 @@
         <a-form-item label="券商机构" name="brokerPreset">
           <a-select
             v-model:value="selectedBrokerPreset"
+            :disabled="Boolean(editingAccount)"
             placeholder="请选择券商或基金平台"
             show-search
             :filter-option="filterBrokerOption"
@@ -104,17 +108,21 @@
           </a-select>
         </a-form-item>
         <a-form-item v-if="isCustomBroker" label="自定义机构名称" name="brokerName">
-          <a-input v-model:value="accountForm.brokerName" placeholder="请输入券商或平台名称" />
+          <a-input
+            v-model:value="accountForm.brokerName"
+            :disabled="Boolean(editingAccount)"
+            placeholder="请输入券商或平台名称"
+          />
         </a-form-item>
         <a-form-item :label="isCustomBroker ? '券商代码 (选填)' : '券商代码'" name="brokerCode">
           <a-input
             v-model:value="accountForm.brokerCode"
-            :disabled="!isCustomBroker"
+            :disabled="!isCustomBroker || Boolean(editingAccount)"
             :placeholder="isCustomBroker ? '选填，留空默认 OTHER' : '随券商机构自动填充'"
           />
         </a-form-item>
         <a-form-item label="账户类型" name="accountType">
-          <a-select v-model:value="accountForm.accountType">
+          <a-select v-model:value="accountForm.accountType" :disabled="Boolean(editingAccount)">
             <a-select-option
               v-for="opt in availableAccountTypes"
               :key="opt.value"
@@ -140,6 +148,33 @@
         </a-form-item>
       </a-form>
     </a-modal>
+
+    <!-- 调整现金余额弹窗 -->
+    <a-modal
+      :visible="cashModalVisible"
+      :title="`调整资金${cashTargetAccount ? ' · ' + (cashTargetAccount.brokerName || cashTargetAccount.accountName) : ''}`"
+      :confirm-loading="cashSubmitting"
+      width="420px"
+      centered
+      wrap-class-name="mgmt-form-modal-wrap"
+      ok-text="保存"
+      cancel-text="取消"
+      @ok="handleSaveCash"
+      @cancel="cashModalVisible = false"
+    >
+      <a-form ref="cashFormRef" :model="cashForm" :rules="cashRules" layout="vertical" style="margin-top: 8px;">
+        <a-form-item :label="`最新现金余额 (${resolvedBaseCurrency})`" name="totalBalance">
+          <a-input-number
+            v-model:value="cashForm.totalBalance"
+            :min="0"
+            :step="1000"
+            :precision="2"
+            style="width: 100%;"
+            placeholder="输入当前现金总余额"
+          />
+        </a-form-item>
+      </a-form>
+    </a-modal>
   </div>
 </template>
 
@@ -149,6 +184,7 @@ import { message } from 'ant-design-vue';
 import type { FormInstance, TableColumnType } from 'ant-design-vue';
 import type {
   BrokerAccountVO,
+  PortfolioCashVO,
   AccountType,
   BrokerAccountCreateRequest,
   BrokerAccountUpdateRequest
@@ -157,26 +193,32 @@ import { ACCOUNT_TYPE_LABELS, SYNC_MODE_LABELS } from '@/types/portfolio';
 import type { SyncMode } from '@/types/portfolio';
 import {
   saveAccount,
-  deleteAccount
+  deleteAccount,
+  saveCash
 } from '@/api/portfolio';
 
 const props = defineProps<{
   currentPortfolioId?: number;
+  baseCurrency?: string;
   accounts: BrokerAccountVO[];
+  cashList: PortfolioCashVO[];
   loading: boolean;
 }>();
+
+const resolvedBaseCurrency = computed(() => (props.baseCurrency || 'CNY').toUpperCase());
 
 const emit = defineEmits<{
   (e: 'refresh'): void;
 }>();
 
 const accountColumns: TableColumnType<BrokerAccountVO>[] = [
-  { title: '券商机构', dataIndex: 'brokerName', key: 'brokerName', width: 150 },
+  { title: '券商机构', dataIndex: 'brokerName', key: 'brokerName', width: 160 },
   { title: '账户类型', dataIndex: 'accountType', key: 'accountType', width: 120 },
   { title: '券商代码', dataIndex: 'brokerCode', key: 'brokerCode', width: 110 },
-  { title: '同步方式', dataIndex: 'syncMode', key: 'syncMode', width: 150 },
-  { title: '状态', dataIndex: 'status', key: 'status', width: 100 },
-  { title: '操作', dataIndex: 'action', key: 'action', width: 130, align: 'center' }
+  { title: '同步方式', dataIndex: 'syncMode', key: 'syncMode', width: 160 },
+  { title: '现金余额', dataIndex: 'cashBalance', key: 'cashBalance', width: 160 },
+  { title: '状态', dataIndex: 'status', key: 'status', width: 100, align: 'center' },
+  { title: '操作', dataIndex: 'action', key: 'action', width: 210, align: 'center' }
 ];
 
 interface BrokerPreset {
@@ -517,6 +559,70 @@ const handleDeleteAccount = async (accountId: number) => {
 const getBrokerCode = (name?: string): string => {
   return findPresetByName(name)?.code || 'OTHER';
 };
+
+// 现金余额展示与调整弹窗
+const cashModalVisible = ref(false);
+const cashSubmitting = ref(false);
+const cashTargetAccount = ref<BrokerAccountVO | null>(null);
+const cashFormRef = ref<FormInstance>();
+const cashForm = reactive<{ totalBalance?: number }>({
+  totalBalance: undefined
+});
+
+const cashRules = {
+  totalBalance: [{ required: true, message: '请输入现金余额', trigger: 'blur' }]
+};
+
+const formatMoney = (val?: number | null): string => {
+  if (val === undefined || val === null || isNaN(val)) return '0.00';
+  return Number(val).toLocaleString('zh-CN', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+};
+
+const formatAccountCash = (accountId: number): string => {
+  const items = (props.cashList || []).filter(item => item.accountId === accountId);
+  if (!items.length) return '--';
+  if (items.length === 1) {
+    const first = items[0]!;
+    const amount = first.totalBalance ?? first.balance ?? 0;
+    return `${formatMoney(amount)} ${first.currency || 'CNY'}`;
+  }
+  return items
+    .map(item => `${formatMoney(item.totalBalance ?? item.balance ?? 0)} ${item.currency || 'CNY'}`)
+    .join(' / ');
+};
+
+const openCashModal = (acc: BrokerAccountVO) => {
+  cashTargetAccount.value = acc;
+  const matched = (props.cashList || []).find(
+    item => item.accountId === acc.id && (item.currency || 'CNY').toUpperCase() === resolvedBaseCurrency.value
+  );
+  cashForm.totalBalance = matched ? Number(matched.totalBalance ?? matched.balance ?? 0) : undefined;
+  cashModalVisible.value = true;
+  cashFormRef.value?.clearValidate();
+};
+
+const handleSaveCash = async () => {
+  if (!cashTargetAccount.value) return;
+  try {
+    await cashFormRef.value?.validate();
+    cashSubmitting.value = true;
+    await saveCash({
+      accountId: cashTargetAccount.value.id,
+      currency: resolvedBaseCurrency.value,
+      totalBalance: Number(cashForm.totalBalance ?? 0)
+    });
+    message.success('现金余额已更新');
+    cashModalVisible.value = false;
+    emit('refresh');
+  } catch (err: any) {
+    if (!err?.handled && err?.message) message.error(err.message);
+  } finally {
+    cashSubmitting.value = false;
+  }
+};
 </script>
 
 <style scoped>
@@ -535,26 +641,9 @@ const getBrokerCode = (name?: string): string => {
 
 .mgmt-header {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
-  margin-bottom: 16px;
-}
-
-.header-titles {
-  display: flex;
-  flex-direction: column;
-}
-
-.main-title {
-  font-size: 15px;
-  font-weight: 600;
-  color: #0f172a;
-}
-
-.sub-title {
-  font-size: 12px;
-  color: #94a3b8;
-  margin-top: 3px;
+  margin-bottom: 14px;
 }
 
 .btn-black-create {
@@ -619,6 +708,7 @@ const getBrokerCode = (name?: string): string => {
 .status-dot-wrap {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
 }
 
@@ -728,5 +818,12 @@ const getBrokerCode = (name?: string): string => {
   color: #94a3b8;
   font-size: 12px;
   margin-left: 4px;
+}
+
+.cash-balance-text {
+  font-family: 'DIN Alternate', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
 }
 </style>

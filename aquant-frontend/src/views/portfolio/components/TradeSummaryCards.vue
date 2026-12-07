@@ -51,14 +51,14 @@
         </div>
       </a-col>
 
-      <!-- 5. 最近导入时间 -->
+      <!-- 5. 最近导入 / 同步 -->
       <a-col :xs="24" :sm="12" :md="8" :lg="5">
         <div class="trade-metric-card">
-          <div class="card-label">最近导入时间</div>
+          <div class="card-label">最近导入 / 同步</div>
           <div class="card-value time-val">
             {{ latestImportTime }}
           </div>
-          <div class="card-sub-info">来自文件导入</div>
+          <div class="card-sub-info">{{ latestSourceLabel }}</div>
         </div>
       </a-col>
     </a-row>
@@ -73,7 +73,18 @@ const props = defineProps<{
   trades: PortfolioTradeVO[];
   totalTradesCount?: number;
   lastImportTime?: string;
+  lastImportSource?: string;
 }>();
+
+const latestSourceLabel = computed(() => {
+  const source = (props.lastImportSource || '').toUpperCase();
+  if (!source) return '暂无导入或同步记录';
+  if (source === 'EM_WEB') return '来自东财网页同步';
+  if (source === 'EASYTRADER') return '来自客户端同步';
+  if (source === 'MANUAL') return '来自手动录入';
+  if (source === 'API' || source === 'SYSTEM') return '来自系统自动同步';
+  return '来自文件导入';
+});
 
 const formatMoney = (val?: number | null): string => {
   if (val === undefined || val === null || isNaN(val)) return '0.00';

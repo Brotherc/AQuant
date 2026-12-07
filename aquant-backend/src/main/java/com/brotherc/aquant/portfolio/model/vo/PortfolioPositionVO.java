@@ -19,6 +19,8 @@ public class PortfolioPositionVO {
     private BigDecimal quantity;
     private BigDecimal availableQuantity;
     private BigDecimal costPrice;
+    /** 保本价。券商同步源直取接口值，本地计算源为空 */
+    private BigDecimal keepCostPrice;
     private BigDecimal costAmount;
     private BigDecimal latestPrice;
     private BigDecimal marketValue;

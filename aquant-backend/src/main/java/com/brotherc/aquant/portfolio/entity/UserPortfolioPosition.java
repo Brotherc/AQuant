@@ -46,6 +46,10 @@ public class UserPortfolioPosition {
     @Column(name = "cost_price", precision = 24, scale = 8)
     private BigDecimal costPrice;
 
+    /** 保本价。券商同步源直取接口原值 */
+    @Column(name = "keep_cost_price", precision = 24, scale = 8)
+    private BigDecimal keepCostPrice;
+
     @Column(name = "cost_amount", precision = 24, scale = 4)
     private BigDecimal costAmount;
 

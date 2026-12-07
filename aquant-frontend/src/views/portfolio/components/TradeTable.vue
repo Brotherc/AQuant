@@ -199,6 +199,7 @@ import type {
   TradeType,
   TradePageQuery
 } from '@/types/portfolio';
+import { TRADE_TYPE_LABELS } from '@/types/portfolio';
 import { reverseTrade } from '@/api/portfolio';
 
 const props = defineProps<{
@@ -225,6 +226,9 @@ const typeOptions = [
   { label: '买入', value: 'BUY' },
   { label: '卖出', value: 'SELL' },
   { label: '分红', value: 'DIVIDEND' },
+  { label: '利息归本', value: 'INTEREST' },
+  { label: '银证转入', value: 'CASH_DEPOSIT' },
+  { label: '银证转出', value: 'CASH_WITHDRAW' },
   { label: '税费', value: 'TAX' }
 ];
 
@@ -268,6 +272,12 @@ const filteredTrades = computed(() => {
       list = list.filter((t) => t.tradeType === 'SELL' || t.tradeType === 'REDEEM');
     } else if (currentTypeFilter.value === 'DIVIDEND') {
       list = list.filter((t) => t.tradeType === 'DIVIDEND_CASH' || t.tradeType === 'DIVIDEND_SHARE');
+    } else if (currentTypeFilter.value === 'INTEREST') {
+      list = list.filter((t) => t.tradeType === 'INTEREST');
+    } else if (currentTypeFilter.value === 'CASH_DEPOSIT') {
+      list = list.filter((t) => t.tradeType === 'CASH_DEPOSIT');
+    } else if (currentTypeFilter.value === 'CASH_WITHDRAW') {
+      list = list.filter((t) => t.tradeType === 'CASH_WITHDRAW');
     } else if (currentTypeFilter.value === 'TAX') {
       list = list.filter((t) => t.tradeType === 'TAX' || t.tradeType === 'FEE');
     }
@@ -349,28 +359,12 @@ const getAccountName = (accountId?: number): string => {
   return acc ? acc.accountName : `账户 #${accountId}`;
 };
 
-const getTradeTypeLabel = (type?: TradeType): string => {
-  switch (type) {
-    case 'BUY':
-      return '买入';
-    case 'SELL':
-      return '卖出';
-    case 'SUBSCRIBE':
-      return '申购';
-    case 'REDEEM':
-      return '赎回';
-    case 'DIVIDEND_CASH':
-    case 'DIVIDEND_SHARE':
-      return '分红';
-    case 'TAX':
-    case 'FEE':
-      return '税费';
-    default:
-      return type || '交易';
-  }
+const getTradeTypeLabel = (type?: TradeType | string): string => {
+  if (!type) return '交易';
+  return TRADE_TYPE_LABELS[type as TradeType] || type;
 };
 
-const getTypeTagClass = (type?: TradeType): string => {
+const getTypeTagClass = (type?: TradeType | string): string => {
   switch (type) {
     case 'BUY':
     case 'SUBSCRIBE':
@@ -383,15 +377,25 @@ const getTypeTagClass = (type?: TradeType): string => {
       return 'type-tag-tax';
     case 'DIVIDEND_CASH':
     case 'DIVIDEND_SHARE':
+    case 'INTEREST':
       return 'type-tag-dividend';
     default:
       return 'type-tag-default';
   }
 };
 
-const getAmountClass = (tradeType?: TradeType): string => {
-  if (tradeType === 'BUY' || tradeType === 'TRANSFER_OUT') return 'amount-buy';
-  if (tradeType === 'SELL' || tradeType === 'DIVIDEND_CASH') return 'amount-sell';
+const getAmountClass = (tradeType?: TradeType | string): string => {
+  if (tradeType === 'BUY' || tradeType === 'TRANSFER_OUT' || tradeType === 'CASH_WITHDRAW') {
+    return 'amount-buy';
+  }
+  if (
+    tradeType === 'SELL' ||
+    tradeType === 'DIVIDEND_CASH' ||
+    tradeType === 'INTEREST' ||
+    tradeType === 'CASH_DEPOSIT'
+  ) {
+    return 'amount-sell';
+  }
   return 'amount-neutral';
 };
 

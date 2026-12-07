@@ -62,6 +62,14 @@
           <span v-else class="text-muted">--</span>
         </template>
 
+        <!-- 保本价 -->
+        <template v-else-if="column.dataIndex === 'keepCostPrice'">
+          <span v-if="record.keepCostPrice !== null && record.keepCostPrice !== undefined" class="num-font">
+            {{ formatPrice(record.keepCostPrice) }}
+          </span>
+          <span v-else class="text-muted">--</span>
+        </template>
+
         <!-- 持仓市值 -->
         <template v-else-if="column.dataIndex === 'marketValue'">
           <span v-if="record.marketValue !== null && record.marketValue !== undefined" class="num-font">
@@ -194,6 +202,14 @@ const columns: TableColumnType<PortfolioPositionVO>[] = [
     key: 'costPrice',
     align: 'right',
     sorter: (a, b) => Number(a.costPrice) - Number(b.costPrice),
+    width: 110
+  },
+  {
+    title: '保本价',
+    dataIndex: 'keepCostPrice',
+    key: 'keepCostPrice',
+    align: 'right',
+    sorter: (a, b) => (Number(a.keepCostPrice) || 0) - (Number(b.keepCostPrice) || 0),
     width: 110
   },
   {
