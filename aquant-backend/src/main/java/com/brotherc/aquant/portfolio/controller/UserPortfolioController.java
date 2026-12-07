@@ -89,43 +89,47 @@ public class UserPortfolioController {
     @Operation(summary = "校验并预览 CSV/Excel 交易流水文件")
     @PostMapping(value = "/trade/import/preview", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseDTO<PortfolioTradeImportPreviewVO> previewTradeFile(
-            @RequestParam Long accountId,
-            @RequestParam(required = false) String brokerCode,
-            @RequestPart("file") MultipartFile file) {
+            @Parameter(description = "券商账户ID", required = true) @RequestParam Long accountId,
+            @Parameter(description = "券商代码（可选，不传时按目标账户绑定的券商自动识别）") @RequestParam(required = false) String brokerCode,
+            @Parameter(description = "交易流水文件（支持 CSV/XLS/XLSX）", required = true) @RequestPart("file") MultipartFile file) {
         return ResponseDTO.success(tradeImportService.preview(accountId, brokerCode, file));
     }
 
     @Operation(summary = "导入 CSV/Excel 交易流水文件")
     @PostMapping(value = "/trade/import", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseDTO<PortfolioImportResultVO> importTradeFile(
-            @RequestParam Long accountId,
-            @RequestParam(required = false) String brokerCode,
-            @RequestParam(defaultValue = "true") boolean syncCashBalance,
-            @RequestPart("file") MultipartFile file) {
+            @Parameter(description = "券商账户ID", required = true) @RequestParam Long accountId,
+            @Parameter(description = "券商代码（可选，不传时按目标账户绑定的券商自动识别）") @RequestParam(required = false) String brokerCode,
+            @Parameter(description = "是否根据银证转入/转出及成交流水同步更新账户现金余额") @RequestParam(defaultValue = "true") boolean syncCashBalance,
+            @Parameter(description = "交易流水文件（支持 CSV/XLS/XLSX）", required = true) @RequestPart("file") MultipartFile file) {
         return ResponseDTO.success(tradeImportService.importFile(accountId, brokerCode, file, syncCashBalance));
     }
 
     @Operation(summary = "按账户同步方式拉取最近成交并入库（EASYTRADER/EM_WEB）")
     @PostMapping("/account/{accountId}/sync/trades")
-    public ResponseDTO<PortfolioImportResultVO> syncBrokerTrades(@PathVariable Long accountId) {
+    public ResponseDTO<PortfolioImportResultVO> syncBrokerTrades(
+            @Parameter(description = "券商账户ID", required = true) @PathVariable Long accountId) {
         return ResponseDTO.success(portfolioBrokerSyncService.syncTrades(accountId));
     }
 
     @Operation(summary = "查询最近一次同步的券商持仓快照", description = "读持久化数据，Cookie 失效后仍可展示")
     @GetMapping("/account/{accountId}/sync/positions")
-    public ResponseDTO<BrokerPositionSnapshotVO> syncBrokerPositions(@PathVariable Long accountId) {
+    public ResponseDTO<BrokerPositionSnapshotVO> syncBrokerPositions(
+            @Parameter(description = "券商账户ID", required = true) @PathVariable Long accountId) {
         return ResponseDTO.success(portfolioBrokerSyncService.positions(accountId));
     }
 
     @Operation(summary = "实时刷新券商持仓快照", description = "需交易会话有效；成功后覆盖持久化快照并返回")
     @PostMapping("/account/{accountId}/sync/positions/refresh")
-    public ResponseDTO<BrokerPositionSnapshotVO> refreshBrokerPositions(@PathVariable Long accountId) {
+    public ResponseDTO<BrokerPositionSnapshotVO> refreshBrokerPositions(
+            @Parameter(description = "券商账户ID", required = true) @PathVariable Long accountId) {
         return ResponseDTO.success(portfolioBrokerSyncService.refreshPositions(accountId));
     }
 
     @Operation(summary = "下载交易流水导入模板")
     @GetMapping("/trade/import/template")
-    public ResponseEntity<byte[]> downloadTradeTemplate(@RequestParam(defaultValue = "xlsx") String format) {
+    public ResponseEntity<byte[]> downloadTradeTemplate(
+            @Parameter(description = "模板文件格式（xlsx 或 csv，默认 xlsx）") @RequestParam(defaultValue = "xlsx") String format) {
         String extension = "csv".equalsIgnoreCase(format) ? "csv" : "xlsx";
         MediaType mediaType = "csv".equals(extension)
                 ? new MediaType("text", "csv", StandardCharsets.UTF_8)
@@ -140,33 +144,31 @@ public class UserPortfolioController {
     @Operation(summary = "分页查询投资组合或账户交易流水")
     @GetMapping("/trade/page")
     public ResponseDTO<Page<PortfolioTradeVO>> tradePage(
-            @RequestParam(required = false) Long portfolioId,
-            @RequestParam(required = false) Long accountId,
+            @ParameterObject PortfolioTradePageReqVO reqVO,
             @ParameterObject Pageable pageable) {
-        if (portfolioId != null) {
-            return ResponseDTO.success(portfolioService.getTrades(portfolioId, accountId, pageable));
+        if (reqVO.getPortfolioId() != null) {
+            return ResponseDTO.success(portfolioService.getTrades(reqVO.getPortfolioId(), reqVO.getAccountId(), pageable));
         }
-        if (accountId != null) {
-            return ResponseDTO.success(portfolioService.getTrades(accountId, pageable));
+        if (reqVO.getAccountId() != null) {
+            return ResponseDTO.success(portfolioService.getTrades(reqVO.getAccountId(), pageable));
         }
         throw ExceptionEnum.PORTFOLIO_TRADE_PARAMS_ILLEGAL.toException();
     }
 
     @Operation(summary = "按标的代码查询用户所有账户的历史交易流水")
     @GetMapping("/trade/byAsset")
-    public ResponseDTO<List<PortfolioTradeVO>> tradeListByAsset(@RequestParam String assetCode) {
+    public ResponseDTO<List<PortfolioTradeVO>> tradeListByAsset(
+            @Parameter(description = "系统标准资产代码", required = true) @RequestParam String assetCode) {
         return ResponseDTO.success(portfolioService.getTradesByAssetCode(assetCode));
     }
 
     @Operation(summary = "冲正交易流水")
     @PostMapping("/trade/reverse")
-    public ResponseDTO<Void> reverseTrade(
-            @RequestParam(required = false) Long accountId,
-            @RequestParam Long tradeId) {
-        if (accountId == null) {
-            portfolioService.reverseTrade(tradeId);
+    public ResponseDTO<Void> reverseTrade(@Valid @ParameterObject PortfolioTradeReverseReqVO reqVO) {
+        if (reqVO.getAccountId() == null) {
+            portfolioService.reverseTrade(reqVO.getTradeId());
         } else {
-            portfolioService.reverseTrade(accountId, tradeId);
+            portfolioService.reverseTrade(reqVO.getAccountId(), reqVO.getTradeId());
         }
         return ResponseDTO.success();
     }

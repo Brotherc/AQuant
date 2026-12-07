@@ -90,4 +90,5 @@ public class BrokerPositionSnapshotVO {
         @Schema(description = "保本价")
         private BigDecimal keepCostPrice;
     }
+
 }
