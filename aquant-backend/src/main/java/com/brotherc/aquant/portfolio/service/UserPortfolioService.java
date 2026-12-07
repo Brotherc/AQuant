@@ -175,6 +175,7 @@ public class UserPortfolioService {
         account.setBrokerName(StringUtils.trimToNull(reqVO.getBrokerName()));
         account.setAccountType(StringUtils.defaultIfBlank(reqVO.getAccountType(), "SECURITIES").toUpperCase());
         account.setSyncMode(StringUtils.defaultIfBlank(reqVO.getSyncMode(), "MANUAL").toUpperCase());
+        validatePortfolioAccountUnique(userId, account);
         if (previousAccountHash != null && !account.getBrokerCode().equals(previousBrokerCode)
                 && StringUtils.isBlank(reqVO.getAccountNo())) {
             throw new BusinessException(ExceptionEnum.PORTFOLIO_TRADE_PARAMS_ILLEGAL,
@@ -193,6 +194,40 @@ public class UserPortfolioService {
             account.setAccountNoMasked(maskAccountNo(accountNo));
         }
         return BrokerAccountVO.from(accountRepository.save(account));
+    }
+
+    /**
+     * 校验同一投资组合下「券商机构 + 账户类型」唯一（自定义机构按机构名称 + 账户类型判重）。
+     */
+    private void validatePortfolioAccountUnique(Long userId, UserBrokerAccount target) {
+        String targetCode = normalizeBrokerCodeForUniqueness(target.getBrokerCode());
+        boolean isCustomBroker = "OTHER".equals(targetCode) || "BROKER".equals(targetCode);
+        List<UserBrokerAccount> existingAccounts = accountRepository
+                .findAllByPortfolioIdAndUserIdAndDeletedFalseOrderByCreateTimeAsc(target.getPortfolioId(), userId);
+        for (UserBrokerAccount existing : existingAccounts) {
+            if (target.getId() != null && target.getId().equals(existing.getId())) {
+                continue;
+            }
+            if (!target.getAccountType().equalsIgnoreCase(existing.getAccountType())) {
+                continue;
+            }
+            String existingCode = normalizeBrokerCodeForUniqueness(existing.getBrokerCode());
+            boolean sameBroker = isCustomBroker
+                    ? (("OTHER".equals(existingCode) || "BROKER".equals(existingCode))
+                            && StringUtils.equalsIgnoreCase(target.getBrokerName(), existing.getBrokerName()))
+                    : targetCode.equals(existingCode);
+            if (sameBroker) {
+                throw new BusinessException(
+                        ExceptionEnum.PORTFOLIO_ACCOUNT_DUPLICATE,
+                        "当前组合下已存在相同券商与账户类型的账户"
+                );
+            }
+        }
+    }
+
+    private String normalizeBrokerCodeForUniqueness(String brokerCode) {
+        String upper = StringUtils.defaultString(brokerCode).trim().toUpperCase(Locale.ROOT);
+        return "EASTMONEY".equals(upper) ? "EM" : upper;
     }
 
     @Transactional(rollbackFor = Exception.class)

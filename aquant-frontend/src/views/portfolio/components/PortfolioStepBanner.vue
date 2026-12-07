@@ -62,14 +62,12 @@ import { computed } from 'vue';
 
 const props = withDefaults(
   defineProps<{
-    hasPortfolio?: boolean;
     hasAccount?: boolean;
     hasTrade?: boolean;
     ctaText?: string;
     ctaSubText?: string;
   }>(),
   {
-    hasPortfolio: false,
     hasAccount: false,
     hasTrade: false
   }
@@ -82,7 +80,6 @@ defineEmits<{
 
 const dynamicCtaText = computed(() => {
   if (props.ctaText) return props.ctaText;
-  if (!props.hasPortfolio) return '创建组合';
   if (!props.hasAccount) return '添加账户';
   if (!props.hasTrade) return '导入流水';
   return '查看持仓';
@@ -90,7 +87,6 @@ const dynamicCtaText = computed(() => {
 
 const dynamicCtaSubText = computed(() => {
   if (props.ctaSubText) return props.ctaSubText;
-  if (!props.hasPortfolio) return '请先创建投资组合';
   if (!props.hasAccount) return '请绑定券商资金账户';
   if (!props.hasTrade) return '请导入交易流水以生成持仓';
   return '已完成全部设置，开始管理您的持仓';
@@ -99,24 +95,18 @@ const dynamicCtaSubText = computed(() => {
 const steps = computed(() => [
   {
     number: 1,
-    title: '创建组合',
-    desc: '创建您的投资组合',
-    status: props.hasPortfolio ? 'completed' : 'current'
+    title: '添加券商账户',
+    desc: '关联券商资金账户',
+    status: props.hasAccount ? 'completed' : 'current'
   },
   {
     number: 2,
-    title: '添加券商账户',
-    desc: '关联券商资金账户',
-    status: props.hasPortfolio ? (props.hasAccount ? 'completed' : 'current') : 'pending'
-  },
-  {
-    number: 3,
     title: '导入交易流水',
     desc: '导入历史交易数据',
     status: props.hasAccount ? (props.hasTrade ? 'completed' : 'current') : 'pending'
   },
   {
-    number: 4,
+    number: 3,
     title: '查看持仓',
     desc: '查看持仓与收益情况',
     status: props.hasTrade ? 'current' : 'pending'

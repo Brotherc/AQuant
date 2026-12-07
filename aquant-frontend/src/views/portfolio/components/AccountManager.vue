@@ -1,81 +1,7 @@
 <template>
   <div class="account-manager-cards">
-    <!-- 1. 投资组合管理卡片 -->
-    <div class="mgmt-card portfolio-mgmt-card">
-      <div class="mgmt-header">
-        <div class="header-titles">
-          <div class="main-title">投资组合管理</div>
-          <div class="sub-title">创建和管理您的投资组合，一个组合可以关联多个券商账户。</div>
-        </div>
-        <button class="btn-black-create" @click="openPortfolioModal()">
-          <span class="plus-icon">+</span>
-          <span>新建组合</span>
-        </button>
-      </div>
-
-      <a-table
-        :columns="portfolioColumns"
-        :data-source="portfolioList"
-        :loading="loading"
-        row-key="id"
-        :pagination="false"
-        size="middle"
-        class="clean-mgmt-table"
-      >
-        <template #bodyCell="{ column, record }">
-          <template v-if="column.dataIndex === 'name'">
-            <div class="portfolio-name-row">
-              <span class="name-text">{{ record.name }}</span>
-              <span v-if="record.isDefault === 1 || record.defaultPortfolio" class="default-badge">默认</span>
-            </div>
-          </template>
-
-          <template v-else-if="column.dataIndex === 'benchmark'">
-            <span class="text-muted">{{ record.benchmarkCode || '--' }}</span>
-          </template>
-
-          <template v-else-if="column.dataIndex === 'createTime'">
-            <span class="time-text">{{ record.createTime || record.createdAt || '--' }}</span>
-          </template>
-
-          <template v-else-if="column.dataIndex === 'action'">
-            <div class="action-btn-group">
-              <button class="table-op-btn op-edit" @click="openPortfolioModal(record)">
-                编辑
-              </button>
-              <a-dropdown
-                v-if="record.isDefault !== 1 && !record.defaultPortfolio || portfolioList.length > 1"
-                :trigger="['click']"
-              >
-                <button class="table-op-btn op-more">···</button>
-                <template #overlay>
-                  <a-menu>
-                    <a-menu-item
-                      v-if="record.isDefault !== 1 && !record.defaultPortfolio"
-                      key="setDefault"
-                      @click="handleSetDefaultPortfolio(record)"
-                    >
-                      设为默认组合
-                    </a-menu-item>
-                    <a-menu-item
-                      v-if="portfolioList.length > 1"
-                      key="delete"
-                      danger
-                      @click="handleDeletePortfolio(record.id)"
-                    >
-                      删除组合
-                    </a-menu-item>
-                  </a-menu>
-                </template>
-              </a-dropdown>
-            </div>
-          </template>
-        </template>
-      </a-table>
-    </div>
-
-    <!-- 2. 券商账户管理卡片 -->
-    <div class="mgmt-card account-mgmt-card" style="margin-top: 16px;">
+    <!-- 券商账户管理卡片 -->
+    <div class="mgmt-card account-mgmt-card">
       <div class="mgmt-header">
         <div class="header-titles">
           <div class="main-title">券商账户管理</div>
@@ -101,10 +27,6 @@
             <span class="account-type-tag">
               {{ ACCOUNT_TYPE_LABELS[record.accountType as AccountType] || '证券账户' }}
             </span>
-          </template>
-
-          <template v-else-if="column.dataIndex === 'accountNoMasked'">
-            <span class="text-muted">{{ record.accountNoMasked || record.accountNo || '--' }}</span>
           </template>
 
           <template v-else-if="column.dataIndex === 'brokerCode'">
@@ -146,36 +68,6 @@
       </a-table>
     </div>
 
-    <!-- 组合弹窗 -->
-    <a-modal
-      :visible="portfolioModalVisible"
-      :title="editingPortfolio ? '编辑投资组合' : '新建投资组合'"
-      :confirm-loading="portfolioSubmitting"
-      width="460px"
-      centered
-      wrap-class-name="mgmt-form-modal-wrap"
-      ok-text="确认"
-      cancel-text="取消"
-      @ok="handleSavePortfolio"
-      @cancel="portfolioModalVisible = false"
-    >
-      <a-form ref="portfolioFormRef" :model="portfolioForm" :rules="portfolioRules" layout="vertical">
-        <a-form-item label="组合名称" name="name">
-          <a-input v-model:value="portfolioForm.name" placeholder="如 默认组合" />
-        </a-form-item>
-        <a-form-item label="本位币" name="baseCurrency">
-          <a-select v-model:value="portfolioForm.baseCurrency">
-            <a-select-option value="CNY">人民币 (CNY)</a-select-option>
-            <a-select-option value="USD">美元 (USD)</a-select-option>
-            <a-select-option value="HKD">港币 (HKD)</a-select-option>
-          </a-select>
-        </a-form-item>
-        <a-form-item label="基准指数" name="benchmarkCode">
-          <a-input v-model:value="portfolioForm.benchmarkCode" placeholder="如 000300 (沪深300，选填)" />
-        </a-form-item>
-      </a-form>
-    </a-modal>
-
     <!-- 券商账户弹窗 -->
     <a-modal
       :visible="accountModalVisible"
@@ -190,30 +82,61 @@
       @cancel="accountModalVisible = false"
     >
       <a-form ref="accountFormRef" :model="accountForm" :rules="accountRules" layout="vertical">
-        <a-form-item label="账户名称" name="accountName">
-          <a-input v-model:value="accountForm.accountName" placeholder="如 招商证券主账户" />
+        <a-form-item label="券商机构" name="brokerPreset">
+          <a-select
+            v-model:value="selectedBrokerPreset"
+            placeholder="请选择券商或基金平台"
+            show-search
+            :filter-option="filterBrokerOption"
+            @change="handleBrokerPresetChange"
+          >
+            <a-select-opt-group v-for="group in BROKER_GROUPS" :key="group.label" :label="group.label">
+              <a-select-option
+                v-for="item in group.options"
+                :key="item.code"
+                :value="item.code"
+                :label="`${item.name} ${item.code}`"
+              >
+                {{ item.name }}
+                <span v-if="item.code !== CUSTOM_BROKER_KEY" class="broker-option-code">({{ item.code }})</span>
+              </a-select-option>
+            </a-select-opt-group>
+          </a-select>
         </a-form-item>
-        <a-form-item label="券商机构" name="brokerName">
-          <a-input v-model:value="accountForm.brokerName" placeholder="如 招商证券" />
+        <a-form-item v-if="isCustomBroker" label="自定义机构名称" name="brokerName">
+          <a-input v-model:value="accountForm.brokerName" placeholder="请输入券商或平台名称" />
+        </a-form-item>
+        <a-form-item :label="isCustomBroker ? '券商代码 (选填)' : '券商代码'" name="brokerCode">
+          <a-input
+            v-model:value="accountForm.brokerCode"
+            :disabled="!isCustomBroker"
+            :placeholder="isCustomBroker ? '选填，留空默认 OTHER' : '随券商机构自动填充'"
+          />
         </a-form-item>
         <a-form-item label="账户类型" name="accountType">
           <a-select v-model:value="accountForm.accountType">
-            <a-select-option value="SECURITIES">证券账户</a-select-option>
-            <a-select-option value="FUND">基金账户</a-select-option>
-            <a-select-option value="MARGIN">信用/两融账户</a-select-option>
-            <a-select-option value="FUTURES">期货账户</a-select-option>
+            <a-select-option
+              v-for="opt in availableAccountTypes"
+              :key="opt.value"
+              :value="opt.value"
+            >
+              {{ opt.label }}
+            </a-select-option>
           </a-select>
-        </a-form-item>
-        <a-form-item label="券商代码 (选填)" name="brokerCode">
-          <a-input v-model:value="accountForm.brokerCode" placeholder="如 CMS" />
         </a-form-item>
         <a-form-item label="同步方式" name="syncMode">
           <a-select v-model:value="accountForm.syncMode">
-            <a-select-option value="MANUAL">手动导入（交割单文件）</a-select-option>
-            <a-select-option value="EM_WEB">网页交易自动同步（东财 jywg）</a-select-option>
-            <a-select-option value="EASYTRADER">客户端自动化（easytrader）</a-select-option>
+            <a-select-option
+              v-for="opt in availableSyncModes"
+              :key="opt.value"
+              :value="opt.value"
+            >
+              {{ opt.label }}
+            </a-select-option>
           </a-select>
-          <p class="sync-mode-hint">选择自动同步的账户，需先在右上角用户菜单配置对应渠道的交易 Cookie / 客户端服务</p>
+          <p v-if="accountForm.syncMode !== 'MANUAL'" class="sync-mode-hint">
+            选择自动同步的账户，需先在右上角用户菜单配置对应渠道的交易 Cookie / 客户端服务
+          </p>
         </a-form-item>
       </a-form>
     </a-modal>
@@ -221,29 +144,23 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, reactive } from 'vue';
+import { ref, reactive, computed } from 'vue';
 import { message } from 'ant-design-vue';
 import type { FormInstance, TableColumnType } from 'ant-design-vue';
 import type {
-  UserPortfolioVO,
   BrokerAccountVO,
   AccountType,
-  PortfolioCreateRequest,
-  PortfolioUpdateRequest,
   BrokerAccountCreateRequest,
   BrokerAccountUpdateRequest
 } from '@/types/portfolio';
 import { ACCOUNT_TYPE_LABELS, SYNC_MODE_LABELS } from '@/types/portfolio';
 import type { SyncMode } from '@/types/portfolio';
 import {
-  savePortfolio,
-  deletePortfolio,
   saveAccount,
   deleteAccount
 } from '@/api/portfolio';
 
 const props = defineProps<{
-  portfolioList: UserPortfolioVO[];
   currentPortfolioId?: number;
   accounts: BrokerAccountVO[];
   loading: boolean;
@@ -253,97 +170,182 @@ const emit = defineEmits<{
   (e: 'refresh'): void;
 }>();
 
-const portfolioColumns: TableColumnType<UserPortfolioVO>[] = [
-  { title: '组合名称', dataIndex: 'name', key: 'name', width: 220 },
-  { title: '本位币', dataIndex: 'baseCurrency', key: 'baseCurrency', width: 120 },
-  { title: '基准指数', dataIndex: 'benchmark', key: 'benchmark', width: 140 },
-  { title: '创建时间', dataIndex: 'createTime', key: 'createTime', width: 200 },
-  { title: '操作', dataIndex: 'action', key: 'action', width: 130, align: 'center' }
-];
-
 const accountColumns: TableColumnType<BrokerAccountVO>[] = [
-  { title: '账户名称', dataIndex: 'accountName', key: 'accountName', width: 180 },
-  { title: '券商机构', dataIndex: 'brokerName', key: 'brokerName', width: 140 },
+  { title: '券商机构', dataIndex: 'brokerName', key: 'brokerName', width: 150 },
   { title: '账户类型', dataIndex: 'accountType', key: 'accountType', width: 120 },
-  { title: '资金账号', dataIndex: 'accountNoMasked', key: 'accountNoMasked', width: 130 },
   { title: '券商代码', dataIndex: 'brokerCode', key: 'brokerCode', width: 110 },
   { title: '同步方式', dataIndex: 'syncMode', key: 'syncMode', width: 150 },
   { title: '状态', dataIndex: 'status', key: 'status', width: 100 },
   { title: '操作', dataIndex: 'action', key: 'action', width: 130, align: 'center' }
 ];
 
-// 组合表单
-const portfolioModalVisible = ref(false);
-const portfolioSubmitting = ref(false);
-const editingPortfolio = ref<UserPortfolioVO | null>(null);
-const portfolioFormRef = ref<FormInstance>();
-const portfolioForm = reactive<PortfolioCreateRequest & PortfolioUpdateRequest>({
-  name: '',
-  baseCurrency: 'CNY',
-  benchmarkCode: ''
-});
+interface BrokerPreset {
+  code: string;
+  aliases?: string[];
+  name: string;
+  defaultAccountType: AccountType;
+  accountTypes: AccountType[];
+  defaultSyncMode: SyncMode;
+  syncModes: SyncMode[];
+}
 
-const portfolioRules = {
-  name: [{ required: true, message: '请输入组合名称', trigger: 'blur' }]
+const CUSTOM_BROKER_KEY = '__CUSTOM__';
+
+const ALL_ACCOUNT_TYPE_OPTIONS: { value: AccountType; label: string }[] = [
+  { value: 'SECURITIES', label: '证券账户' },
+  { value: 'FUND', label: '基金账户' },
+  { value: 'MARGIN', label: '信用/两融账户' },
+  { value: 'FUTURES', label: '期货账户' }
+];
+
+const ALL_SYNC_MODE_OPTIONS: { value: SyncMode; label: string }[] = [
+  { value: 'MANUAL', label: '手动导入（交割单文件）' },
+  { value: 'EM_WEB', label: '网页交易自动同步（东财 jywg）' },
+  { value: 'EASYTRADER', label: '客户端自动化（easytrader）' }
+];
+
+const SECURITIES_TYPES: AccountType[] = ['SECURITIES', 'MARGIN', 'FUND'];
+const STANDARD_BROKER_SYNC: SyncMode[] = ['MANUAL', 'EASYTRADER'];
+
+const CUSTOM_BROKER_PRESET: BrokerPreset = {
+  code: CUSTOM_BROKER_KEY,
+  name: '其他机构（自定义）',
+  defaultAccountType: 'SECURITIES',
+  accountTypes: ['SECURITIES', 'FUND', 'MARGIN', 'FUTURES'],
+  defaultSyncMode: 'MANUAL',
+  syncModes: STANDARD_BROKER_SYNC
 };
 
-const openPortfolioModal = (portfolio?: UserPortfolioVO) => {
-  editingPortfolio.value = portfolio || null;
-  if (portfolio) {
-    portfolioForm.name = portfolio.name;
-    portfolioForm.baseCurrency = portfolio.baseCurrency || 'CNY';
-    portfolioForm.benchmarkCode = portfolio.benchmarkCode || '';
-  } else {
-    portfolioForm.name = '';
-    portfolioForm.baseCurrency = 'CNY';
-    portfolioForm.benchmarkCode = '';
+const BROKER_GROUPS: { label: string; options: BrokerPreset[] }[] = [
+  {
+    label: '证券公司',
+    options: [
+      {
+        code: 'EM',
+        aliases: ['EASTMONEY'],
+        name: '东方财富证券',
+        defaultAccountType: 'SECURITIES',
+        accountTypes: SECURITIES_TYPES,
+        defaultSyncMode: 'EM_WEB',
+        syncModes: ['EM_WEB', 'EASYTRADER', 'MANUAL']
+      },
+      {
+        code: 'CMS',
+        name: '招商证券',
+        defaultAccountType: 'SECURITIES',
+        accountTypes: SECURITIES_TYPES,
+        defaultSyncMode: 'MANUAL',
+        syncModes: STANDARD_BROKER_SYNC
+      },
+      {
+        code: 'HTSC',
+        name: '华泰证券',
+        defaultAccountType: 'SECURITIES',
+        accountTypes: SECURITIES_TYPES,
+        defaultSyncMode: 'MANUAL',
+        syncModes: STANDARD_BROKER_SYNC
+      },
+      {
+        code: 'CITICS',
+        name: '中信证券',
+        defaultAccountType: 'SECURITIES',
+        accountTypes: SECURITIES_TYPES,
+        defaultSyncMode: 'MANUAL',
+        syncModes: STANDARD_BROKER_SYNC
+      },
+      {
+        code: 'GTJA',
+        name: '国泰海通',
+        defaultAccountType: 'SECURITIES',
+        accountTypes: SECURITIES_TYPES,
+        defaultSyncMode: 'MANUAL',
+        syncModes: STANDARD_BROKER_SYNC
+      },
+      {
+        code: 'GF',
+        name: '广发证券',
+        defaultAccountType: 'SECURITIES',
+        accountTypes: SECURITIES_TYPES,
+        defaultSyncMode: 'MANUAL',
+        syncModes: STANDARD_BROKER_SYNC
+      },
+      {
+        code: 'YINHE',
+        name: '中国银河证券',
+        defaultAccountType: 'SECURITIES',
+        accountTypes: SECURITIES_TYPES,
+        defaultSyncMode: 'MANUAL',
+        syncModes: STANDARD_BROKER_SYNC
+      },
+      {
+        code: 'PINGAN',
+        name: '平安证券',
+        defaultAccountType: 'SECURITIES',
+        accountTypes: SECURITIES_TYPES,
+        defaultSyncMode: 'MANUAL',
+        syncModes: STANDARD_BROKER_SYNC
+      },
+      {
+        code: 'GUOSEN',
+        name: '国信证券',
+        defaultAccountType: 'SECURITIES',
+        accountTypes: SECURITIES_TYPES,
+        defaultSyncMode: 'MANUAL',
+        syncModes: STANDARD_BROKER_SYNC
+      },
+      {
+        code: 'CSC',
+        name: '中信建投',
+        defaultAccountType: 'SECURITIES',
+        accountTypes: SECURITIES_TYPES,
+        defaultSyncMode: 'MANUAL',
+        syncModes: STANDARD_BROKER_SYNC
+      }
+    ]
+  },
+  {
+    label: '场外基金平台',
+    options: [
+      {
+        code: 'TIANTIAN',
+        name: '天天基金',
+        defaultAccountType: 'FUND',
+        accountTypes: ['FUND'],
+        defaultSyncMode: 'MANUAL',
+        syncModes: ['MANUAL']
+      },
+      {
+        code: 'ALIPAY',
+        name: '支付宝基金',
+        defaultAccountType: 'FUND',
+        accountTypes: ['FUND'],
+        defaultSyncMode: 'MANUAL',
+        syncModes: ['MANUAL']
+      }
+    ]
+  },
+  {
+    label: '其他',
+    options: [CUSTOM_BROKER_PRESET]
   }
-  portfolioModalVisible.value = true;
+];
+
+const BROKER_PRESETS: BrokerPreset[] = BROKER_GROUPS.flatMap(g => g.options);
+
+const findPresetByCode = (code?: string): BrokerPreset | undefined => {
+  if (!code) return undefined;
+  const upper = code.trim().toUpperCase();
+  return BROKER_PRESETS.find(
+    p => p.code !== CUSTOM_BROKER_KEY && (p.code === upper || p.aliases?.includes(upper))
+  );
 };
 
-const handleSavePortfolio = async () => {
-  try {
-    await portfolioFormRef.value?.validate();
-    portfolioSubmitting.value = true;
-    await savePortfolio({
-      id: editingPortfolio.value?.id,
-      name: portfolioForm.name,
-      baseCurrency: portfolioForm.baseCurrency,
-      benchmarkCode: portfolioForm.benchmarkCode
-    });
-    message.success(editingPortfolio.value ? '组合修改成功' : '组合创建成功');
-    portfolioModalVisible.value = false;
-    emit('refresh');
-  } catch (err: any) {
-    if (err?.message) message.error(err.message);
-  } finally {
-    portfolioSubmitting.value = false;
-  }
-};
-
-const handleSetDefaultPortfolio = async (portfolio: UserPortfolioVO) => {
-  try {
-    await savePortfolio({
-      id: portfolio.id,
-      name: portfolio.name,
-      baseCurrency: portfolio.baseCurrency,
-      defaultPortfolio: true
-    });
-    message.success('已设为默认组合');
-    emit('refresh');
-  } catch (err: any) {
-    message.error(err?.message || '设置失败');
-  }
-};
-
-const handleDeletePortfolio = async (portfolioId: number) => {
-  try {
-    await deletePortfolio(portfolioId);
-    message.success('组合已删除');
-    emit('refresh');
-  } catch (err: any) {
-    message.error(err?.message || '删除失败');
-  }
+const findPresetByName = (name?: string): BrokerPreset | undefined => {
+  if (!name) return undefined;
+  const trimmed = name.trim();
+  return BROKER_PRESETS.find(
+    p => p.code !== CUSTOM_BROKER_KEY && (p.name === trimmed || trimmed.includes(p.name.replace(/证券$/, '')))
+  );
 };
 
 // 账户表单
@@ -351,6 +353,7 @@ const accountModalVisible = ref(false);
 const accountSubmitting = ref(false);
 const editingAccount = ref<BrokerAccountVO | null>(null);
 const accountFormRef = ref<FormInstance>();
+const selectedBrokerPreset = ref<string>('EM');
 const accountForm = reactive<BrokerAccountCreateRequest & BrokerAccountUpdateRequest>({
   portfolioId: 0,
   accountName: '',
@@ -360,8 +363,80 @@ const accountForm = reactive<BrokerAccountCreateRequest & BrokerAccountUpdateReq
   syncMode: 'MANUAL'
 });
 
-const accountRules = {
-  accountName: [{ required: true, message: '请输入账户名称', trigger: 'blur' }]
+const currentPreset = computed<BrokerPreset>(
+  () => BROKER_PRESETS.find(p => p.code === selectedBrokerPreset.value) ?? CUSTOM_BROKER_PRESET
+);
+
+const isCustomBroker = computed(() => selectedBrokerPreset.value === CUSTOM_BROKER_KEY);
+
+const availableAccountTypes = computed(() => {
+  const allowed = new Set(currentPreset.value.accountTypes);
+  if (accountForm.accountType) allowed.add(accountForm.accountType as AccountType);
+  return ALL_ACCOUNT_TYPE_OPTIONS.filter(opt => allowed.has(opt.value));
+});
+
+const availableSyncModes = computed(() => {
+  const allowed = new Set(currentPreset.value.syncModes);
+  if (accountForm.syncMode) allowed.add(accountForm.syncMode as SyncMode);
+  return ALL_SYNC_MODE_OPTIONS.filter(opt => allowed.has(opt.value));
+});
+
+const accountRules = computed(() => ({
+  brokerName: isCustomBroker.value
+    ? [{ required: true, message: '请输入券商或平台名称', trigger: 'blur' }]
+    : []
+}));
+
+const buildDefaultAccountName = (
+  brokerName: string,
+  accountType: AccountType,
+  excludeId?: number
+): string => {
+  const baseName =
+    accountType === 'MARGIN'
+      ? `${brokerName}（两融）`
+      : accountType === 'FUTURES'
+        ? `${brokerName}（期货）`
+        : brokerName;
+  const existingNames = new Set(
+    props.accounts
+      .filter(acc => acc.id !== excludeId)
+      .map(acc => acc.accountName?.trim())
+      .filter(Boolean)
+  );
+  if (!existingNames.has(baseName)) {
+    return baseName;
+  }
+  let index = 2;
+  while (existingNames.has(`${baseName} ${index}`)) {
+    index++;
+  }
+  return `${baseName} ${index}`;
+};
+
+const filterBrokerOption = (input: string, option?: { label?: string; value?: string }) => {
+  const keyword = input.trim().toLowerCase();
+  if (!keyword) return true;
+  return (
+    String(option?.label || '').toLowerCase().includes(keyword) ||
+    String(option?.value || '').toLowerCase().includes(keyword)
+  );
+};
+
+const handleBrokerPresetChange = (code: string) => {
+  const preset = BROKER_PRESETS.find(p => p.code === code);
+  if (!preset) return;
+  if (code === CUSTOM_BROKER_KEY) {
+    accountForm.brokerName = '';
+    accountForm.brokerCode = '';
+    accountForm.accountType = preset.defaultAccountType;
+    accountForm.syncMode = preset.defaultSyncMode;
+    return;
+  }
+  accountForm.brokerName = preset.name;
+  accountForm.brokerCode = preset.code;
+  accountForm.accountType = preset.defaultAccountType;
+  accountForm.syncMode = preset.defaultSyncMode;
 };
 
 const openAccountModal = (acc?: BrokerAccountVO) => {
@@ -369,39 +444,61 @@ const openAccountModal = (acc?: BrokerAccountVO) => {
   if (acc) {
     accountForm.portfolioId = acc.portfolioId;
     accountForm.accountName = acc.accountName;
-    accountForm.brokerName = acc.brokerName || '';
+    const matched = findPresetByCode(acc.brokerCode) || findPresetByName(acc.brokerName);
+    if (matched) {
+      selectedBrokerPreset.value = matched.code;
+      accountForm.brokerName = matched.name;
+      accountForm.brokerCode = matched.code;
+    } else {
+      selectedBrokerPreset.value = CUSTOM_BROKER_KEY;
+      accountForm.brokerName = acc.brokerName || '';
+      accountForm.brokerCode = acc.brokerCode || '';
+    }
     accountForm.accountType = acc.accountType || 'SECURITIES';
-    accountForm.brokerCode = acc.brokerCode || '';
     accountForm.syncMode = acc.syncMode || 'MANUAL';
   } else {
     accountForm.portfolioId = props.currentPortfolioId || 0;
     accountForm.accountName = '';
-    accountForm.brokerName = '';
-    accountForm.accountType = 'SECURITIES';
-    accountForm.brokerCode = '';
-    accountForm.syncMode = 'MANUAL';
+    selectedBrokerPreset.value = 'EM';
+    handleBrokerPresetChange('EM');
   }
   accountModalVisible.value = true;
+  accountFormRef.value?.clearValidate();
 };
 
 const handleSaveAccount = async () => {
   try {
     await accountFormRef.value?.validate();
     accountSubmitting.value = true;
+    const resolvedBrokerCode = isCustomBroker.value
+      ? (accountForm.brokerCode?.trim().toUpperCase() || 'OTHER')
+      : currentPreset.value.code;
+    const resolvedBrokerName = isCustomBroker.value
+      ? (accountForm.brokerName?.trim() || '自定义机构')
+      : currentPreset.value.name;
+    const editing = editingAccount.value;
+    const brokerOrTypeChanged =
+      !editing ||
+      editing.brokerName !== resolvedBrokerName ||
+      editing.accountType !== accountForm.accountType ||
+      !editing.accountName?.trim();
+    const resolvedAccountName = brokerOrTypeChanged
+      ? buildDefaultAccountName(resolvedBrokerName, accountForm.accountType as AccountType, editing?.id)
+      : editing.accountName.trim();
     await saveAccount({
-      id: editingAccount.value?.id,
+      id: editing?.id,
       portfolioId: props.currentPortfolioId || 1,
-      accountName: accountForm.accountName,
-      brokerName: accountForm.brokerName,
+      accountName: resolvedAccountName,
+      brokerName: resolvedBrokerName,
       accountType: accountForm.accountType,
-      brokerCode: accountForm.brokerCode || getBrokerCode(accountForm.brokerName),
+      brokerCode: resolvedBrokerCode,
       syncMode: accountForm.syncMode
     });
     message.success(editingAccount.value ? '账户修改成功' : '券商账户创建成功');
     accountModalVisible.value = false;
     emit('refresh');
   } catch (err: any) {
-    if (err?.message) message.error(err.message);
+    if (!err?.handled && err?.message) message.error(err.message);
   } finally {
     accountSubmitting.value = false;
   }
@@ -413,17 +510,12 @@ const handleDeleteAccount = async (accountId: number) => {
     message.success('券商账户已删除');
     emit('refresh');
   } catch (err: any) {
-    message.error(err?.message || '删除失败');
+    if (!err?.handled) message.error(err?.message || '删除失败');
   }
 };
 
 const getBrokerCode = (name?: string): string => {
-  if (!name) return 'CMS';
-  if (name.includes('招商')) return 'CMS';
-  if (name.includes('华泰')) return 'HTSC';
-  if (name.includes('中信')) return 'CITICS';
-  if (name.includes('广发')) return 'GF';
-  return 'BROKER';
+  return findPresetByName(name)?.code || 'OTHER';
 };
 </script>
 
@@ -630,5 +722,11 @@ const getBrokerCode = (name?: string): string => {
   margin: 4px 0 0;
   font-size: 12px;
   color: var(--color-text-secondary, #999);
+}
+
+.broker-option-code {
+  color: #94a3b8;
+  font-size: 12px;
+  margin-left: 4px;
 }
 </style>

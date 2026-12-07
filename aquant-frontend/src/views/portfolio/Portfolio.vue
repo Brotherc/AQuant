@@ -1,8 +1,7 @@
 <template>
   <div class="portfolio-page-container">
-    <!-- 1. 顶部步骤向导横幅 (4 步流程卡片置顶) -->
+    <!-- 1. 顶部步骤向导横幅 (3 步流程卡片置顶) -->
     <PortfolioStepBanner
-      :has-portfolio="portfolioList.length > 0"
       :has-account="accounts.length > 0"
       :has-trade="trades.length > 0 || !!tradeTotal"
       @step-click="handleStepClick"
@@ -29,11 +28,21 @@
           <span class="select-label">当前组合</span>
           <a-select
             v-model:value="currentPortfolioId"
+            :open="portfolioSelectOpen"
             placeholder="请选择组合"
             class="header-select portfolio-select"
             :loading="portfolioLoading"
+            @dropdownVisibleChange="(open: boolean) => (portfolioSelectOpen = open)"
             @change="handlePortfolioChange"
           >
+            <template #dropdownRender="{ menuNode: menu }">
+              <VNodes :vnodes="menu" />
+              <div class="portfolio-dropdown-divider"></div>
+              <div class="portfolio-dropdown-footer" @mousedown.prevent @click="openPortfolioManageModal">
+                <setting-outlined />
+                <span>管理组合</span>
+              </div>
+            </template>
             <a-select-option
               v-for="p in portfolioList"
               :key="p.id"
@@ -176,17 +185,10 @@
 
       <!-- Tab 3: 账户与资金 -->
       <div v-show="activeTabKey === 'account'" class="tab-pane-account">
-        <!-- 顶部绑定横幅 -->
-        <AccountFundBanner
-          :has-portfolio="portfolioList.length > 0"
-          :has-account="accounts.length > 0"
-        />
-
         <a-row :gutter="[16, 16]">
-          <!-- 左侧投资组合与券商账户 (14/24) -->
+          <!-- 左侧券商账户管理 (14/24) -->
           <a-col :xs="24" :lg="14">
             <AccountManager
-              :portfolio-list="portfolioList"
               :current-portfolio-id="currentPortfolioId"
               :accounts="accounts"
               :loading="accountLoading"
@@ -250,13 +252,21 @@
       :initial-data="quickTradeInitialData"
       @success="handleTradeSuccess"
     />
+
+    <!-- 投资组合管理弹窗 -->
+    <PortfolioManageModal
+      v-model:visible="portfolioManageVisible"
+      :portfolio-list="portfolioList"
+      :loading="portfolioLoading"
+      @refresh="handleAccountManagerRefresh"
+    />
   </div>
 </template>
 
 <script lang="ts" setup>
-import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue';
+import { ref, computed, defineComponent, onMounted, onUnmounted, watch, nextTick } from 'vue';
 import { message } from 'ant-design-vue';
-import { SyncOutlined } from '@ant-design/icons-vue';
+import { SyncOutlined, SettingOutlined } from '@ant-design/icons-vue';
 
 import type {
   UserPortfolioVO,
@@ -296,7 +306,6 @@ import TradeSummaryCards from './components/TradeSummaryCards.vue';
 import TradeTable from './components/TradeTable.vue';
 import TradeSideActions from './components/TradeSideActions.vue';
 
-import AccountFundBanner from './components/AccountFundBanner.vue';
 import AccountManager from './components/AccountManager.vue';
 import CashManager from './components/CashManager.vue';
 
@@ -306,11 +315,31 @@ import ImportBatchTable from './components/ImportBatchTable.vue';
 
 import PositionInitModal from './components/PositionInitModal.vue';
 import TradeFormModal from './components/TradeFormModal.vue';
+import PortfolioManageModal from './components/PortfolioManageModal.vue';
+
+const VNodes = defineComponent({
+  props: {
+    vnodes: {
+      type: Object,
+      required: true
+    }
+  },
+  render() {
+    return this.vnodes;
+  }
+});
 
 // 页面状态
 const activeTabKey = ref('overview');
 const currentPortfolioId = ref<number | undefined>(undefined);
 const selectedAccountId = ref<number | undefined>(undefined);
+const portfolioSelectOpen = ref(false);
+const portfolioManageVisible = ref(false);
+
+const openPortfolioManageModal = () => {
+  portfolioSelectOpen.value = false;
+  portfolioManageVisible.value = true;
+};
 
 // 数据源驱动：不同券商指标不同，切换数据源即动态加载其专属页面（见 ./sources/registry.ts）。
 // 默认跟随选中账户所属券商（组合加载/切换账户时自动切换）；也可手动切回本地计算口径
@@ -420,23 +449,7 @@ const loadAccounts = async () => {
     accounts.value = accList || [];
     if (selectedAccountId.value && !accounts.value.some((a) => a.id === selectedAccountId.value)) {
       selectedAccountId.value = undefined;
-    }
-    // 恢复上次的选择（刷新后保持数据源与账户不回退）；无记录时默认选中带专属页面的券商账户
-    const savedAccountId = Number(localStorage.getItem('portfolio_selected_account')) || undefined;
-    const savedSource = localStorage.getItem('portfolio_data_source');
-    // 券商源仅在最近一次同步成功时才恢复（否则会话/数据不可用，回落本地计算页签）
-    const brokerSnapshotOk = localStorage.getItem('portfolio_broker_snapshot_ok') === '1';
-    if (savedAccountId && accounts.value.some((a) => a.id === savedAccountId)) {
-      selectedAccountId.value = savedAccountId;
-      if (savedSource && (savedSource === 'LOCAL' || brokerSnapshotOk)) {
-        dataSource.value = savedSource as PortfolioDataSource;
-      }
-    } else if (!selectedAccountId.value) {
-      const brokerAccount = accounts.value.find((acc) => findSourceByBrokerCode(acc.brokerCode)?.view);
-      if (brokerAccount) {
-        selectedAccountId.value = brokerAccount.id;
-        dataSource.value = findSourceByBrokerCode(brokerAccount.brokerCode)?.key ?? 'LOCAL';
-      }
+      dataSource.value = 'LOCAL';
     }
   } catch (err: any) {
     message.error(err?.message || '获取券商账户失败');
@@ -521,20 +534,10 @@ const loadImportBatches = async () => {
 
 const handlePortfolioChange = async () => {
   selectedAccountId.value = undefined;
+  dataSource.value = 'LOCAL';
   await loadAccounts();
   await loadActiveTabData();
 };
-
-watch(dataSource, (value) => {
-  localStorage.setItem('portfolio_data_source', value);
-});
-watch(selectedAccountId, (value) => {
-  if (value) {
-    localStorage.setItem('portfolio_selected_account', String(value));
-  } else {
-    localStorage.removeItem('portfolio_selected_account');
-  }
-});
 
 const handleAccountChange = () => {
   // 切换券商账户时数据源自动跟随该账户所属券商
@@ -576,9 +579,9 @@ const goToLocalTab = (tabKey: 'overview' | 'trades' | 'account' | 'import') => {
 };
 
 const handleStepClick = (step: number) => {
-  if (step === 1 || step === 2) {
+  if (step === 1) {
     goToLocalTab('account');
-  } else if (step === 3) {
+  } else if (step === 2) {
     goToLocalTab('import');
   } else {
     goToLocalTab('overview');
@@ -586,10 +589,7 @@ const handleStepClick = (step: number) => {
 };
 
 const handleCtaClick = () => {
-  if (!portfolioList.value || portfolioList.value.length === 0) {
-    // 尚未创建组合 -> 跳转到 账户与资金
-    goToLocalTab('account');
-  } else if (!accounts.value || accounts.value.length === 0) {
+  if (!accounts.value || accounts.value.length === 0) {
     // 尚未添加券商账户 -> 跳转到 账户与资金
     goToLocalTab('account');
   } else if (!trades.value || (trades.value.length === 0 && !tradeTotal.value)) {
@@ -874,5 +874,28 @@ const handleBrokerSyncStarted = () => {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.portfolio-dropdown-divider {
+  height: 1px;
+  background: #f1f5f9;
+  margin: 4px 0;
+}
+
+.portfolio-dropdown-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  font-size: 13px;
+  color: #334155;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.portfolio-dropdown-footer:hover {
+  background: #f1f5f9;
+  color: #0f172a;
 }
 </style>

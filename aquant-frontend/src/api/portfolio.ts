@@ -21,6 +21,15 @@ import type {
   TradePageQuery
 } from '@/types/portfolio';
 
+const unwrapResponse = <T>(res: { data?: ResponseDTO<T> }): T => {
+  if (!res.data?.success) {
+    const err = new Error(res.data?.message || '请求失败') as Error & { handled?: boolean };
+    err.handled = true;
+    throw err;
+  }
+  return res.data.data;
+};
+
 // -------------------------------------------------------------
 // 1. 投资组合管理
 // -------------------------------------------------------------
@@ -34,7 +43,7 @@ export const getPortfolioList = async (): Promise<UserPortfolio[]> => {
 /** 创建或修改投资组合（id 为空表示新建） */
 export const savePortfolio = async (data: PortfolioSaveReq): Promise<UserPortfolio> => {
   const res = await request.post<ResponseDTO<UserPortfolio>>('/portfolio/save', data);
-  return res.data?.data;
+  return unwrapResponse(res);
 };
 export const createPortfolio = savePortfolio;
 export const updatePortfolio = (id: number, data: Partial<PortfolioSaveReq>) => {
@@ -43,9 +52,10 @@ export const updatePortfolio = (id: number, data: Partial<PortfolioSaveReq>) => 
 
 /** 删除投资组合 */
 export const deletePortfolio = async (portfolioId: number): Promise<void> => {
-  await request.post<ResponseDTO<void>>('/portfolio/delete', null, {
+  const res = await request.post<ResponseDTO<void>>('/portfolio/delete', null, {
     params: { portfolioId }
   });
+  unwrapResponse(res);
 };
 
 // -------------------------------------------------------------
@@ -63,7 +73,7 @@ export const getAccountList = async (portfolioId: number): Promise<BrokerAccount
 /** 创建或修改券商账户 */
 export const saveAccount = async (data: BrokerAccountSaveReq): Promise<BrokerAccount> => {
   const res = await request.post<ResponseDTO<BrokerAccount>>('/portfolio/account/save', data);
-  return res.data?.data;
+  return unwrapResponse(res);
 };
 export const createAccount = saveAccount;
 export const updateAccount = (id: number, data: Partial<BrokerAccountSaveReq>) => {
@@ -72,9 +82,10 @@ export const updateAccount = (id: number, data: Partial<BrokerAccountSaveReq>) =
 
 /** 删除券商账户 */
 export const deleteAccount = async (accountId: number): Promise<void> => {
-  await request.post<ResponseDTO<void>>('/portfolio/account/delete', null, {
+  const res = await request.post<ResponseDTO<void>>('/portfolio/account/delete', null, {
     params: { accountId }
   });
+  unwrapResponse(res);
 };
 
 // -------------------------------------------------------------
