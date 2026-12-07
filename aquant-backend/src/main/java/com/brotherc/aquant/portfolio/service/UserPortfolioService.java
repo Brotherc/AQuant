@@ -415,12 +415,13 @@ public class UserPortfolioService {
                 .toList();
     }
 
-    public List<UserPortfolioImportBatch> getImportBatches(Long accountId) {
+    public List<PortfolioImportBatchVO> getImportBatches(Long accountId) {
         getAccount(accountId, UserContext.requireCurrentUserId());
-        return importBatchRepository.findAllByAccountIdOrderByCreateTimeDesc(accountId);
+        return importBatchRepository.findAllByAccountIdOrderByCreateTimeDesc(accountId)
+                .stream().map(PortfolioImportBatchVO::from).toList();
     }
 
-    public List<UserPortfolioImportBatch> getImportBatches(Long portfolioId, Long accountId) {
+    public List<PortfolioImportBatchVO> getImportBatches(Long portfolioId, Long accountId) {
         Long userId = UserContext.requireCurrentUserId();
         getPortfolio(portfolioId, userId);
         List<Long> accountIds = getTargetAccounts(portfolioId, accountId, userId).stream()
@@ -429,7 +430,8 @@ public class UserPortfolioService {
         if (accountIds.isEmpty()) {
             return List.of();
         }
-        return importBatchRepository.findAllByAccountIdInOrderByCreateTimeDesc(accountIds);
+        return importBatchRepository.findAllByAccountIdInOrderByCreateTimeDesc(accountIds)
+                .stream().map(PortfolioImportBatchVO::from).toList();
     }
 
     @Transactional(rollbackFor = Exception.class)

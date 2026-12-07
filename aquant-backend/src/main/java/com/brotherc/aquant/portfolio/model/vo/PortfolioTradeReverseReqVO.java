@@ -14,4 +14,5 @@ public class PortfolioTradeReverseReqVO {
     @Schema(description = "交易流水ID", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotNull(message = "交易流水ID不能为空")
     private Long tradeId;
+
 }

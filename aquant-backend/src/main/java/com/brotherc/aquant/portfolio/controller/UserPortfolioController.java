@@ -4,7 +4,6 @@ import com.brotherc.aquant.common.exception.ExceptionEnum;
 import com.brotherc.aquant.common.model.dto.ResponseDTO;
 import com.brotherc.aquant.portfolio.entity.UserPortfolioAccountSnapshot;
 import com.brotherc.aquant.portfolio.entity.UserPortfolioCash;
-import com.brotherc.aquant.portfolio.entity.UserPortfolioImportBatch;
 import com.brotherc.aquant.portfolio.model.vo.*;
 import com.brotherc.aquant.portfolio.service.UserPortfolioService;
 import com.brotherc.aquant.portfolio.service.PortfolioTradeImportService;
@@ -175,28 +174,28 @@ public class UserPortfolioController {
 
     @Operation(summary = "撤销整个交易导入批次")
     @PostMapping("/importBatch/reverse")
-    public ResponseDTO<Void> reverseImportBatch(@RequestParam Long accountId, @RequestParam Long batchId) {
-        portfolioService.reverseImportBatch(accountId, batchId);
+    public ResponseDTO<Void> reverseImportBatch(@Valid @ParameterObject PortfolioImportBatchReverseReqVO reqVO) {
+        portfolioService.reverseImportBatch(reqVO.getAccountId(), reqVO.getBatchId());
         return ResponseDTO.success();
     }
 
     @Operation(summary = "查询交易导入批次")
     @GetMapping("/importBatch/list")
-    public ResponseDTO<List<UserPortfolioImportBatch>> importBatchList(@RequestParam Long accountId) {
+    public ResponseDTO<List<PortfolioImportBatchVO>> importBatchList(
+            @Parameter(description = "券商账户ID", required = true) @RequestParam Long accountId) {
         return ResponseDTO.success(portfolioService.getImportBatches(accountId));
     }
 
     @Operation(summary = "查询投资组合下的交易导入批次")
     @GetMapping("/batch/list")
-    public ResponseDTO<List<UserPortfolioImportBatch>> batchList(
-            @RequestParam Long portfolioId,
-            @RequestParam(required = false) Long accountId) {
-        return ResponseDTO.success(portfolioService.getImportBatches(portfolioId, accountId));
+    public ResponseDTO<List<PortfolioImportBatchVO>> batchList(@Valid @ParameterObject PortfolioBatchListReqVO reqVO) {
+        return ResponseDTO.success(portfolioService.getImportBatches(reqVO.getPortfolioId(), reqVO.getAccountId()));
     }
 
     @Operation(summary = "按批次撤销导入交易")
     @PostMapping("/batch/reverse")
-    public ResponseDTO<Void> reverseBatch(@RequestParam Long batchId) {
+    public ResponseDTO<Void> reverseBatch(
+            @Parameter(description = "导入批次ID", required = true) @RequestParam Long batchId) {
         portfolioService.reverseImportBatch(batchId);
         return ResponseDTO.success();
     }
