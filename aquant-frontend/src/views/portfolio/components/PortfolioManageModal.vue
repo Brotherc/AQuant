@@ -3,7 +3,7 @@
     :visible="visible"
     title="投资组合管理"
     :footer="null"
-    width="760px"
+    width="840px"
     centered
     wrap-class-name="portfolio-manage-modal-wrap"
     @cancel="emit('update:visible', false)"
@@ -27,14 +27,23 @@
     >
       <template #bodyCell="{ column, record }">
         <template v-if="column.dataIndex === 'name'">
-          <div class="portfolio-name-row">
-            <span class="name-text">{{ record.name }}</span>
-            <span v-if="record.isDefault === 1 || record.defaultPortfolio" class="default-badge">默认</span>
-          </div>
+          <span class="name-text">{{ record.name }}</span>
         </template>
 
         <template v-else-if="column.dataIndex === 'benchmark'">
           <span class="text-muted">{{ formatBenchmark(record.benchmarkCode) }}</span>
+        </template>
+
+        <template v-else-if="column.dataIndex === 'defaultPortfolio'">
+          <a-switch
+            size="small"
+            class="default-switch"
+            :checked="isDefaultPortfolio(record)"
+            :disabled="isDefaultPortfolio(record) || settingDefaultId !== null"
+            :loading="settingDefaultId === record.id"
+            :title="isDefaultPortfolio(record) ? '当前默认组合' : '点击设为默认组合'"
+            @change="(checked: boolean | string | number) => checked && handleSetDefaultPortfolio(record)"
+          />
         </template>
 
         <template v-else-if="column.dataIndex === 'createTime'">
@@ -46,31 +55,26 @@
             <button class="table-op-btn op-edit" @click="openPortfolioFormModal(record)">
               编辑
             </button>
-            <a-dropdown
-              v-if="record.isDefault !== 1 && !record.defaultPortfolio || portfolioList.length > 1"
-              :trigger="['click']"
+            <button
+              v-if="isDefaultPortfolio(record)"
+              class="table-op-btn op-delete"
+              disabled
+              title="默认组合不允许删除，请先将其他组合设为默认"
             >
-              <button class="table-op-btn op-more">···</button>
-              <template #overlay>
-                <a-menu>
-                  <a-menu-item
-                    v-if="record.isDefault !== 1 && !record.defaultPortfolio"
-                    key="setDefault"
-                    @click="handleSetDefaultPortfolio(record)"
-                  >
-                    设为默认组合
-                  </a-menu-item>
-                  <a-menu-item
-                    v-if="portfolioList.length > 1"
-                    key="delete"
-                    danger
-                    @click="handleDeletePortfolio(record.id)"
-                  >
-                    删除组合
-                  </a-menu-item>
-                </a-menu>
-              </template>
-            </a-dropdown>
+              删除
+            </button>
+            <a-popconfirm
+              v-else
+              title="确定要删除该组合及关联的账户和持仓数据吗？"
+              ok-text="删除"
+              cancel-text="取消"
+              ok-type="danger"
+              @confirm="handleDeletePortfolio(record.id)"
+            >
+              <button class="table-op-btn op-delete">
+                删除
+              </button>
+            </a-popconfirm>
           </div>
         </template>
       </template>
@@ -94,8 +98,12 @@
       <a-form-item label="组合名称" name="name">
         <a-input v-model:value="portfolioForm.name" placeholder="如 默认组合" />
       </a-form-item>
-      <a-form-item label="本位币" name="baseCurrency">
-        <a-select v-model:value="portfolioForm.baseCurrency">
+      <a-form-item
+        label="本位币"
+        name="baseCurrency"
+        :extra="editingPortfolio ? '组合创建后不支持修改本位币，如需其他币种请新建组合' : undefined"
+      >
+        <a-select v-model:value="portfolioForm.baseCurrency" :disabled="!!editingPortfolio">
           <a-select-option value="CNY">人民币 (CNY)</a-select-option>
           <a-select-option value="USD">美元 (USD)</a-select-option>
           <a-select-option value="HKD">港币 (HKD)</a-select-option>
@@ -148,12 +156,16 @@ const emit = defineEmits<{
 }>();
 
 const portfolioColumns: TableColumnType<UserPortfolioVO>[] = [
-  { title: '组合名称', dataIndex: 'name', key: 'name', width: 200 },
-  { title: '本位币', dataIndex: 'baseCurrency', key: 'baseCurrency', width: 90 },
-  { title: '基准指数', dataIndex: 'benchmark', key: 'benchmark', width: 170 },
-  { title: '创建时间', dataIndex: 'createTime', key: 'createTime', width: 170 },
-  { title: '操作', dataIndex: 'action', key: 'action', width: 120, align: 'center' }
+  { title: '组合名称', dataIndex: 'name', key: 'name', width: 180 },
+  { title: '本位币', dataIndex: 'baseCurrency', key: 'baseCurrency', width: 80 },
+  { title: '基准指数', dataIndex: 'benchmark', key: 'benchmark', width: 165 },
+  { title: '默认组合', dataIndex: 'defaultPortfolio', key: 'defaultPortfolio', width: 90, align: 'center' },
+  { title: '创建时间', dataIndex: 'createTime', key: 'createTime', width: 165 },
+  { title: '操作', dataIndex: 'action', key: 'action', width: 130, align: 'center' }
 ];
+
+const isDefaultPortfolio = (portfolio: UserPortfolioVO) =>
+  portfolio.isDefault === 1 || Boolean(portfolio.defaultPortfolio);
 
 const BENCHMARK_GROUPS = [
   {
@@ -247,7 +259,10 @@ const handleSavePortfolio = async () => {
   }
 };
 
+const settingDefaultId = ref<number | null>(null);
+
 const handleSetDefaultPortfolio = async (portfolio: UserPortfolioVO) => {
+  settingDefaultId.value = portfolio.id;
   try {
     await savePortfolio({
       id: portfolio.id,
@@ -260,6 +275,8 @@ const handleSetDefaultPortfolio = async (portfolio: UserPortfolioVO) => {
     emit('refresh');
   } catch (err: any) {
     if (!err?.handled) message.error(err?.message || '设置失败');
+  } finally {
+    settingDefaultId.value = null;
   }
 };
 
@@ -371,10 +388,29 @@ const handleDeletePortfolio = async (portfolioId: number) => {
   border-color: #cbd5e1;
 }
 
-.op-more {
-  border: 1px solid #e2e8f0;
-  color: #64748b;
-  padding: 2px 6px;
+.op-delete {
+  border: 1px solid #fecaca;
+  color: #ef4444;
+}
+
+.op-delete:hover:not(:disabled) {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+.op-delete:disabled {
+  border-color: #e2e8f0;
+  color: #cbd5e1;
+  background: #f8fafc;
+  cursor: not-allowed;
+}
+
+:deep(.default-switch.ant-switch-checked) {
+  background-color: #0f172a;
+}
+
+:deep(.default-switch.ant-switch-checked.ant-switch-disabled) {
+  opacity: 0.72;
 }
 
 :deep(.clean-mgmt-table .ant-table) {

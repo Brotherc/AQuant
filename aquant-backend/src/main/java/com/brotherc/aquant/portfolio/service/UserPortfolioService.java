@@ -96,6 +96,7 @@ public class UserPortfolioService {
             }
             portfolio = new UserPortfolio();
             portfolio.setUserId(userId);
+            portfolio.setBaseCurrency(StringUtils.defaultIfBlank(reqVO.getBaseCurrency(), "CNY").toUpperCase());
             if (portfolioRepository.findAllByUserIdAndDeletedFalseOrderByDefaultPortfolioDescCreateTimeAsc(userId).isEmpty()) {
                 portfolio.setDefaultPortfolio(true);
             }
@@ -105,9 +106,13 @@ public class UserPortfolioService {
                     && portfolioRepository.existsByUserIdAndNameAndDeletedFalse(userId, name)) {
                 throw ExceptionEnum.PORTFOLIO_NAME_DUPLICATE.toException();
             }
+            String reqCurrency = StringUtils.trimToNull(reqVO.getBaseCurrency());
+            String existingCurrency = StringUtils.defaultIfBlank(portfolio.getBaseCurrency(), "CNY").toUpperCase();
+            if (reqCurrency != null && !existingCurrency.equalsIgnoreCase(reqCurrency)) {
+                throw new BusinessException(ExceptionEnum.SYS_CHECK_ERROR, "组合创建后不支持修改本位币");
+            }
         }
         portfolio.setName(name);
-        portfolio.setBaseCurrency(StringUtils.defaultIfBlank(reqVO.getBaseCurrency(), "CNY").toUpperCase());
         portfolio.setBenchmarkCode(StringUtils.trimToNull(reqVO.getBenchmarkCode()));
         if (Boolean.TRUE.equals(reqVO.getDefaultPortfolio())) {
             portfolio.setDefaultPortfolio(true);
@@ -133,18 +138,15 @@ public class UserPortfolioService {
     public void deletePortfolio(Long portfolioId) {
         Long userId = UserContext.requireCurrentUserId();
         UserPortfolio portfolio = getPortfolio(portfolioId, userId);
+        if (Boolean.TRUE.equals(portfolio.getDefaultPortfolio())) {
+            throw new BusinessException(ExceptionEnum.SYS_CHECK_ERROR, "默认组合不允许删除，请先将其他组合设为默认");
+        }
         List<UserBrokerAccount> accounts = accountRepository
                 .findAllByPortfolioIdAndUserIdAndDeletedFalseOrderByCreateTimeAsc(portfolioId, userId);
         for (UserBrokerAccount account : accounts) {
             deleteAccount(account.getId());
         }
         portfolioRepository.delete(portfolio);
-        List<UserPortfolio> remaining = portfolioRepository
-                .findAllByUserIdAndDeletedFalseOrderByDefaultPortfolioDescCreateTimeAsc(userId);
-        if (!remaining.isEmpty() && remaining.stream().noneMatch(UserPortfolio::getDefaultPortfolio)) {
-            remaining.get(0).setDefaultPortfolio(true);
-            portfolioRepository.save(remaining.get(0));
-        }
     }
 
     public List<BrokerAccountVO> getAccounts(Long portfolioId) {

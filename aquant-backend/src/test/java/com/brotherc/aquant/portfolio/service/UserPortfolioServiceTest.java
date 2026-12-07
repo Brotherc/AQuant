@@ -11,6 +11,7 @@ import com.brotherc.aquant.portfolio.entity.UserPortfolioPosition;
 import com.brotherc.aquant.portfolio.entity.UserPortfolioTrade;
 import com.brotherc.aquant.portfolio.model.vo.PortfolioImportResultVO;
 import com.brotherc.aquant.portfolio.model.vo.PortfolioDiagnosisContextVO;
+import com.brotherc.aquant.portfolio.model.vo.PortfolioSaveReqVO;
 import com.brotherc.aquant.portfolio.model.vo.PortfolioTradeBatchReqVO;
 import com.brotherc.aquant.portfolio.model.vo.PortfolioTradeSaveReqVO;
 import com.brotherc.aquant.portfolio.repository.*;
@@ -218,6 +219,42 @@ class UserPortfolioServiceTest {
         quote.setLatestPrice(new BigDecimal("12"));
         quote.setCreatedAt(LocalDateTime.of(2026, 9, 9, 15, 0));
         lenient().when(stockQuoteRepository.findByCodeIn(anyList())).thenReturn(List.of(quote));
+    }
+
+    @Test
+    void shouldRejectChangingBaseCurrencyWhenUpdatingPortfolio() {
+        UserPortfolio existing = new UserPortfolio();
+        existing.setId(5L);
+        existing.setUserId(1L);
+        existing.setName("默认组合");
+        existing.setBaseCurrency("CNY");
+        existing.setDefaultPortfolio(true);
+
+        when(portfolioRepository.findByIdAndUserIdAndDeletedFalse(5L, 1L)).thenReturn(Optional.of(existing));
+
+        PortfolioSaveReqVO req = new PortfolioSaveReqVO();
+        req.setId(5L);
+        req.setName("默认组合");
+        req.setBaseCurrency("USD");
+
+        assertThatThrownBy(() -> portfolioService.savePortfolio(req))
+                .isInstanceOf(BusinessException.class)
+                .hasMessageContaining("不支持修改本位币");
+    }
+
+    @Test
+    void shouldRejectDeletingDefaultPortfolio() {
+        UserPortfolio existing = new UserPortfolio();
+        existing.setId(5L);
+        existing.setUserId(1L);
+        existing.setName("默认组合");
+        existing.setDefaultPortfolio(true);
+
+        when(portfolioRepository.findByIdAndUserIdAndDeletedFalse(5L, 1L)).thenReturn(Optional.of(existing));
+
+        assertThatThrownBy(() -> portfolioService.deletePortfolio(5L))
+                .isInstanceOf(BusinessException.class)
+                .hasMessageContaining("默认组合不允许删除");
     }
 
     private UserBrokerAccount account() {
