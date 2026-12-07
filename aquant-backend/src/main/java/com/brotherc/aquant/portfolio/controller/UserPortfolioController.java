@@ -10,6 +10,7 @@ import com.brotherc.aquant.portfolio.service.UserPortfolioService;
 import com.brotherc.aquant.portfolio.service.PortfolioTradeImportService;
 import com.brotherc.aquant.portfolio.service.sync.PortfolioBrokerSyncService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -28,7 +29,6 @@ import java.nio.charset.StandardCharsets;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Map;
 
 @Tag(name = "用户持仓")
 @RestController
@@ -54,14 +54,15 @@ public class UserPortfolioController {
 
     @Operation(summary = "删除投资组合")
     @PostMapping("/delete")
-    public ResponseDTO<Void> delete(@RequestParam Long portfolioId) {
+    public ResponseDTO<Void> delete(@Parameter(description = "投资组合ID", required = true) @RequestParam Long portfolioId) {
         portfolioService.deletePortfolio(portfolioId);
         return ResponseDTO.success();
     }
 
     @Operation(summary = "查询投资组合下的券商账户")
     @GetMapping("/account/list")
-    public ResponseDTO<List<BrokerAccountVO>> accountList(@RequestParam Long portfolioId) {
+    public ResponseDTO<List<BrokerAccountVO>> accountList(
+            @Parameter(description = "投资组合ID", required = true) @RequestParam Long portfolioId) {
         return ResponseDTO.success(portfolioService.getAccounts(portfolioId));
     }
 
@@ -73,7 +74,8 @@ public class UserPortfolioController {
 
     @Operation(summary = "删除券商账户")
     @PostMapping("/account/delete")
-    public ResponseDTO<Void> deleteAccount(@RequestParam Long accountId) {
+    public ResponseDTO<Void> deleteAccount(
+            @Parameter(description = "券商账户ID", required = true) @RequestParam Long accountId) {
         portfolioService.deleteAccount(accountId);
         return ResponseDTO.success();
     }
