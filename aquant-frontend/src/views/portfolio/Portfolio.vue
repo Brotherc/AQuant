@@ -157,28 +157,14 @@
 
       <!-- Tab 4: 数据导入 -->
       <div v-show="activeTabKey === 'import'" class="tab-pane-import">
-        <a-row :gutter="[16, 16]">
-          <!-- 左侧导入批次记录表格 (17/24) -->
-          <a-col :xs="24" :lg="17">
-            <ImportBatchTable
-              :batches="importBatches"
-              :accounts="accounts"
-              :loading="importBatchLoading"
-              @refresh="loadImportBatches"
-              @view-batch="handleViewBatch"
-            />
-          </a-col>
-
-          <!-- 右侧上传卡片 (7/24) -->
-          <a-col :xs="24" :lg="7">
-            <ImportUploadSection
-              :accounts="accounts"
-              :selected-account-id="selectedAccountId"
-              @file-selected="handleFileUpload"
-              @download-template="handleDownloadTemplate"
-            />
-          </a-col>
-        </a-row>
+        <ImportBatchTable
+          :batches="importBatches"
+          :accounts="accounts"
+          :loading="importBatchLoading"
+          @refresh="loadImportBatches"
+          @view-batch="handleViewBatch"
+          @open-import="importModalVisible = true"
+        />
       </div>
     </div>
 
@@ -206,6 +192,23 @@
       :loading="portfolioLoading"
       @refresh="handleAccountManagerRefresh"
     />
+
+    <!-- 数据导入弹窗 -->
+    <a-modal
+      v-model:visible="importModalVisible"
+      title="导入交易数据"
+      :footer="null"
+      width="560px"
+      centered
+      destroy-on-close
+    >
+      <ImportUploadSection
+        :accounts="accounts"
+        :selected-account-id="selectedAccountId"
+        @file-selected="handleFileUpload"
+        @download-template="handleDownloadTemplate"
+      />
+    </a-modal>
   </div>
 </template>
 
@@ -344,6 +347,7 @@ const importBatchLoading = ref(false);
 // 弹窗
 const initModalVisible = ref(false);
 const tradeModalVisible = ref(false);
+const importModalVisible = ref(false);
 const quickTradeInitialData = ref<{
   accountId?: number;
   symbol?: string;
@@ -629,7 +633,7 @@ const handleTradeSuccess = () => {
   void loadActiveTabData();
 };
 
-const handleFileUpload = async (file: File, accountId?: number, brokerCode?: string) => {
+const handleFileUpload = async (file: File, accountId?: number) => {
   const targetId =
     accountId ||
     selectedAccountId.value ||
@@ -642,12 +646,13 @@ const handleFileUpload = async (file: File, accountId?: number, brokerCode?: str
 
   const hide = message.loading(`正在上传并解析文件 ${file.name}...`, 0);
   try {
-    const result = await importTradeFile(targetId, file, true, brokerCode);
+    const result = await importTradeFile(targetId, file, true);
     hide();
     if (result) {
       message.success(
         `导入成功！总计 ${result.totalCount || 0} 笔，成功 ${result.successCount || 0} 笔，跳过重复 ${result.skipCount || 0} 笔`
       );
+      importModalVisible.value = false;
       await loadActiveTabData();
     }
   } catch (err: any) {

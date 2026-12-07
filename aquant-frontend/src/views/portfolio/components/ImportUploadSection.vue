@@ -1,7 +1,5 @@
 <template>
   <div class="import-upload-card">
-    <div class="card-title">导入交易数据</div>
-
     <!-- 3步流程步骤 (垂直排列) -->
     <div class="import-steps-vertical">
       <div class="v-step-item">
@@ -10,8 +8,8 @@
           <span class="v-step-line"></span>
         </div>
         <div class="v-step-content">
-          <div class="v-step-title">选择账户与券商</div>
-          <div class="v-step-desc">确认要导入数据的券商与目标账户</div>
+          <div class="v-step-title">选择目标账户</div>
+          <div class="v-step-desc">确认要导入数据的券商资金账户</div>
         </div>
       </div>
 
@@ -37,24 +35,9 @@
       </div>
     </div>
 
-    <!-- 券商类型与目标账户配置栏 -->
-    <div class="import-config-row">
+    <!-- 目标账户配置栏 -->
+    <div class="import-config-row" v-if="accounts && accounts.length > 0">
       <div class="config-item">
-        <span class="config-label">券商类型</span>
-        <a-select
-          v-model:value="selectedBroker"
-          class="config-select broker-select"
-          placeholder="请选择券商类型"
-          style="width: 100%;"
-        >
-          <a-select-option value="AUTO">自动识别 (推荐)</a-select-option>
-          <a-select-option value="EM">东方财富 (交割单)</a-select-option>
-          <a-select-option value="CMS">招商证券 (原始流水)</a-select-option>
-          <a-select-option value="STANDARD">标准模板 (CSV / Excel)</a-select-option>
-        </a-select>
-      </div>
-
-      <div class="config-item" v-if="accounts && accounts.length > 0">
         <span class="config-label">目标账户</span>
         <a-select
           v-model:value="targetAccountId"
@@ -135,11 +118,10 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  (e: 'fileSelected', file: File, accountId?: number, brokerCode?: string): void;
+  (e: 'fileSelected', file: File, accountId?: number): void;
   (e: 'downloadTemplate'): void;
 }>();
 
-const selectedBroker = ref<string>('AUTO');
 const targetAccountId = ref<number | undefined>(props.selectedAccountId);
 
 watch(
@@ -159,14 +141,19 @@ watch(
   { immediate: true }
 );
 
+const selectedAccountBrokerCode = computed(() => {
+  const acc = props.accounts?.find((a) => a.id === targetAccountId.value);
+  return (acc?.brokerCode || '').toUpperCase();
+});
+
 const currentHintText = computed(() => {
-  if (selectedBroker.value === 'CMS') {
-    return '招商证券支持直接上传客户端导出的原始资金流水文件 (XLS/XLSX/CSV)。';
+  if (selectedAccountBrokerCode.value === 'CMS') {
+    return '招商证券账户支持直接上传客户端导出的原始资金流水文件 (XLS/XLSX/CSV)，也兼容 AQuant 标准模板。';
   }
-  if (selectedBroker.value === 'EM') {
-    return '东方财富支持直接上传交割单 (对账单) 文件 (XLSX/CSV)，自动识别多只证券的成交流水。';
+  if (selectedAccountBrokerCode.value === 'EM' || selectedAccountBrokerCode.value === 'EASTMONEY') {
+    return '东方财富账户支持直接上传交割单 (对账单) 文件 (XLSX/CSV)，也兼容 AQuant 标准模板。';
   }
-  return '当前券商暂推荐使用 AQuant 标准模板格式导入，请下载模板并按规范整理后上传。';
+  return '当前账户推荐使用 AQuant 标准模板格式导入，请下载模板并按规范整理后上传。';
 });
 
 const fileInputRef = ref<HTMLInputElement | null>(null);
@@ -179,7 +166,7 @@ const handleFileChange = (e: Event) => {
   const target = e.target as HTMLInputElement;
   if (target.files && target.files.length > 0 && target.files[0]) {
     const file = target.files[0];
-    emit('fileSelected', file, targetAccountId.value, selectedBroker.value);
+    emit('fileSelected', file, targetAccountId.value);
     target.value = '';
   }
 };
@@ -187,19 +174,8 @@ const handleFileChange = (e: Event) => {
 
 <style scoped>
 .import-upload-card {
-  background: #ffffff;
-  border-radius: 10px;
-  padding: 18px 20px;
-  border: 1px solid #f1f5f9;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
-  margin-bottom: 16px;
-}
-
-.card-title {
-  font-size: 15px;
-  font-weight: 600;
-  color: #0f172a;
-  margin-bottom: 14px;
+  background: transparent;
+  padding: 4px 0 0;
 }
 
 .import-steps-vertical {

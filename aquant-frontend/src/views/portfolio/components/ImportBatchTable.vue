@@ -1,6 +1,12 @@
 <template>
   <div class="import-batch-card">
-    <div class="card-title">最近导入批次</div>
+    <div class="card-header">
+      <div class="card-title">最近导入批次</div>
+      <button type="button" class="btn-black-import" @click="$emit('openImport')">
+        <span class="plus-icon">+</span>
+        <span>导入交易数据</span>
+      </button>
+    </div>
 
     <a-table
       :columns="columns"
@@ -100,6 +106,7 @@ const props = defineProps<{
 const emit = defineEmits<{
   (e: 'refresh'): void;
   (e: 'viewBatch', batch: PortfolioImportBatchVO): void;
+  (e: 'openImport'): void;
 }>();
 
 const columns: TableColumnType<PortfolioImportBatchVO>[] = [
@@ -148,11 +155,44 @@ const handleReverse = async (batchIdOrNo: number | string) => {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
 }
 
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
 .card-title {
   font-size: 15px;
   font-weight: 600;
   color: #0f172a;
-  margin-bottom: 14px;
+}
+
+.btn-black-import {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 6px;
+  border: none;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.btn-black-import:hover {
+  background: #1e293b;
+}
+
+.plus-icon {
+  font-size: 15px;
+  line-height: 1;
 }
 
 .batch-num-text {
