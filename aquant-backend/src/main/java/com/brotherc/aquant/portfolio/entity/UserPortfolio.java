@@ -6,39 +6,66 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 /**
- * 用户投资组合。
+ * 用户投资组合
  */
 @Data
 @Entity
 @Table(name = "user_portfolio")
 public class UserPortfolio {
 
+    /**
+     * 主键ID
+     */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "user_id", nullable = false)
+    /**
+     * 用户ID
+     */
+    @Column(name = "user_id")
     private Long userId;
 
-    @Column(name = "name", nullable = false)
+    /**
+     * 投资组合名称
+     */
+    @Column(name = "name")
     private String name;
 
-    @Column(name = "base_currency", nullable = false)
+    /**
+     * 组合基础币种
+     */
+    @Column(name = "base_currency")
     private String baseCurrency = "CNY";
 
+    /**
+     * 业绩比较基准代码
+     */
     @Column(name = "benchmark_code")
     private String benchmarkCode;
 
-    @Column(name = "is_default", nullable = false)
+    /**
+     * 是否为默认组合
+     */
+    @Column(name = "is_default")
     private Boolean defaultPortfolio = false;
 
-    @Column(name = "deleted", nullable = false)
+    /**
+     * 是否删除
+     */
+    @Column(name = "deleted")
     private Boolean deleted = false;
 
-    @Column(name = "create_time", nullable = false)
+    /**
+     * 创建时间
+     */
+    @Column(name = "create_time")
     private LocalDateTime createTime;
 
-    @Column(name = "update_time", nullable = false)
+    /**
+     * 更新时间
+     */
+    @Column(name = "update_time")
     private LocalDateTime updateTime;
 
     @PrePersist
@@ -52,4 +79,5 @@ public class UserPortfolio {
     public void preUpdate() {
         updateTime = LocalDateTime.now();
     }
+
 }

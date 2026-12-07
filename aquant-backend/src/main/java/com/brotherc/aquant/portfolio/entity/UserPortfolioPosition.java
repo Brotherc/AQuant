@@ -8,82 +8,144 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 /**
- * 用户账户当前持仓，由有效交易流水重算生成。
+ * 用户账户当前持仓
  */
 @Data
 @Entity
 @Table(name = "user_portfolio_position")
 public class UserPortfolioPosition {
 
+    /**
+     * 主键ID
+     */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "account_id", nullable = false)
+    /**
+     * 券商账户ID
+     */
+    @Column(name = "account_id")
     private Long accountId;
 
-    @Column(name = "asset_type", nullable = false)
+    /**
+     * 资产类型
+     */
+    @Column(name = "asset_type")
     private String assetType;
 
+    /**
+     * 交易市场
+     */
     @Column(name = "market")
     private String market;
 
-    @Column(name = "asset_code", nullable = false)
+    /**
+     * 系统标准资产代码
+     */
+    @Column(name = "asset_code")
     private String assetCode;
 
+    /**
+     * 资产名称
+     */
     @Column(name = "asset_name")
     private String assetName;
 
-    @Column(name = "currency", nullable = false)
+    /**
+     * 币种
+     */
+    @Column(name = "currency")
     private String currency = "CNY";
 
-    @Column(name = "quantity", nullable = false, precision = 24, scale = 8)
+    /**
+     * 持仓数量
+     */
+    @Column(name = "quantity")
     private BigDecimal quantity;
 
-    @Column(name = "available_quantity", precision = 24, scale = 8)
+    /**
+     * 可用数量
+     */
+    @Column(name = "available_quantity")
     private BigDecimal availableQuantity;
 
-    @Column(name = "cost_price", precision = 24, scale = 8)
+    /**
+     * 平均成本价
+     */
+    @Column(name = "cost_price")
     private BigDecimal costPrice;
 
-    /** 保本价。券商同步源直取接口原值 */
-    @Column(name = "keep_cost_price", precision = 24, scale = 8)
+    /**
+     * 保本价（券商同步直取接口值）
+     */
+    @Column(name = "keep_cost_price")
     private BigDecimal keepCostPrice;
 
-    @Column(name = "cost_amount", precision = 24, scale = 4)
+    /**
+     * 持仓成本金额
+     */
+    @Column(name = "cost_amount")
     private BigDecimal costAmount;
 
-    @Column(name = "latest_price", precision = 24, scale = 8)
+    /**
+     * 最新价格或净值
+     */
+    @Column(name = "latest_price")
     private BigDecimal latestPrice;
 
-    @Column(name = "market_value", precision = 24, scale = 4)
+    /**
+     * 最新市值
+     */
+    @Column(name = "market_value")
     private BigDecimal marketValue;
 
-    @Column(name = "unrealized_profit", precision = 24, scale = 4)
+    /**
+     * 未实现盈亏
+     */
+    @Column(name = "unrealized_profit")
     private BigDecimal unrealizedProfit;
 
-    /** 持仓盈亏比例(%)。本地计算源由流水重算；券商同步源直取接口原值（如东财 income_rate） */
-    @Column(name = "income_rate", precision = 24, scale = 4)
+    /**
+     * 持仓盈亏比例(%)（券商同步直取接口值）
+     */
+    @Column(name = "income_rate")
     private BigDecimal incomeRate;
 
-    /** 当日盈亏。券商同步源直取接口原值 */
-    @Column(name = "day_income", precision = 24, scale = 4)
+    /**
+     * 当日盈亏（券商同步直取接口值）
+     */
+    @Column(name = "day_income")
     private BigDecimal dayIncome;
 
-    /** 当日盈亏比例(%)。券商同步源直取接口原值 */
-    @Column(name = "day_income_rate", precision = 24, scale = 4)
+    /**
+     * 当日盈亏比例(%)（券商同步直取接口值）
+     */
+    @Column(name = "day_income_rate")
     private BigDecimal dayIncomeRate;
 
+    /**
+     * 行情或净值日期
+     */
     @Column(name = "quote_date")
     private LocalDate quoteDate;
 
-    @Column(name = "calculate_time", nullable = false)
+    /**
+     * 计算时间
+     */
+    @Column(name = "calculate_time")
     private LocalDateTime calculateTime;
 
-    @Column(name = "create_time", nullable = false)
+    /**
+     * 创建时间
+     */
+    @Column(name = "create_time")
     private LocalDateTime createTime;
 
-    @Column(name = "update_time", nullable = false)
+    /**
+     * 更新时间
+     */
+    @Column(name = "update_time")
     private LocalDateTime updateTime;
 
     @PrePersist
@@ -97,4 +159,5 @@ public class UserPortfolioPosition {
     public void preUpdate() {
         updateTime = LocalDateTime.now();
     }
+
 }

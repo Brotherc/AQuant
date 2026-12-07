@@ -7,36 +7,60 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
- * 用户券商账户当前现金余额。
+ * 用户账户当前现金
  */
 @Data
 @Entity
 @Table(name = "user_portfolio_cash")
 public class UserPortfolioCash {
 
+    /**
+     * 主键ID
+     */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "account_id", nullable = false)
+    /**
+     * 券商账户ID
+     */
+    @Column(name = "account_id")
     private Long accountId;
 
-    @Column(name = "currency", nullable = false)
+    /**
+     * 币种
+     */
+    @Column(name = "currency")
     private String currency;
 
-    @Column(name = "total_balance", nullable = false, precision = 24, scale = 4)
+    /**
+     * 现金总余额
+     */
+    @Column(name = "total_balance")
     private BigDecimal totalBalance;
 
-    @Column(name = "available_balance", precision = 24, scale = 4)
+    /**
+     * 可用余额
+     */
+    @Column(name = "available_balance")
     private BigDecimal availableBalance;
 
-    @Column(name = "withdrawable_balance", precision = 24, scale = 4)
+    /**
+     * 可取余额
+     */
+    @Column(name = "withdrawable_balance")
     private BigDecimal withdrawableBalance;
 
-    @Column(name = "frozen_balance", precision = 24, scale = 4)
+    /**
+     * 冻结余额
+     */
+    @Column(name = "frozen_balance")
     private BigDecimal frozenBalance;
 
-    @Column(name = "update_time", nullable = false)
+    /**
+     * 更新时间
+     */
+    @Column(name = "update_time")
     private LocalDateTime updateTime;
 
     @PrePersist
@@ -44,4 +68,5 @@ public class UserPortfolioCash {
     public void preSave() {
         updateTime = LocalDateTime.now();
     }
+
 }

@@ -6,54 +6,96 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 /**
- * 用户券商账户，仅保存脱敏账号和账号摘要。
+ * 用户券商账户
  */
 @Data
 @Entity
 @Table(name = "user_broker_account")
 public class UserBrokerAccount {
 
+    /**
+     * 主键ID
+     */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "portfolio_id", nullable = false)
+    /**
+     * 投资组合ID
+     */
+    @Column(name = "portfolio_id")
     private Long portfolioId;
 
-    @Column(name = "user_id", nullable = false)
+    /**
+     * 用户ID，用于直接校验账户归属
+     */
+    @Column(name = "user_id")
     private Long userId;
 
-    @Column(name = "account_name", nullable = false)
+    /**
+     * 账户名称
+     */
+    @Column(name = "account_name")
     private String accountName;
 
-    @Column(name = "broker_code", nullable = false)
+    /**
+     * 券商代码
+     */
+    @Column(name = "broker_code")
     private String brokerCode;
 
+    /**
+     * 券商名称
+     */
     @Column(name = "broker_name")
     private String brokerName;
 
+    /**
+     * 脱敏账户号码
+     */
     @Column(name = "account_no_masked")
     private String accountNoMasked;
 
+    /**
+     * 用户、券商和账户号码的SHA-256摘要
+     */
     @Column(name = "account_no_hash")
     private String accountNoHash;
 
-    @Column(name = "account_type", nullable = false)
+    /**
+     * 账户类型
+     */
+    @Column(name = "account_type")
     private String accountType = "SECURITIES";
 
-    @Column(name = "sync_mode", nullable = false)
+    /**
+     * 同步方式
+     */
+    @Column(name = "sync_mode")
     private String syncMode = "MANUAL";
 
-    @Column(name = "status", nullable = false)
+    /**
+     * 账户状态
+     */
+    @Column(name = "status")
     private String status = "ACTIVE";
 
-    @Column(name = "deleted", nullable = false)
+    /**
+     * 是否删除
+     */
+    @Column(name = "deleted")
     private Boolean deleted = false;
 
-    @Column(name = "create_time", nullable = false)
+    /**
+     * 创建时间
+     */
+    @Column(name = "create_time")
     private LocalDateTime createTime;
 
-    @Column(name = "update_time", nullable = false)
+    /**
+     * 更新时间
+     */
+    @Column(name = "update_time")
     private LocalDateTime updateTime;
 
     @PrePersist
@@ -67,4 +109,5 @@ public class UserBrokerAccount {
     public void preUpdate() {
         updateTime = LocalDateTime.now();
     }
+
 }

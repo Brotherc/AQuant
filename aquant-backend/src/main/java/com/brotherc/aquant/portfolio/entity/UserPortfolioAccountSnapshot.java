@@ -8,49 +8,83 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 /**
- * 用户券商账户每日资产汇总快照。
+ * 用户账户每日资产快照
  */
 @Data
 @Entity
 @Table(name = "user_portfolio_account_snapshot")
 public class UserPortfolioAccountSnapshot {
 
+    /**
+     * 主键ID
+     */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "account_id", nullable = false)
+    /**
+     * 券商账户ID
+     */
+    @Column(name = "account_id")
     private Long accountId;
 
-    @Column(name = "snapshot_date", nullable = false)
+    /**
+     * 快照日期
+     */
+    @Column(name = "snapshot_date")
     private LocalDate snapshotDate;
 
-    @Column(name = "currency", nullable = false)
+    /**
+     * 汇总币种
+     */
+    @Column(name = "currency")
     private String currency;
 
-    @Column(name = "cash_amount", nullable = false, precision = 24, scale = 4)
+    /**
+     * 现金余额
+     */
+    @Column(name = "cash_amount")
     private BigDecimal cashAmount;
 
-    @Column(name = "market_value", nullable = false, precision = 24, scale = 4)
+    /**
+     * 持仓市值
+     */
+    @Column(name = "market_value")
     private BigDecimal marketValue;
 
-    @Column(name = "total_asset", nullable = false, precision = 24, scale = 4)
+    /**
+     * 总资产
+     */
+    @Column(name = "total_asset")
     private BigDecimal totalAsset;
 
-    @Column(name = "cost_amount", nullable = false, precision = 24, scale = 4)
+    /**
+     * 持仓成本
+     */
+    @Column(name = "cost_amount")
     private BigDecimal costAmount;
 
-    @Column(name = "unrealized_profit", nullable = false, precision = 24, scale = 4)
+    /**
+     * 未实现盈亏
+     */
+    @Column(name = "unrealized_profit")
     private BigDecimal unrealizedProfit;
 
-    @Column(name = "unpriced_asset_count", nullable = false)
+    /**
+     * 缺少行情的资产数量
+     */
+    @Column(name = "unpriced_asset_count")
     private Integer unpricedAssetCount;
 
-    @Column(name = "create_time", nullable = false)
+    /**
+     * 创建时间
+     */
+    @Column(name = "create_time")
     private LocalDateTime createTime;
 
     @PrePersist
     public void prePersist() {
         createTime = LocalDateTime.now();
     }
+
 }
