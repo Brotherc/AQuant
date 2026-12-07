@@ -129,3 +129,6 @@ aquant:
     secret: AQuant@2025!SecretKey#Jwt
     # Token 有效期（秒），默认 7 天 = 604800 秒
     expire-seconds: 604800
+  ai:
+    # 模型供应商 API Key 加密密钥（UTF-8 编码后恰好 32 字节，生产环境通过 MODEL_CREDENTIAL_MASTER_KEY 覆盖）
+    credential-aes-key: ${MODEL_CREDENTIAL_MASTER_KEY:AQuant@2026!ModelCredentialKey#1}
