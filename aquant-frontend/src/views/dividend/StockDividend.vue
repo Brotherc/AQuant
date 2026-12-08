@@ -814,8 +814,7 @@ onMounted(() => {
 }
 
 .table-toolbar {
-  padding: 14px 16px;
-  border-bottom: 1px solid #f1f5f9;
+  padding: 16px 16px 14px 16px;
 }
 
 .filter-inputs-row {
