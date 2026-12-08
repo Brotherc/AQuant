@@ -9,7 +9,13 @@
         
         <!-- 中间 Navigation 区 -->
         <div class="menu-box">
-          <a-menu v-model:selectedKeys="selectedKeys" theme="light" mode="horizontal" class="c-menu">
+          <a-menu
+            v-model:selectedKeys="selectedKeys"
+            theme="light"
+            mode="horizontal"
+            class="c-menu"
+            :get-popup-container="getHeaderPopupContainer"
+          >
             <template v-for="group in navigationGroups" :key="group.key">
               <a-menu-item
                 v-if="group.path"
@@ -56,7 +62,7 @@
             </div>
 
             <!-- 已登录：显示用户头像 + 退出 -->
-            <a-dropdown v-else>
+            <a-dropdown v-else :get-popup-container="getHeaderPopupContainer">
               <div class="user-trigger">
                 <a-avatar size="small" style="background-color: var(--color-bg-surface); color: var(--color-accent);">
                   <template #icon><user-outlined /></template>
@@ -293,6 +299,9 @@ import { getEastmoneyCookieStatus, updateEastmoneyCookie, getJywgCookieStatus, u
 import type { JywgCookieStatus } from '@/api/eastmoney';
 
 const ModelSettings = defineAsyncComponent(() => import('@/views/settings/ModelSettings.vue'));
+
+const getHeaderPopupContainer = (triggerNode?: HTMLElement): HTMLElement =>
+  (triggerNode?.closest('.c-header') as HTMLElement) || document.body;
 
 type NavigationChild = {
   key: string;
