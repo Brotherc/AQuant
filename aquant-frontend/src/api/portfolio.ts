@@ -1,5 +1,4 @@
 import request from '@/utils/request';
-import type { BrokerPositionSnapshot } from '@/types/portfolio';
 import type { ResponseDTO } from './stock';
 import type {
   UserPortfolio,
@@ -11,7 +10,6 @@ import type {
   BrokerAccountUpdateRequest,
   PortfolioOverview,
   PortfolioPosition,
-  PositionInitReq,
   TradeSaveReq,
   TradeBatchReq,
   TradeImportResult,
@@ -130,15 +128,6 @@ export const getPositionList = async (portfolioId: number, accountId?: number): 
   return res.data?.data || [];
 };
 
-/** 录入账户期初持仓 */
-export const initializePosition = async (data: PositionInitReq): Promise<TradeImportResult> => {
-  const res = await request.post<ResponseDTO<TradeImportResult>>('/portfolio/position/initialize', data);
-  return res.data?.data;
-};
-export const initPosition = (portfolioId: number, data: PositionInitReq) => {
-  return initializePosition({ ...data, portfolioId });
-};
-
 // -------------------------------------------------------------
 // 4. 交易流水
 // -------------------------------------------------------------
@@ -193,22 +182,6 @@ export const syncBrokerTrades = async (accountId: number): Promise<TradeImportRe
     `/portfolio/account/${accountId}/sync/trades`
   );
   return unwrapResponse(res);
-};
-
-/** 查询最近一次同步的券商持仓快照（持久化数据，Cookie 失效后仍可展示） */
-export const getBrokerPositions = async (accountId: number): Promise<BrokerPositionSnapshot> => {
-  const res = await request.get<ResponseDTO<BrokerPositionSnapshot>>(
-    `/portfolio/account/${accountId}/sync/positions`
-  );
-  return res.data?.data;
-};
-
-/** 实时刷新券商持仓快照（需交易会话有效），成功后覆盖持久化快照 */
-export const refreshBrokerPositions = async (accountId: number): Promise<BrokerPositionSnapshot> => {
-  const res = await request.post<ResponseDTO<BrokerPositionSnapshot>>(
-    `/portfolio/account/${accountId}/sync/positions/refresh`
-  );
-  return res.data?.data;
 };
 
 /** 下载 AQuant 标准交易流水 Excel 模板 */

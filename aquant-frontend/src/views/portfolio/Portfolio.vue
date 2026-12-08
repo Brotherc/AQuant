@@ -167,14 +167,6 @@
       </div>
     </div>
 
-    <!-- 期初建仓弹窗 -->
-    <PositionInitModal
-      v-model:visible="initModalVisible"
-      :portfolio-id="currentPortfolioId"
-      :accounts="accounts"
-      @success="handleInitSuccess"
-    />
-
     <!-- 手工流水录入弹窗 -->
     <TradeFormModal
       v-model:visible="tradeModalVisible"
@@ -257,7 +249,6 @@ import AccountManager from './components/AccountManager.vue';
 import ImportUploadSection from './components/ImportUploadSection.vue';
 import ImportBatchTable from './components/ImportBatchTable.vue';
 
-import PositionInitModal from './components/PositionInitModal.vue';
 import TradeFormModal from './components/TradeFormModal.vue';
 import PortfolioManageModal from './components/PortfolioManageModal.vue';
 
@@ -344,7 +335,6 @@ const importBatches = ref<PortfolioImportBatchVO[]>([]);
 const importBatchLoading = ref(false);
 
 // 弹窗
-const initModalVisible = ref(false);
 const tradeModalVisible = ref(false);
 const importModalVisible = ref(false);
 const quickTradeInitialData = ref<{
@@ -569,10 +559,6 @@ const handleQuickTrade = (pos: PortfolioPositionVO, type: TradeType) => {
     tradeType: type
   };
   tradeModalVisible.value = true;
-};
-
-const handleInitSuccess = () => {
-  void loadActiveTabData();
 };
 
 const handleStepImportClick = () => {

@@ -122,18 +122,6 @@ class PortfolioBrokerSyncServiceTest {
     }
 
     @Test
-    void positionsRouteByAccountSyncMode() {
-        when(accountRepository.findByIdAndUserIdAndDeletedFalse(1L, 9L))
-                .thenReturn(Optional.of(account("EM_WEB")));
-        BrokerPositionSnapshotVO snapshot = new BrokerPositionSnapshotVO();
-        snapshot.setChannel("EM_WEB");
-        when(emWebProvider.fetchPositions()).thenReturn(snapshot);
-        when(portfolioService.getBrokerSnapshot(1L)).thenReturn(snapshot);
-
-        assertThat(service().positions(1L, 9L)).isSameAs(snapshot);
-    }
-
-    @Test
     void saveTradesResultIsReturnedToCaller() {
         when(accountRepository.findByIdAndUserIdAndDeletedFalse(1L, 9L))
                 .thenReturn(Optional.of(account("EASYTRADER")));

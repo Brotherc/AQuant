@@ -52,30 +52,6 @@ public class PortfolioBrokerSyncService {
     }
 
     /**
-     * 查询券商持仓快照：读最近一次成功同步的持久化数据（Cookie 失效后仍可展示），
-     * 实时刷新走 {@link #refreshPositions(Long)}。
-     */
-    public BrokerPositionSnapshotVO positions(Long accountId) {
-        return positions(accountId, UserContext.requireCurrentUserId());
-    }
-
-    BrokerPositionSnapshotVO positions(Long accountId, Long userId) {
-        UserBrokerAccount account = validateAccount(accountId, userId);
-        return portfolioService.getBrokerSnapshot(account.getId());
-    }
-
-    /** 实时刷新券商持仓快照（需交易会话有效），成功后持久化并返回 */
-    public BrokerPositionSnapshotVO refreshPositions(Long accountId) {
-        Long userId = UserContext.requireCurrentUserId();
-        UserBrokerAccount account = validateAccount(accountId, userId);
-        PortfolioBrokerSyncProvider provider = route(account.getSyncMode());
-        BrokerPositionSnapshotVO snapshot = provider.fetchPositions();
-        portfolioService.replacePositionsFromBroker(account.getId(), userId, snapshot);
-        portfolioService.saveBrokerSnapshot(account.getId(), snapshot);
-        return snapshot;
-    }
-
-    /**
      * 交易 Cookie 更新后自动触发：同步当前用户所有 EM_WEB 渠道账户的最近成交
      * （成交入库后由 saveTrades 联动重建持仓与收益快照）。逐账户独立容错，
      * 单个渠道失败不影响其他账户。异步执行，Cookie 保存接口立即返回。

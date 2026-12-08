@@ -300,28 +300,6 @@ public class UserPortfolioService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public PortfolioImportResultVO initializePosition(PortfolioPositionInitReqVO reqVO) {
-        PortfolioTradeSaveReqVO trade = new PortfolioTradeSaveReqVO();
-        trade.setAssetType(reqVO.getAssetType());
-        trade.setMarket(reqVO.getMarket());
-        trade.setAssetCode(reqVO.getAssetCode());
-        trade.setAssetName(reqVO.getAssetName());
-        trade.setTradeType("POSITION_INIT");
-        trade.setTradeTime(reqVO.getPositionTime() == null ? LocalDateTime.now() : reqVO.getPositionTime());
-        trade.setQuantity(reqVO.getQuantity());
-        trade.setPrice(reqVO.getCostPrice());
-        trade.setGrossAmount(reqVO.getQuantity().multiply(reqVO.getCostPrice()));
-        trade.setCurrency(reqVO.getCurrency());
-        trade.setRemark(reqVO.getRemark());
-
-        PortfolioTradeBatchReqVO batch = new PortfolioTradeBatchReqVO();
-        batch.setAccountId(reqVO.getAccountId());
-        batch.setSource("MANUAL");
-        batch.setTrades(List.of(trade));
-        return saveTrades(batch);
-    }
-
-    @Transactional(rollbackFor = Exception.class)
     public void reverseTrade(Long accountId, Long tradeId) {
         Long userId = UserContext.requireCurrentUserId();
         UserBrokerAccount account = getAccount(accountId, userId);
@@ -344,15 +322,6 @@ public class UserPortfolioService {
             tradeRepository.save(trade);
             rebuildPositions(account);
         }
-    }
-
-    @Transactional(rollbackFor = Exception.class)
-    public void reverseImportBatch(Long accountId, Long batchId) {
-        Long userId = UserContext.requireCurrentUserId();
-        UserBrokerAccount account = getAccount(accountId, userId);
-        UserPortfolioImportBatch batch = importBatchRepository.findByIdAndAccountId(batchId, accountId)
-                .orElseThrow(ExceptionEnum.PORTFOLIO_TRADE_PARAMS_ILLEGAL::toException);
-        reverseImportBatch(account, batch);
     }
 
     @Transactional(rollbackFor = Exception.class)
@@ -428,12 +397,6 @@ public class UserPortfolioService {
                 .stream()
                 .map(trade -> PortfolioTradeVO.from(trade, accountNames.get(trade.getAccountId())))
                 .toList();
-    }
-
-    public List<PortfolioImportBatchVO> getImportBatches(Long accountId) {
-        getAccount(accountId, UserContext.requireCurrentUserId());
-        return importBatchRepository.findAllByAccountIdOrderByCreateTimeDesc(accountId)
-                .stream().map(PortfolioImportBatchVO::from).toList();
     }
 
     public List<PortfolioImportBatchVO> getImportBatches(Long portfolioId, Long accountId) {
@@ -676,16 +639,6 @@ public class UserPortfolioService {
         return result;
     }
 
-    @Transactional(rollbackFor = Exception.class)
-    public void generateSnapshot(Long portfolioId, LocalDate snapshotDate) {
-        Long userId = UserContext.requireCurrentUserId();
-        getPortfolio(portfolioId, userId);
-        List<UserBrokerAccount> accounts = getTargetAccounts(portfolioId, null, userId);
-        for (UserBrokerAccount account : accounts) {
-            rebuildAccountHistoricalSnapshots(account);
-        }
-    }
-
     public List<UserPortfolioAccountSnapshot> getSnapshots(Long portfolioId, LocalDate startDate, LocalDate endDate) {
         Long userId = UserContext.requireCurrentUserId();
         getPortfolio(portfolioId, userId);
@@ -744,20 +697,6 @@ public class UserPortfolioService {
         } catch (RuntimeException | IOException exception) {
             // 持久化失败不影响本次同步结果，仅下次打开页面看不到缓存
             log.warn("券商持仓快照持久化失败: accountId={}", accountId, exception);
-        }
-    }
-
-    /** 读取最近一次成功同步的券商持仓快照（无则返回 null，前端展示引导文案） */
-    public BrokerPositionSnapshotVO getBrokerSnapshot(Long accountId) {
-        try {
-            StockSync stored = stockSyncRepository.findByName(BROKER_SNAPSHOT_KEY_PREFIX + accountId);
-            if (stored == null || StringUtils.isBlank(stored.getValue())) {
-                return null;
-            }
-            return objectMapper.readValue(stored.getValue(), BrokerPositionSnapshotVO.class);
-        } catch (RuntimeException | IOException exception) {
-            log.warn("券商持仓快照读取失败: accountId={}", accountId, exception);
-            return null;
         }
     }
 

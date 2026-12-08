@@ -131,20 +131,6 @@ public class UserPortfolioController {
         return ResponseDTO.success(portfolioBrokerSyncService.syncTrades(accountId));
     }
 
-    @Operation(summary = "查询最近一次同步的券商持仓快照", description = "读持久化数据，Cookie 失效后仍可展示")
-    @GetMapping("/account/{accountId}/sync/positions")
-    public ResponseDTO<BrokerPositionSnapshotVO> syncBrokerPositions(
-            @Parameter(description = "券商账户ID", required = true) @PathVariable Long accountId) {
-        return ResponseDTO.success(portfolioBrokerSyncService.positions(accountId));
-    }
-
-    @Operation(summary = "实时刷新券商持仓快照", description = "需交易会话有效；成功后覆盖持久化快照并返回")
-    @PostMapping("/account/{accountId}/sync/positions/refresh")
-    public ResponseDTO<BrokerPositionSnapshotVO> refreshBrokerPositions(
-            @Parameter(description = "券商账户ID", required = true) @PathVariable Long accountId) {
-        return ResponseDTO.success(portfolioBrokerSyncService.refreshPositions(accountId));
-    }
-
     @Operation(summary = "下载交易流水导入模板")
     @GetMapping("/trade/import/template")
     public ResponseEntity<byte[]> downloadTradeTemplate(
@@ -192,20 +178,6 @@ public class UserPortfolioController {
         return ResponseDTO.success();
     }
 
-    @Operation(summary = "撤销整个交易导入批次")
-    @PostMapping("/importBatch/reverse")
-    public ResponseDTO<Void> reverseImportBatch(@Valid @ParameterObject PortfolioImportBatchReverseReqVO reqVO) {
-        portfolioService.reverseImportBatch(reqVO.getAccountId(), reqVO.getBatchId());
-        return ResponseDTO.success();
-    }
-
-    @Operation(summary = "查询交易导入批次")
-    @GetMapping("/importBatch/list")
-    public ResponseDTO<List<PortfolioImportBatchVO>> importBatchList(
-            @Parameter(description = "券商账户ID", required = true) @RequestParam Long accountId) {
-        return ResponseDTO.success(portfolioService.getImportBatches(accountId));
-    }
-
     @Operation(summary = "查询投资组合下的交易导入批次")
     @GetMapping("/batch/list")
     public ResponseDTO<List<PortfolioImportBatchVO>> batchList(@Valid @ParameterObject PortfolioBatchListReqVO reqVO) {
@@ -248,13 +220,6 @@ public class UserPortfolioController {
         return ResponseDTO.success(portfolioService.getPositions(portfolioId, accountId));
     }
 
-    @Operation(summary = "录入账户期初持仓")
-    @PostMapping("/position/initialize")
-    public ResponseDTO<PortfolioImportResultVO> initializePosition(
-            @RequestBody @Valid PortfolioPositionInitReqVO reqVO) {
-        return ResponseDTO.success(portfolioService.initializePosition(reqVO));
-    }
-
     @Operation(summary = "查询投资组合资产概览")
     @GetMapping("/overview")
     public ResponseDTO<PortfolioOverviewVO> overview(@RequestParam Long portfolioId) {
@@ -265,15 +230,6 @@ public class UserPortfolioController {
     @GetMapping("/diagnosis/context")
     public ResponseDTO<PortfolioDiagnosisContextVO> diagnosisContext(@RequestParam Long portfolioId) {
         return ResponseDTO.success(portfolioService.getDiagnosisContext(portfolioId));
-    }
-
-    @Operation(summary = "生成或刷新指定日期的持仓快照")
-    @PostMapping("/snapshot/generate")
-    public ResponseDTO<Void> generateSnapshot(
-            @RequestParam Long portfolioId,
-            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate snapshotDate) {
-        portfolioService.generateSnapshot(portfolioId, snapshotDate);
-        return ResponseDTO.success();
     }
 
     @Operation(summary = "查询投资组合的账户资产快照")
