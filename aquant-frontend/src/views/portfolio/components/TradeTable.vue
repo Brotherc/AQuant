@@ -167,9 +167,6 @@
         <!-- 操作 -->
         <template v-else-if="column.dataIndex === 'action'">
           <div class="action-btn-group">
-            <button class="table-op-btn op-edit" @click="$emit('editTrade', record)">
-              编辑
-            </button>
             <a-popconfirm
               title="确定要冲正/删除这笔交易记录吗？"
               ok-text="删除"
@@ -214,7 +211,6 @@ const props = defineProps<{
 const emit = defineEmits<{
   (e: 'changePage', params: { current: number; pageSize: number; query: TradePageQuery }): void;
   (e: 'openTradeModal'): void;
-  (e: 'editTrade', trade: PortfolioTradeVO): void;
   (e: 'refresh'): void;
 }>();
 
@@ -260,7 +256,7 @@ const columns: TableColumnType<PortfolioTradeVO>[] = [
   { title: '状态', dataIndex: 'status', key: 'status', align: 'center', width: 80 },
   { title: '来源', dataIndex: 'source', key: 'source', align: 'center', width: 90 },
   { title: '备注', dataIndex: 'remark', key: 'remark', width: 200, ellipsis: true },
-  { title: '操作', dataIndex: 'action', key: 'action', fixed: 'right', align: 'center', width: 120 }
+  { title: '操作', dataIndex: 'action', key: 'action', fixed: 'right', align: 'center', width: 80 }
 ];
 
 const filteredTrades = computed(() => {
@@ -638,16 +634,6 @@ const formatSource = (source?: string): string => {
   cursor: pointer;
   transition: all 0.2s ease;
   line-height: 18px;
-}
-
-.op-edit {
-  border: 1px solid #e2e8f0;
-  color: #0f172a;
-}
-
-.op-edit:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
 }
 
 .op-delete {

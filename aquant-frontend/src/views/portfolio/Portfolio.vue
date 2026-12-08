@@ -138,7 +138,6 @@
           :page-size="tradePageSize"
           @change-page="handleTradePageChange"
           @open-trade-modal="openTradeModal"
-          @edit-trade="handleEditTrade"
           @refresh="handleTradeRefresh"
         />
       </div>
@@ -568,17 +567,6 @@ const handleQuickTrade = (pos: PortfolioPositionVO, type: TradeType) => {
     symbolName: pos.symbolName,
     assetType: pos.assetType,
     tradeType: type
-  };
-  tradeModalVisible.value = true;
-};
-
-const handleEditTrade = (record: PortfolioTradeVO) => {
-  quickTradeInitialData.value = {
-    accountId: record.accountId,
-    symbol: record.symbol,
-    symbolName: record.symbolName,
-    assetType: record.assetType,
-    tradeType: record.tradeType
   };
   tradeModalVisible.value = true;
 };
