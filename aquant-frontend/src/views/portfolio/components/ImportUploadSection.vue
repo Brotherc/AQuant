@@ -77,7 +77,11 @@
           <span>导入交易文件</span>
         </button>
 
-        <button class="btn-download-tpl" @click.stop="$emit('downloadTemplate')">
+        <button
+          v-if="!supportsBrokerOriginalFile"
+          class="btn-download-tpl"
+          @click.stop="$emit('downloadTemplate')"
+        >
           <svg viewBox="0 0 1024 1024" width="14" height="14" fill="currentColor">
             <path d="M505.7 661a8 8 0 0 0 12.6 0l112-141.7c4.1-5.2.4-12.9-6.3-12.9h-74.1V168c0-4.4-3.6-8-8-8h-60c-4.4 0-8 3.6-8 8v338.3H400c-6.7 0-10.4 7.7-6.3 12.9l112 141.8zM878 626h-60c-4.4 0-8 3.6-8 8v154H214V634c0-4.4-3.6-8-8-8h-60c-4.4 0-8 3.6-8 8v198c0 17.7 14.3 32 32 32h684c17.7 0 32-14.3 32-32V634c0-4.4-3.6-8-8-8z" />
           </svg>
@@ -146,14 +150,18 @@ const selectedAccountBrokerCode = computed(() => {
   return (acc?.brokerCode || '').toUpperCase();
 });
 
+const supportsBrokerOriginalFile = computed(() =>
+  ['CMS', 'EM', 'EASTMONEY'].includes(selectedAccountBrokerCode.value)
+);
+
 const currentHintText = computed(() => {
   if (selectedAccountBrokerCode.value === 'CMS') {
-    return '招商证券账户支持直接上传客户端导出的原始资金流水文件 (XLS/XLSX/CSV)，也兼容 AQuant 标准模板。';
+    return '招商证券账户请直接上传客户端导出的原始资金流水文件 (XLS/XLSX/CSV)。';
   }
   if (selectedAccountBrokerCode.value === 'EM' || selectedAccountBrokerCode.value === 'EASTMONEY') {
-    return '东方财富账户支持直接上传交割单 (对账单) 文件 (XLSX/CSV)，也兼容 AQuant 标准模板。';
+    return '东方财富账户请直接上传客户端导出的原始交割单 (对账单) 文件 (XLSX/CSV)。';
   }
-  return '当前账户推荐使用 AQuant 标准模板格式导入，请下载模板并按规范整理后上传。';
+  return '当前账户暂不支持原始券商交割单，请下载 AQuant 标准模板并按规范整理后上传。';
 });
 
 const fileInputRef = ref<HTMLInputElement | null>(null);
