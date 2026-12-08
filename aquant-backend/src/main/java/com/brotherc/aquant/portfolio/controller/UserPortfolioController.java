@@ -114,15 +114,6 @@ public class UserPortfolioController {
         return ResponseDTO.success(portfolioService.saveTrades(reqVO));
     }
 
-    @Operation(summary = "校验并预览 CSV/Excel 交易流水文件")
-    @PostMapping(value = "/trade/import/preview", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseDTO<PortfolioTradeImportPreviewVO> previewTradeFile(
-            @Parameter(description = "券商账户ID", required = true) @RequestParam Long accountId,
-            @Parameter(description = "券商代码（可选，不传时按目标账户绑定的券商自动识别）") @RequestParam(required = false) String brokerCode,
-            @Parameter(description = "交易流水文件（支持 CSV/XLS/XLSX）", required = true) @RequestPart("file") MultipartFile file) {
-        return ResponseDTO.success(tradeImportService.preview(accountId, brokerCode, file));
-    }
-
     @Operation(summary = "导入 CSV/Excel 交易流水文件")
     @PostMapping(value = "/trade/import", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseDTO<PortfolioImportResultVO> importTradeFile(

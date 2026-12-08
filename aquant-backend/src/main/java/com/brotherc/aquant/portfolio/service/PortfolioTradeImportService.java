@@ -8,7 +8,6 @@ import com.brotherc.aquant.portfolio.entity.UserBrokerAccount;
 import com.brotherc.aquant.portfolio.model.vo.PortfolioCashSaveReqVO;
 import com.brotherc.aquant.portfolio.model.vo.PortfolioImportResultVO;
 import com.brotherc.aquant.portfolio.model.vo.PortfolioTradeBatchReqVO;
-import com.brotherc.aquant.portfolio.model.vo.PortfolioTradeImportPreviewVO;
 import com.brotherc.aquant.portfolio.repository.UserBrokerAccountRepository;
 import com.brotherc.aquant.portfolio.repository.UserPortfolioImportBatchRepository;
 import com.brotherc.aquant.portfolio.service.importer.BrokerTradeFileAdapter;
@@ -25,33 +24,11 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PortfolioTradeImportService {
 
-    private static final int PREVIEW_ROW_LIMIT = 20;
-    private static final int ERROR_PREVIEW_LIMIT = 100;
-
     private final PortfolioTradeFileParser fileParser;
     private final UserPortfolioService portfolioService;
     private final UserBrokerAccountRepository accountRepository;
     private final UserPortfolioImportBatchRepository importBatchRepository;
     private final List<BrokerTradeFileAdapter> brokerTradeFileAdapters;
-
-    public PortfolioTradeImportPreviewVO preview(Long accountId, String brokerCodeOverride, MultipartFile file) {
-        String brokerCode = resolveBrokerCode(accountId, brokerCodeOverride);
-        PortfolioTradeFileParseResult parsed = parse(brokerCode, file);
-        PortfolioTradeImportPreviewVO preview = new PortfolioTradeImportPreviewVO();
-        preview.setFileName(parsed.getFileName());
-        preview.setFileHash(parsed.getFileHash());
-        preview.setTotalCount(parsed.getTotalCount());
-        preview.setValidCount(parsed.getTrades().size());
-        preview.setErrorCount(parsed.getErrors().size());
-        preview.setLatestCashBalance(parsed.getLatestCashBalance());
-        preview.setCashBalanceDate(parsed.getCashBalanceDate());
-        preview.setCashBalanceCurrency(parsed.getCashBalanceCurrency());
-        preview.setAlreadyImported(importBatchRepository.existsByAccountIdAndSourceFileHashAndStatus(
-                accountId, parsed.getFileHash(), "SUCCESS"));
-        preview.setSampleTrades(parsed.getTrades().stream().limit(PREVIEW_ROW_LIMIT).toList());
-        preview.setErrors(parsed.getErrors().stream().limit(ERROR_PREVIEW_LIMIT).toList());
-        return preview;
-    }
 
     @Transactional(rollbackFor = Exception.class)
     public PortfolioImportResultVO importFile(Long accountId, String brokerCodeOverride, MultipartFile file,
