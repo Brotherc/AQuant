@@ -327,17 +327,17 @@ export type PortfolioSnapshotVO = PortfolioAccountSnapshot;
 // 请求结构
 // -------------------------------------------------------------
 
-export interface PortfolioSaveReq {
-  id?: number;
+export interface PortfolioCreateRequest {
   name: string;
   baseCurrency?: string;
   benchmarkCode?: string;
-  description?: string;
-  defaultPortfolio?: boolean;
-  isDefault?: number;
 }
-export type PortfolioCreateRequest = PortfolioSaveReq;
-export type PortfolioUpdateRequest = PortfolioSaveReq;
+
+export interface PortfolioUpdateRequest {
+  id: number;
+  name: string;
+  benchmarkCode?: string;
+}
 
 export interface BrokerAccountSaveReq {
   id?: number;

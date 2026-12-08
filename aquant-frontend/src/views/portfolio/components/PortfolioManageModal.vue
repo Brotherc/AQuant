@@ -96,7 +96,7 @@
   >
     <a-form ref="portfolioFormRef" :model="portfolioForm" :rules="portfolioRules" layout="vertical">
       <a-form-item label="组合名称" name="name">
-        <a-input v-model:value="portfolioForm.name" placeholder="如 默认组合" />
+        <a-input v-model:value="portfolioForm.name" :maxlength="30" placeholder="如 默认组合" />
       </a-form-item>
       <a-form-item
         label="本位币"
@@ -139,10 +139,14 @@ import { message } from 'ant-design-vue';
 import type { FormInstance, TableColumnType } from 'ant-design-vue';
 import type {
   UserPortfolioVO,
-  PortfolioCreateRequest,
-  PortfolioUpdateRequest
+  PortfolioCreateRequest
 } from '@/types/portfolio';
-import { savePortfolio, deletePortfolio } from '@/api/portfolio';
+import {
+  createPortfolio,
+  updatePortfolio,
+  setDefaultPortfolio,
+  deletePortfolio
+} from '@/api/portfolio';
 
 defineProps<{
   visible: boolean;
@@ -215,14 +219,17 @@ const portfolioFormVisible = ref(false);
 const portfolioSubmitting = ref(false);
 const editingPortfolio = ref<UserPortfolioVO | null>(null);
 const portfolioFormRef = ref<FormInstance>();
-const portfolioForm = reactive<PortfolioCreateRequest & PortfolioUpdateRequest>({
+const portfolioForm = reactive<PortfolioCreateRequest>({
   name: '',
   baseCurrency: 'CNY',
   benchmarkCode: undefined
 });
 
 const portfolioRules = {
-  name: [{ required: true, message: '请输入组合名称', trigger: 'blur' }]
+  name: [
+    { required: true, message: '请输入组合名称', trigger: 'blur' },
+    { max: 30, message: '组合名称不能超过30个字符', trigger: 'blur' }
+  ]
 };
 
 const openPortfolioFormModal = (portfolio?: UserPortfolioVO) => {
@@ -243,13 +250,21 @@ const handleSavePortfolio = async () => {
   try {
     await portfolioFormRef.value?.validate();
     portfolioSubmitting.value = true;
-    await savePortfolio({
-      id: editingPortfolio.value?.id,
-      name: portfolioForm.name,
-      baseCurrency: portfolioForm.baseCurrency,
-      benchmarkCode: portfolioForm.benchmarkCode || ''
-    });
-    message.success(editingPortfolio.value ? '组合修改成功' : '组合创建成功');
+    if (editingPortfolio.value) {
+      await updatePortfolio({
+        id: editingPortfolio.value.id,
+        name: portfolioForm.name,
+        benchmarkCode: portfolioForm.benchmarkCode || ''
+      });
+      message.success('组合修改成功');
+    } else {
+      await createPortfolio({
+        name: portfolioForm.name,
+        baseCurrency: portfolioForm.baseCurrency,
+        benchmarkCode: portfolioForm.benchmarkCode || ''
+      });
+      message.success('组合创建成功');
+    }
     portfolioFormVisible.value = false;
     emit('refresh');
   } catch (err: any) {
@@ -264,13 +279,7 @@ const settingDefaultId = ref<number | null>(null);
 const handleSetDefaultPortfolio = async (portfolio: UserPortfolioVO) => {
   settingDefaultId.value = portfolio.id;
   try {
-    await savePortfolio({
-      id: portfolio.id,
-      name: portfolio.name,
-      baseCurrency: portfolio.baseCurrency,
-      benchmarkCode: portfolio.benchmarkCode || '',
-      defaultPortfolio: true
-    });
+    await setDefaultPortfolio(portfolio.id);
     message.success('已设为默认组合');
     emit('refresh');
   } catch (err: any) {

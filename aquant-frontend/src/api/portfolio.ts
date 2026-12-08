@@ -3,7 +3,8 @@ import type { BrokerPositionSnapshot } from '@/types/portfolio';
 import type { ResponseDTO } from './stock';
 import type {
   UserPortfolio,
-  PortfolioSaveReq,
+  PortfolioCreateRequest,
+  PortfolioUpdateRequest,
   BrokerAccount,
   BrokerAccountSaveReq,
   PortfolioOverview,
@@ -40,14 +41,24 @@ export const getPortfolioList = async (): Promise<UserPortfolio[]> => {
   return res.data?.data || [];
 };
 
-/** 创建或修改投资组合（id 为空表示新建） */
-export const savePortfolio = async (data: PortfolioSaveReq): Promise<UserPortfolio> => {
-  const res = await request.post<ResponseDTO<UserPortfolio>>('/portfolio/save', data);
-  return unwrapResponse(res);
+/** 创建投资组合 */
+export const createPortfolio = async (data: PortfolioCreateRequest): Promise<void> => {
+  const res = await request.post<ResponseDTO<void>>('/portfolio/create', data);
+  unwrapResponse(res);
 };
-export const createPortfolio = savePortfolio;
-export const updatePortfolio = (id: number, data: Partial<PortfolioSaveReq>) => {
-  return savePortfolio({ id, ...data } as PortfolioSaveReq);
+
+/** 修改投资组合 */
+export const updatePortfolio = async (data: PortfolioUpdateRequest): Promise<void> => {
+  const res = await request.post<ResponseDTO<void>>('/portfolio/update', data);
+  unwrapResponse(res);
+};
+
+/** 设为默认投资组合 */
+export const setDefaultPortfolio = async (portfolioId: number): Promise<void> => {
+  const res = await request.post<ResponseDTO<void>>('/portfolio/setDefault', null, {
+    params: { portfolioId }
+  });
+  unwrapResponse(res);
 };
 
 /** 删除投资组合 */

@@ -81,50 +81,50 @@ public class UserPortfolioService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public UserPortfolioVO savePortfolio(PortfolioSaveReqVO reqVO) {
+    public void createPortfolio(PortfolioCreateReqVO reqVO) {
         Long userId = UserContext.requireCurrentUserId();
         String name = reqVO.getName().trim();
-        UserPortfolio portfolio;
-        if (reqVO.getId() == null) {
-            if (portfolioRepository.existsByUserIdAndNameAndDeletedFalse(userId, name)) {
-                throw ExceptionEnum.PORTFOLIO_NAME_DUPLICATE.toException();
-            }
-            portfolio = new UserPortfolio();
-            portfolio.setUserId(userId);
-            portfolio.setBaseCurrency(StringUtils.defaultIfBlank(reqVO.getBaseCurrency(), "CNY").toUpperCase());
-            if (portfolioRepository.findAllByUserIdAndDeletedFalseOrderByDefaultPortfolioDescCreateTimeAsc(userId).isEmpty()) {
-                portfolio.setDefaultPortfolio(true);
-            }
-        } else {
-            portfolio = getPortfolio(reqVO.getId(), userId);
-            if (!name.equals(portfolio.getName())
-                    && portfolioRepository.existsByUserIdAndNameAndDeletedFalse(userId, name)) {
-                throw ExceptionEnum.PORTFOLIO_NAME_DUPLICATE.toException();
-            }
-            String reqCurrency = StringUtils.trimToNull(reqVO.getBaseCurrency());
-            String existingCurrency = StringUtils.defaultIfBlank(portfolio.getBaseCurrency(), "CNY").toUpperCase();
-            if (reqCurrency != null && !existingCurrency.equalsIgnoreCase(reqCurrency)) {
-                throw new BusinessException(ExceptionEnum.SYS_CHECK_ERROR, "组合创建后不支持修改本位币");
-            }
+        if (portfolioRepository.existsByUserIdAndNameAndDeletedFalse(userId, name)) {
+            throw ExceptionEnum.PORTFOLIO_NAME_DUPLICATE.toException();
+        }
+        UserPortfolio portfolio = new UserPortfolio();
+        portfolio.setUserId(userId);
+        portfolio.setName(name);
+        portfolio.setBaseCurrency(StringUtils.defaultIfBlank(reqVO.getBaseCurrency(), "CNY").toUpperCase());
+        portfolio.setBenchmarkCode(StringUtils.trimToNull(reqVO.getBenchmarkCode()));
+        boolean isFirst = portfolioRepository
+                .findAllByUserIdAndDeletedFalseOrderByDefaultPortfolioDescCreateTimeAsc(userId).isEmpty();
+        portfolio.setDefaultPortfolio(isFirst);
+        portfolioRepository.save(portfolio);
+    }
+
+    @Transactional(rollbackFor = Exception.class)
+    public void updatePortfolio(PortfolioUpdateReqVO reqVO) {
+        Long userId = UserContext.requireCurrentUserId();
+        String name = reqVO.getName().trim();
+        UserPortfolio portfolio = getPortfolio(reqVO.getId(), userId);
+        if (!name.equals(portfolio.getName())
+                && portfolioRepository.existsByUserIdAndNameAndDeletedFalse(userId, name)) {
+            throw ExceptionEnum.PORTFOLIO_NAME_DUPLICATE.toException();
         }
         portfolio.setName(name);
         portfolio.setBenchmarkCode(StringUtils.trimToNull(reqVO.getBenchmarkCode()));
-        if (Boolean.TRUE.equals(reqVO.getDefaultPortfolio())) {
-            portfolio.setDefaultPortfolio(true);
-        } else if (!Boolean.TRUE.equals(portfolio.getDefaultPortfolio())) {
-            portfolio.setDefaultPortfolio(false);
-        }
-        if (portfolio.getDefaultPortfolio()) {
-            for (UserPortfolio item : portfolioRepository
-                    .findAllByUserIdAndDeletedFalseOrderByDefaultPortfolioDescCreateTimeAsc(userId)) {
-                if (!Objects.equals(item.getId(), portfolio.getId()) && Boolean.TRUE.equals(item.getDefaultPortfolio())) {
-                    item.setDefaultPortfolio(false);
-                    portfolioRepository.save(item);
-                }
+        portfolioRepository.save(portfolio);
+    }
+
+    @Transactional(rollbackFor = Exception.class)
+    public void setDefaultPortfolio(Long portfolioId) {
+        Long userId = UserContext.requireCurrentUserId();
+        UserPortfolio portfolio = getPortfolio(portfolioId, userId);
+        for (UserPortfolio item : portfolioRepository
+                .findAllByUserIdAndDeletedFalseOrderByDefaultPortfolioDescCreateTimeAsc(userId)) {
+            if (!Objects.equals(item.getId(), portfolioId) && Boolean.TRUE.equals(item.getDefaultPortfolio())) {
+                item.setDefaultPortfolio(false);
+                portfolioRepository.save(item);
             }
         }
-        UserPortfolio savedPortfolio = portfolioRepository.save(portfolio);
-        return UserPortfolioVO.from(savedPortfolio);
+        portfolio.setDefaultPortfolio(true);
+        portfolioRepository.save(portfolio);
     }
 
     @Transactional(rollbackFor = Exception.class)
@@ -132,12 +132,12 @@ public class UserPortfolioService {
         Long userId = UserContext.requireCurrentUserId();
         UserPortfolio portfolio = getPortfolio(portfolioId, userId);
         if (Boolean.TRUE.equals(portfolio.getDefaultPortfolio())) {
-            throw new BusinessException(ExceptionEnum.SYS_CHECK_ERROR, "默认组合不允许删除，请先将其他组合设为默认");
+            throw ExceptionEnum.PORTFOLIO_DEFAULT_DELETE_FORBIDDEN.toException();
         }
         List<UserBrokerAccount> accounts = accountRepository
                 .findAllByPortfolioIdAndUserIdAndDeletedFalseOrderByCreateTimeAsc(portfolioId, userId);
         for (UserBrokerAccount account : accounts) {
-            deleteAccount(account.getId());
+            purgeAccountData(account);
         }
         portfolioRepository.delete(portfolio);
     }
@@ -228,6 +228,10 @@ public class UserPortfolioService {
     @Transactional(rollbackFor = Exception.class)
     public void deleteAccount(Long accountId) {
         UserBrokerAccount account = getAccount(accountId, UserContext.requireCurrentUserId());
+        purgeAccountData(account);
+    }
+
+    private void purgeAccountData(UserBrokerAccount account) {
         accountSnapshotRepository.deleteByAccountId(account.getId());
         positionRepository.deleteByAccountId(account.getId());
         cashRepository.deleteByAccountId(account.getId());

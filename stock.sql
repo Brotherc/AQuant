@@ -943,7 +943,7 @@ DROP TABLE IF EXISTS `user_portfolio`;
 CREATE TABLE `user_portfolio` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键ID',
   `user_id` bigint NOT NULL COMMENT '用户ID',
-  `name` varchar(100) NOT NULL COMMENT '投资组合名称',
+  `name` varchar(30) NOT NULL COMMENT '投资组合名称',
   `base_currency` varchar(10) NOT NULL DEFAULT 'CNY' COMMENT '组合基础币种',
   `benchmark_code` varchar(20) DEFAULT NULL COMMENT '业绩比较基准代码',
   `is_default` tinyint(1) NOT NULL DEFAULT '0' COMMENT '是否为默认组合',

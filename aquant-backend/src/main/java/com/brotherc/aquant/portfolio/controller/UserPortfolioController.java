@@ -45,10 +45,25 @@ public class UserPortfolioController {
         return ResponseDTO.success(portfolioService.getPortfolios());
     }
 
-    @Operation(summary = "创建或修改投资组合")
-    @PostMapping("/save")
-    public ResponseDTO<UserPortfolioVO> save(@RequestBody @Valid PortfolioSaveReqVO reqVO) {
-        return ResponseDTO.success(portfolioService.savePortfolio(reqVO));
+    @Operation(summary = "创建投资组合")
+    @PostMapping("/create")
+    public ResponseDTO<Void> create(@RequestBody @Valid PortfolioCreateReqVO reqVO) {
+        portfolioService.createPortfolio(reqVO);
+        return ResponseDTO.success();
+    }
+
+    @Operation(summary = "修改投资组合")
+    @PostMapping("/update")
+    public ResponseDTO<Void> update(@RequestBody @Valid PortfolioUpdateReqVO reqVO) {
+        portfolioService.updatePortfolio(reqVO);
+        return ResponseDTO.success();
+    }
+
+    @Operation(summary = "设为默认投资组合")
+    @PostMapping("/setDefault")
+    public ResponseDTO<Void> setDefault(@Parameter(description = "投资组合ID", required = true) @RequestParam Long portfolioId) {
+        portfolioService.setDefaultPortfolio(portfolioId);
+        return ResponseDTO.success();
     }
 
     @Operation(summary = "删除投资组合")

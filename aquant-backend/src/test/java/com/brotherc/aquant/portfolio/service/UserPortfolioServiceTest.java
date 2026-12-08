@@ -9,11 +9,12 @@ import com.brotherc.aquant.portfolio.entity.UserPortfolioImportBatch;
 import com.brotherc.aquant.portfolio.entity.UserPortfolio;
 import com.brotherc.aquant.portfolio.entity.UserPortfolioPosition;
 import com.brotherc.aquant.portfolio.entity.UserPortfolioTrade;
+import com.brotherc.aquant.portfolio.model.vo.PortfolioCreateReqVO;
 import com.brotherc.aquant.portfolio.model.vo.PortfolioImportResultVO;
 import com.brotherc.aquant.portfolio.model.vo.PortfolioDiagnosisContextVO;
-import com.brotherc.aquant.portfolio.model.vo.PortfolioSaveReqVO;
 import com.brotherc.aquant.portfolio.model.vo.PortfolioTradeBatchReqVO;
 import com.brotherc.aquant.portfolio.model.vo.PortfolioTradeSaveReqVO;
+import com.brotherc.aquant.portfolio.model.vo.PortfolioUpdateReqVO;
 import com.brotherc.aquant.portfolio.repository.*;
 import com.brotherc.aquant.stock.entity.StockQuote;
 import com.brotherc.aquant.stock.repository.StockQuoteHistoryRepository;
@@ -222,24 +223,55 @@ class UserPortfolioServiceTest {
     }
 
     @Test
-    void shouldRejectChangingBaseCurrencyWhenUpdatingPortfolio() {
-        UserPortfolio existing = new UserPortfolio();
-        existing.setId(5L);
-        existing.setUserId(1L);
-        existing.setName("默认组合");
-        existing.setBaseCurrency("CNY");
-        existing.setDefaultPortfolio(true);
+    void shouldUpdatePortfolioWithoutChangingBaseCurrency() {
+        UserPortfolio target = new UserPortfolio();
+        target.setId(5L);
+        target.setUserId(1L);
+        target.setName("美股组合");
+        target.setBaseCurrency("USD");
+        target.setDefaultPortfolio(false);
 
-        when(portfolioRepository.findByIdAndUserIdAndDeletedFalse(5L, 1L)).thenReturn(Optional.of(existing));
+        when(portfolioRepository.findByIdAndUserIdAndDeletedFalse(5L, 1L)).thenReturn(Optional.of(target));
+        when(portfolioRepository.existsByUserIdAndNameAndDeletedFalse(1L, "美股核心")).thenReturn(false);
+        when(portfolioRepository.save(any(UserPortfolio.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        PortfolioSaveReqVO req = new PortfolioSaveReqVO();
+        PortfolioUpdateReqVO req = new PortfolioUpdateReqVO();
         req.setId(5L);
-        req.setName("默认组合");
-        req.setBaseCurrency("USD");
+        req.setName("美股核心");
+        req.setBenchmarkCode("SPX");
 
-        assertThatThrownBy(() -> portfolioService.savePortfolio(req))
-                .isInstanceOf(BusinessException.class)
-                .hasMessageContaining("不支持修改本位币");
+        portfolioService.updatePortfolio(req);
+
+        assertThat(target.getName()).isEqualTo("美股核心");
+        assertThat(target.getBenchmarkCode()).isEqualTo("SPX");
+        assertThat(target.getBaseCurrency()).isEqualTo("USD");
+    }
+
+    @Test
+    void shouldSwitchDefaultPortfolio() {
+        UserPortfolio currentDefault = new UserPortfolio();
+        currentDefault.setId(1L);
+        currentDefault.setUserId(1L);
+        currentDefault.setName("默认组合");
+        currentDefault.setBaseCurrency("CNY");
+        currentDefault.setDefaultPortfolio(true);
+
+        UserPortfolio target = new UserPortfolio();
+        target.setId(5L);
+        target.setUserId(1L);
+        target.setName("美股组合");
+        target.setBaseCurrency("USD");
+        target.setDefaultPortfolio(false);
+
+        when(portfolioRepository.findByIdAndUserIdAndDeletedFalse(5L, 1L)).thenReturn(Optional.of(target));
+        when(portfolioRepository.findAllByUserIdAndDeletedFalseOrderByDefaultPortfolioDescCreateTimeAsc(1L))
+                .thenReturn(List.of(currentDefault, target));
+        when(portfolioRepository.save(any(UserPortfolio.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        portfolioService.setDefaultPortfolio(5L);
+
+        assertThat(target.getDefaultPortfolio()).isTrue();
+        assertThat(currentDefault.getDefaultPortfolio()).isFalse();
     }
 
     @Test
