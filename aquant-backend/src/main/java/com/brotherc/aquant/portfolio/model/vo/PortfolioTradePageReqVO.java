@@ -13,4 +13,7 @@ public class PortfolioTradePageReqVO {
     @Schema(description = "券商账户ID（与投资组合ID至少传一个）")
     private Long accountId;
 
+    @Schema(description = "导入批次ID（可选，按导入批次筛选）")
+    private Long importBatchId;
+
 }

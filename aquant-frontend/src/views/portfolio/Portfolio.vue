@@ -200,6 +200,12 @@
         @download-template="handleDownloadTemplate"
       />
     </a-modal>
+
+    <!-- 导入批次明细弹窗 -->
+    <ImportBatchDetailModal
+      v-model:visible="batchDetailVisible"
+      :batch="selectedImportBatch"
+    />
   </div>
 </template>
 
@@ -248,6 +254,7 @@ import AccountManager from './components/AccountManager.vue';
 
 import ImportUploadSection from './components/ImportUploadSection.vue';
 import ImportBatchTable from './components/ImportBatchTable.vue';
+import ImportBatchDetailModal from './components/ImportBatchDetailModal.vue';
 
 import TradeFormModal from './components/TradeFormModal.vue';
 import PortfolioManageModal from './components/PortfolioManageModal.vue';
@@ -270,6 +277,8 @@ const currentPortfolioId = ref<number | undefined>(undefined);
 const selectedAccountId = ref<number | undefined>(undefined);
 const portfolioSelectOpen = ref(false);
 const portfolioManageVisible = ref(false);
+const batchDetailVisible = ref(false);
+const selectedImportBatch = ref<PortfolioImportBatchVO | null>(null);
 
 const openPortfolioManageModal = () => {
   portfolioSelectOpen.value = false;
@@ -653,14 +662,8 @@ const handleDownloadTemplate = async () => {
 };
 
 const handleViewBatch = (batch: PortfolioImportBatchVO) => {
-  const isTradeTabActive = activeTabKey.value === 'trades';
-  tradeQueryParams.value = {
-    accountId: batch.accountId
-  };
-  goToLocalTab('trades');
-  if (isTradeTabActive) {
-    loadTradeData();
-  }
+  selectedImportBatch.value = batch;
+  batchDetailVisible.value = true;
 };
 
 onMounted(async () => {

@@ -14,7 +14,13 @@ public interface UserPortfolioTradeRepository extends JpaRepository<UserPortfoli
 
     Page<UserPortfolioTrade> findAllByAccountIdOrderByTradeTimeDescIdDesc(Long accountId, Pageable pageable);
 
+    Page<UserPortfolioTrade> findAllByAccountIdAndImportBatchIdOrderByTradeTimeDescIdDesc(
+            Long accountId, Long importBatchId, Pageable pageable);
+
     Page<UserPortfolioTrade> findAllByAccountIdInOrderByTradeTimeDescIdDesc(Collection<Long> accountIds, Pageable pageable);
+
+    Page<UserPortfolioTrade> findAllByAccountIdInAndImportBatchIdOrderByTradeTimeDescIdDesc(
+            Collection<Long> accountIds, Long importBatchId, Pageable pageable);
 
     List<UserPortfolioTrade> findAllByAccountIdAndStatusOrderByTradeTimeAscIdAsc(Long accountId, String status);
 

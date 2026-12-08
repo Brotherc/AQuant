@@ -148,7 +148,7 @@ export const recordTrade = async (data: TradeSaveReq): Promise<TradeImportResult
 
 /** 分页查询账户交易流水 */
 export const getTradePage = async (
-  portfolioId: number,
+  portfolioId?: number,
   params?: TradePageQuery
 ): Promise<SpringPageResult<PortfolioTrade>> => {
   const res = await request.get<ResponseDTO<SpringPageResult<PortfolioTrade>>>('/portfolio/trade/page', {

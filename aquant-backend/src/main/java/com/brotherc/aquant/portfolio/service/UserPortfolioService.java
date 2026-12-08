@@ -347,22 +347,46 @@ public class UserPortfolioService {
     }
 
     public Page<PortfolioTradeVO> getTrades(Long accountId, Pageable pageable) {
-        UserBrokerAccount account = getAccount(accountId, UserContext.requireCurrentUserId());
-        return tradeRepository.findAllByAccountIdOrderByTradeTimeDescIdDesc(accountId, pageable)
-                .map(trade -> PortfolioTradeVO.from(trade, account.getAccountName()));
+        return getTrades(null, accountId, null, pageable);
     }
 
     public Page<PortfolioTradeVO> getTrades(Long portfolioId, Long accountId, Pageable pageable) {
+        return getTrades(portfolioId, accountId, null, pageable);
+    }
+
+    public Page<PortfolioTradeVO> getTrades(Long portfolioId, Long accountId, Long importBatchId, Pageable pageable) {
         Long userId = UserContext.requireCurrentUserId();
-        getPortfolio(portfolioId, userId);
-        List<UserBrokerAccount> accounts = getTargetAccounts(portfolioId, accountId, userId);
-        if (accounts.isEmpty()) {
-            return Page.empty(pageable);
+        if (portfolioId != null) {
+            getPortfolio(portfolioId, userId);
+            List<UserBrokerAccount> accounts = getTargetAccounts(portfolioId, accountId, userId);
+            if (accounts.isEmpty()) {
+                return Page.empty(pageable);
+            }
+            Map<Long, String> accountNames = accounts.stream().collect(Collectors.toMap(
+                    UserBrokerAccount::getId, UserBrokerAccount::getAccountName));
+            Page<UserPortfolioTrade> page = importBatchId != null
+                    ? tradeRepository.findAllByAccountIdInAndImportBatchIdOrderByTradeTimeDescIdDesc(
+                    accountNames.keySet(), importBatchId, pageable)
+                    : tradeRepository.findAllByAccountIdInOrderByTradeTimeDescIdDesc(accountNames.keySet(), pageable);
+            return page.map(trade -> PortfolioTradeVO.from(trade, accountNames.get(trade.getAccountId())));
         }
-        Map<Long, String> accountNames = accounts.stream().collect(Collectors.toMap(
-                UserBrokerAccount::getId, UserBrokerAccount::getAccountName));
-        return tradeRepository.findAllByAccountIdInOrderByTradeTimeDescIdDesc(accountNames.keySet(), pageable)
-                .map(trade -> PortfolioTradeVO.from(trade, accountNames.get(trade.getAccountId())));
+        if (accountId != null) {
+            UserBrokerAccount account = getAccount(accountId, userId);
+            Page<UserPortfolioTrade> page = importBatchId != null
+                    ? tradeRepository.findAllByAccountIdAndImportBatchIdOrderByTradeTimeDescIdDesc(
+                    accountId, importBatchId, pageable)
+                    : tradeRepository.findAllByAccountIdOrderByTradeTimeDescIdDesc(accountId, pageable);
+            return page.map(trade -> PortfolioTradeVO.from(trade, account.getAccountName()));
+        }
+        if (importBatchId != null) {
+            UserPortfolioImportBatch batch = importBatchRepository.findById(importBatchId)
+                    .orElseThrow(ExceptionEnum.PORTFOLIO_TRADE_PARAMS_ILLEGAL::toException);
+            UserBrokerAccount account = getAccount(batch.getAccountId(), userId);
+            return tradeRepository.findAllByAccountIdAndImportBatchIdOrderByTradeTimeDescIdDesc(
+                            account.getId(), importBatchId, pageable)
+                    .map(trade -> PortfolioTradeVO.from(trade, account.getAccountName()));
+        }
+        throw ExceptionEnum.PORTFOLIO_TRADE_PARAMS_ILLEGAL.toException();
     }
 
     public List<PortfolioTradeVO> getTradesByAssetCode(String assetCode) {

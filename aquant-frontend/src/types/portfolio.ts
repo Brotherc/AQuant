@@ -440,6 +440,7 @@ export type CashBalanceUpdateRequest = CashSaveReq;
 
 export interface TradePageQuery {
   accountId?: number;
+  importBatchId?: number;
   symbol?: string;
   tradeType?: TradeType;
   status?: TradeStatus;

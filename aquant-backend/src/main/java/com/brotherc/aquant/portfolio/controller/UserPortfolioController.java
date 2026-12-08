@@ -151,11 +151,9 @@ public class UserPortfolioController {
     public ResponseDTO<Page<PortfolioTradeVO>> tradePage(
             @ParameterObject PortfolioTradePageReqVO reqVO,
             @ParameterObject Pageable pageable) {
-        if (reqVO.getPortfolioId() != null) {
-            return ResponseDTO.success(portfolioService.getTrades(reqVO.getPortfolioId(), reqVO.getAccountId(), pageable));
-        }
-        if (reqVO.getAccountId() != null) {
-            return ResponseDTO.success(portfolioService.getTrades(reqVO.getAccountId(), pageable));
+        if (reqVO.getPortfolioId() != null || reqVO.getAccountId() != null || reqVO.getImportBatchId() != null) {
+            return ResponseDTO.success(portfolioService.getTrades(
+                    reqVO.getPortfolioId(), reqVO.getAccountId(), reqVO.getImportBatchId(), pageable));
         }
         throw ExceptionEnum.PORTFOLIO_TRADE_PARAMS_ILLEGAL.toException();
     }
