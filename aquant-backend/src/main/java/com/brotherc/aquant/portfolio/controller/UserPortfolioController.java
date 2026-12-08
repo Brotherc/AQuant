@@ -73,6 +73,12 @@ public class UserPortfolioController {
         return ResponseDTO.success();
     }
 
+    @Operation(summary = "查询支持的券商及基金平台列表")
+    @GetMapping("/broker/list")
+    public ResponseDTO<List<BrokerOptionVO>> brokerList() {
+        return ResponseDTO.success(portfolioService.getBrokerOptions());
+    }
+
     @Operation(summary = "查询投资组合下的券商账户")
     @GetMapping("/account/list")
     public ResponseDTO<List<BrokerAccountVO>> accountList(
@@ -80,10 +86,18 @@ public class UserPortfolioController {
         return ResponseDTO.success(portfolioService.getAccounts(portfolioId));
     }
 
-    @Operation(summary = "创建或修改券商账户")
-    @PostMapping("/account/save")
-    public ResponseDTO<BrokerAccountVO> saveAccount(@RequestBody @Valid BrokerAccountSaveReqVO reqVO) {
-        return ResponseDTO.success(portfolioService.saveAccount(reqVO));
+    @Operation(summary = "创建券商账户")
+    @PostMapping("/account/create")
+    public ResponseDTO<Void> createAccount(@RequestBody @Valid BrokerAccountCreateReqVO reqVO) {
+        portfolioService.createAccount(reqVO);
+        return ResponseDTO.success();
+    }
+
+    @Operation(summary = "修改券商账户")
+    @PostMapping("/account/update")
+    public ResponseDTO<Void> updateAccount(@RequestBody @Valid BrokerAccountUpdateReqVO reqVO) {
+        portfolioService.updateAccount(reqVO);
+        return ResponseDTO.success();
     }
 
     @Operation(summary = "删除券商账户")

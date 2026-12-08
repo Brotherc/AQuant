@@ -153,6 +153,17 @@ export interface UserPortfolio {
 }
 export type UserPortfolioVO = UserPortfolio;
 
+export interface BrokerOption {
+  code: string;
+  name: string;
+  category: string;
+  defaultAccountType: AccountType;
+  accountTypes: AccountType[];
+  defaultSyncMode: SyncMode;
+  syncModes: SyncMode[];
+}
+export type BrokerOptionVO = BrokerOption;
+
 export interface BrokerAccount {
   id: number;
   portfolioId: number;
@@ -335,18 +346,17 @@ export interface PortfolioUpdateRequest {
   benchmarkCode?: string;
 }
 
-export interface BrokerAccountSaveReq {
-  id?: number;
+export interface BrokerAccountCreateRequest {
   portfolioId: number;
-  accountName: string;
-  brokerCode?: string;
-  brokerName?: string;
+  brokerCode: string;
   accountType?: AccountType;
-  currency?: string;
   syncMode?: SyncMode;
 }
-export type BrokerAccountCreateRequest = BrokerAccountSaveReq;
-export type BrokerAccountUpdateRequest = Partial<BrokerAccountSaveReq>;
+
+export interface BrokerAccountUpdateRequest {
+  id: number;
+  syncMode: SyncMode;
+}
 
 export interface PositionInitReq {
   portfolioId?: number;

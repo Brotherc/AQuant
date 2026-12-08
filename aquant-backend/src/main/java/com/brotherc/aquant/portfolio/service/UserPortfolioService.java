@@ -11,6 +11,7 @@ import com.brotherc.aquant.fund.entity.StockFundNetValue;
 import com.brotherc.aquant.fund.repository.StockFundNetValueRepository;
 import com.brotherc.aquant.portfolio.entity.*;
 import com.brotherc.aquant.portfolio.enums.BrokerAccountType;
+import com.brotherc.aquant.portfolio.enums.BrokerInstitution;
 import com.brotherc.aquant.portfolio.enums.BrokerSyncMode;
 import com.brotherc.aquant.portfolio.model.vo.*;
 import com.brotherc.aquant.portfolio.model.vo.BrokerPositionSnapshotVO.BrokerPositionItemVO;
@@ -144,6 +145,10 @@ public class UserPortfolioService {
         portfolioRepository.delete(portfolio);
     }
 
+    public List<BrokerOptionVO> getBrokerOptions() {
+        return Arrays.stream(BrokerInstitution.values()).map(BrokerOptionVO::from).toList();
+    }
+
     public List<BrokerAccountVO> getAccounts(Long portfolioId) {
         Long userId = UserContext.requireCurrentUserId();
         getPortfolio(portfolioId, userId);
@@ -152,52 +157,84 @@ public class UserPortfolioService {
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public BrokerAccountVO saveAccount(BrokerAccountSaveReqVO reqVO) {
+    public void createAccount(BrokerAccountCreateReqVO reqVO) {
         Long userId = UserContext.requireCurrentUserId();
         getPortfolio(reqVO.getPortfolioId(), userId);
-        UserBrokerAccount account;
-        if (reqVO.getId() == null) {
-            account = new UserBrokerAccount();
-            account.setUserId(userId);
-        } else {
-            account = getAccount(reqVO.getId(), userId);
+
+        BrokerInstitution institution = BrokerInstitution.ofCode(reqVO.getBrokerCode());
+        BrokerAccountType accountType = StringUtils.isBlank(reqVO.getAccountType()) ?
+                institution.getDefaultAccountType() : BrokerAccountType.parseOrDefault(reqVO.getAccountType());
+        BrokerSyncMode syncMode = StringUtils.isBlank(reqVO.getSyncMode()) ?
+                institution.getDefaultSyncMode() : BrokerSyncMode.parseOrDefault(reqVO.getSyncMode());
+
+        if (!institution.getAccountTypes().contains(accountType)) {
+            throw new BusinessException(ExceptionEnum.PORTFOLIO_TRADE_PARAMS_ILLEGAL,
+                    institution.getName() + "不支持该账户类型：" + accountType.getLabel());
         }
+        if (!institution.getSyncModes().contains(syncMode)) {
+            throw new BusinessException(ExceptionEnum.PORTFOLIO_TRADE_PARAMS_ILLEGAL,
+                    institution.getName() + "不支持该同步方式：" + syncMode.getLabel());
+        }
+
+        UserBrokerAccount account = new UserBrokerAccount();
+        account.setUserId(userId);
         account.setPortfolioId(reqVO.getPortfolioId());
-        account.setAccountName(reqVO.getAccountName().trim());
-        account.setBrokerCode(reqVO.getBrokerCode().trim().toUpperCase());
-        account.setBrokerName(StringUtils.trimToNull(reqVO.getBrokerName()));
-        account.setAccountType(BrokerAccountType.parseOrDefault(reqVO.getAccountType()).getCode());
+        account.setBrokerCode(institution.getCode());
+        account.setBrokerName(institution.getName());
+        account.setAccountType(accountType.getCode());
+        account.setSyncMode(syncMode.getCode());
+
+        List<UserBrokerAccount> existingAccounts = accountRepository
+                .findAllByPortfolioIdAndUserIdAndDeletedFalseOrderByCreateTimeAsc(reqVO.getPortfolioId(), userId);
+        validatePortfolioAccountUnique(institution.getCode(), accountType.getCode(), existingAccounts);
+
+        String accountName = buildDefaultAccountName(institution.getCode(), institution.getName(), accountType, existingAccounts);
+        account.setAccountName(accountName);
+
+        accountRepository.save(account);
+    }
+
+    @Transactional(rollbackFor = Exception.class)
+    public void updateAccount(BrokerAccountUpdateReqVO reqVO) {
+        UserBrokerAccount account = getAccount(reqVO.getId(), UserContext.requireCurrentUserId());
         account.setSyncMode(BrokerSyncMode.parseOrDefault(reqVO.getSyncMode()).getCode());
-        validatePortfolioAccountUnique(userId, account);
-        return BrokerAccountVO.from(accountRepository.save(account));
+        accountRepository.save(account);
+    }
+
+    private String buildDefaultAccountName(
+            String brokerCode, String brokerName, BrokerAccountType accountType, List<UserBrokerAccount> existingAccounts) {
+        String displayBroker = StringUtils.defaultIfBlank(brokerName, brokerCode);
+        String baseName = switch (accountType) {
+            case MARGIN -> displayBroker + "（两融）";
+            case FUTURES -> displayBroker + "（期货）";
+            default -> displayBroker;
+        };
+        Set<String> existingNames = existingAccounts.stream()
+                .map(UserBrokerAccount::getAccountName)
+                .filter(StringUtils::isNotBlank)
+                .map(String::trim)
+                .collect(Collectors.toSet());
+        if (!existingNames.contains(baseName)) {
+            return baseName;
+        }
+        int index = 2;
+        while (existingNames.contains(baseName + " " + index)) {
+            index++;
+        }
+        return baseName + " " + index;
     }
 
     /**
-     * 校验同一投资组合下「券商机构 + 账户类型」唯一（自定义机构按机构名称 + 账户类型判重）。
+     * 校验同一投资组合下「券商机构 + 账户类型」唯一。
      */
-    private void validatePortfolioAccountUnique(Long userId, UserBrokerAccount target) {
-        String targetCode = normalizeBrokerCodeForUniqueness(target.getBrokerCode());
-        boolean isCustomBroker = "OTHER".equals(targetCode) || "BROKER".equals(targetCode);
-        List<UserBrokerAccount> existingAccounts = accountRepository
-                .findAllByPortfolioIdAndUserIdAndDeletedFalseOrderByCreateTimeAsc(target.getPortfolioId(), userId);
-        for (UserBrokerAccount existing : existingAccounts) {
-            if (target.getId() != null && target.getId().equals(existing.getId())) {
-                continue;
-            }
-            if (!target.getAccountType().equalsIgnoreCase(existing.getAccountType())) {
-                continue;
-            }
-            String existingCode = normalizeBrokerCodeForUniqueness(existing.getBrokerCode());
-            boolean sameBroker = isCustomBroker
-                    ? (("OTHER".equals(existingCode) || "BROKER".equals(existingCode))
-                            && StringUtils.equalsIgnoreCase(target.getBrokerName(), existing.getBrokerName()))
-                    : targetCode.equals(existingCode);
-            if (sameBroker) {
-                throw new BusinessException(
-                        ExceptionEnum.PORTFOLIO_ACCOUNT_DUPLICATE,
-                        "当前组合下已存在相同券商与账户类型的账户"
-                );
-            }
+    private void validatePortfolioAccountUnique(
+            String brokerCode, String accountType, List<UserBrokerAccount> existingAccounts) {
+        String targetCode = normalizeBrokerCodeForUniqueness(brokerCode);
+        boolean duplicated = existingAccounts.stream().anyMatch(existing ->
+                accountType.equalsIgnoreCase(existing.getAccountType())
+                        && targetCode.equals(normalizeBrokerCodeForUniqueness(existing.getBrokerCode())));
+        if (duplicated) {
+            throw ExceptionEnum.PORTFOLIO_ACCOUNT_DUPLICATE.toException();
         }
     }
 

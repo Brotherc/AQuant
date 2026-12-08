@@ -10,6 +10,8 @@ import com.brotherc.aquant.portfolio.entity.UserPortfolio;
 import com.brotherc.aquant.portfolio.entity.UserPortfolioPosition;
 import com.brotherc.aquant.portfolio.entity.UserPortfolioTrade;
 import com.brotherc.aquant.portfolio.model.vo.PortfolioCreateReqVO;
+import com.brotherc.aquant.portfolio.model.vo.BrokerAccountCreateReqVO;
+import com.brotherc.aquant.portfolio.model.vo.BrokerAccountUpdateReqVO;
 import com.brotherc.aquant.portfolio.model.vo.PortfolioImportResultVO;
 import com.brotherc.aquant.portfolio.model.vo.PortfolioDiagnosisContextVO;
 import com.brotherc.aquant.portfolio.model.vo.PortfolioTradeBatchReqVO;
@@ -272,6 +274,47 @@ class UserPortfolioServiceTest {
 
         assertThat(target.getDefaultPortfolio()).isTrue();
         assertThat(currentDefault.getDefaultPortfolio()).isFalse();
+    }
+
+    @Test
+    void shouldUpdateAccountSyncMode() {
+        UserBrokerAccount existing = account();
+        existing.setSyncMode("MANUAL");
+
+        when(accountRepository.findByIdAndUserIdAndDeletedFalse(10L, 1L)).thenReturn(Optional.of(existing));
+
+        BrokerAccountUpdateReqVO req = new BrokerAccountUpdateReqVO();
+        req.setId(10L);
+        req.setSyncMode("em_web");
+
+        portfolioService.updateAccount(req);
+
+        assertThat(existing.getSyncMode()).isEqualTo("EM_WEB");
+    }
+
+    @Test
+    void shouldCreateAccountWithGeneratedName() {
+        UserPortfolio portfolio = new UserPortfolio();
+        portfolio.setId(5L);
+        portfolio.setUserId(1L);
+        when(portfolioRepository.findByIdAndUserIdAndDeletedFalse(5L, 1L)).thenReturn(Optional.of(portfolio));
+        when(accountRepository.findAllByPortfolioIdAndUserIdAndDeletedFalseOrderByCreateTimeAsc(5L, 1L))
+                .thenReturn(List.of());
+
+        BrokerAccountCreateReqVO req = new BrokerAccountCreateReqVO();
+        req.setPortfolioId(5L);
+        req.setBrokerCode("EM");
+        req.setAccountType("MARGIN");
+        req.setSyncMode("EM_WEB");
+
+        portfolioService.createAccount(req);
+
+        ArgumentCaptor<UserBrokerAccount> captor = ArgumentCaptor.forClass(UserBrokerAccount.class);
+        org.mockito.Mockito.verify(accountRepository).save(captor.capture());
+        assertThat(captor.getValue().getBrokerName()).isEqualTo("东方财富证券");
+        assertThat(captor.getValue().getAccountName()).isEqualTo("东方财富证券（两融）");
+        assertThat(captor.getValue().getAccountType()).isEqualTo("MARGIN");
+        assertThat(captor.getValue().getSyncMode()).isEqualTo("EM_WEB");
     }
 
     @Test

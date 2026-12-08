@@ -5,8 +5,10 @@ import type {
   UserPortfolio,
   PortfolioCreateRequest,
   PortfolioUpdateRequest,
+  BrokerOption,
   BrokerAccount,
-  BrokerAccountSaveReq,
+  BrokerAccountCreateRequest,
+  BrokerAccountUpdateRequest,
   PortfolioOverview,
   PortfolioPosition,
   PositionInitReq,
@@ -73,6 +75,12 @@ export const deletePortfolio = async (portfolioId: number): Promise<void> => {
 // 2. 券商账户管理
 // -------------------------------------------------------------
 
+/** 查询支持的券商及基金平台列表 */
+export const getBrokerList = async (): Promise<BrokerOption[]> => {
+  const res = await request.get<ResponseDTO<BrokerOption[]>>('/portfolio/broker/list');
+  return res.data?.data || [];
+};
+
 /** 查询投资组合下的券商账户 */
 export const getAccountList = async (portfolioId: number): Promise<BrokerAccount[]> => {
   const res = await request.get<ResponseDTO<BrokerAccount[]>>('/portfolio/account/list', {
@@ -81,14 +89,16 @@ export const getAccountList = async (portfolioId: number): Promise<BrokerAccount
   return res.data?.data || [];
 };
 
-/** 创建或修改券商账户 */
-export const saveAccount = async (data: BrokerAccountSaveReq): Promise<BrokerAccount> => {
-  const res = await request.post<ResponseDTO<BrokerAccount>>('/portfolio/account/save', data);
-  return unwrapResponse(res);
+/** 创建券商账户 */
+export const createAccount = async (data: BrokerAccountCreateRequest): Promise<void> => {
+  const res = await request.post<ResponseDTO<void>>('/portfolio/account/create', data);
+  unwrapResponse(res);
 };
-export const createAccount = saveAccount;
-export const updateAccount = (id: number, data: Partial<BrokerAccountSaveReq>) => {
-  return saveAccount({ id, ...data } as BrokerAccountSaveReq);
+
+/** 修改券商账户 */
+export const updateAccount = async (data: BrokerAccountUpdateRequest): Promise<void> => {
+  const res = await request.post<ResponseDTO<void>>('/portfolio/account/update', data);
+  unwrapResponse(res);
 };
 
 /** 删除券商账户 */
