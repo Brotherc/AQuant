@@ -8,6 +8,7 @@ import com.brotherc.aquant.portfolio.model.vo.PortfolioTradeImportErrorVO;
 import com.brotherc.aquant.portfolio.model.vo.PortfolioTradeSaveReqVO;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.poi.ss.usermodel.*;
+import org.apache.poi.ss.util.CellRangeAddressList;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.stereotype.Component;
 
@@ -37,7 +38,7 @@ public class PortfolioTradeFileParser {
     public static final int MAX_ROWS = 5000;
 
     private static final List<String> TEMPLATE_HEADERS = List.of(
-            "资产类型", "市场", "证券代码", "证券名称", "交易类型", "交易时间", "交收日期",
+            "资产类型", "市场", "标的代码", "标的名称", "交易类型", "交易时间", "交收日期",
             "数量", "成交价格", "成交金额", "佣金", "印花税", "过户费", "其他费用",
             "现金净发生额", "币种", "券商流水号", "备注"
     );
@@ -114,8 +115,7 @@ public class PortfolioTradeFileParser {
             return content.getBytes(StandardCharsets.UTF_8);
         }
         if (!"xlsx".equalsIgnoreCase(format)) {
-            throw new BusinessException(ExceptionEnum.PORTFOLIO_IMPORT_FILE_INVALID,
-                    "模板格式仅支持 csv 或 xlsx");
+            throw new BusinessException(ExceptionEnum.PORTFOLIO_IMPORT_FILE_INVALID, "模板格式仅支持 csv 或 xlsx");
         }
         try (Workbook workbook = new XSSFWorkbook(); ByteArrayOutputStream output = new ByteArrayOutputStream()) {
             Sheet sheet = workbook.createSheet("交易流水");
@@ -128,14 +128,122 @@ public class PortfolioTradeFileParser {
                 Cell headerCell = header.createCell(i);
                 headerCell.setCellValue(TEMPLATE_HEADERS.get(i));
                 headerCell.setCellStyle(headerStyle);
-                sheet.setColumnWidth(i, Math.min(28, Math.max(12, TEMPLATE_HEADERS.get(i).length() * 3)) * 256);
+                sheet.setColumnWidth(i, resolveTemplateColumnWidth(i) * 256);
             }
             sheet.createFreezePane(0, 1);
+            addTemplateColumnStyles(workbook, sheet);
+            addTemplateDropdowns(sheet);
+            addTemplateDateValidations(sheet);
+            addTemplateNumericValidations(sheet);
             workbook.write(output);
             return output.toByteArray();
         } catch (IOException e) {
             throw new BusinessException(ExceptionEnum.PORTFOLIO_IMPORT_FILE_INVALID, "生成交易模板失败");
         }
+    }
+
+    private int resolveTemplateColumnWidth(int colIndex) {
+        if (colIndex == 5) {
+            return 22;
+        }
+        if (colIndex == 6) {
+            return 15;
+        }
+        return Math.min(28, Math.max(12, TEMPLATE_HEADERS.get(colIndex).length() * 3));
+    }
+
+    private void addTemplateColumnStyles(Workbook workbook, Sheet sheet) {
+        DataFormat dataFormat = workbook.createDataFormat();
+        setDefaultColumnFormat(workbook, sheet, dataFormat, 2, "@");
+        setDefaultColumnFormat(workbook, sheet, dataFormat, 5, "yyyy-mm-dd hh:mm:ss");
+        setDefaultColumnFormat(workbook, sheet, dataFormat, 6, "yyyy-mm-dd");
+        setDefaultColumnFormat(workbook, sheet, dataFormat, 7, "#,##0.####");
+        CellStyle amountStyle = workbook.createCellStyle();
+        amountStyle.setDataFormat(dataFormat.getFormat("#,##0.00##"));
+        for (int colIndex = 8; colIndex <= 14; colIndex++) {
+            sheet.setDefaultColumnStyle(colIndex, amountStyle);
+        }
+    }
+
+    private void setDefaultColumnFormat(Workbook workbook, Sheet sheet, DataFormat dataFormat, int colIndex, String pattern) {
+        CellStyle style = workbook.createCellStyle();
+        style.setDataFormat(dataFormat.getFormat(pattern));
+        sheet.setDefaultColumnStyle(colIndex, style);
+    }
+
+    private void addTemplateDropdowns(Sheet sheet) {
+        addDropdownValidation(sheet, 0, new String[]{"股票", "ETF", "基金", "债券", "现金"});
+        addDropdownValidation(sheet, 1, new String[]{"SH", "SZ", "BJ", "HK", "US"});
+        addDropdownValidation(sheet, 4, new String[]{
+                "买入", "卖出", "申购", "赎回", "转入", "转出",
+                "现金分红", "红利再投", "银证转入", "银证转出", "利息", "费用", "税费", "期初持仓"
+        });
+        addDropdownValidation(sheet, 15, new String[]{"CNY", "USD", "HKD"});
+    }
+
+    private void addTemplateDateValidations(Sheet sheet) {
+        addDateValidation(
+                sheet, 5, "yyyy-mm-dd hh:mm:ss",
+                "请输入交易时间，如 2026-12-08 09:30:00（仅填日期默认 00:00:00）",
+                "建议使用日期时间格式（如 2026-12-08 09:30:00）；若粘贴纯文本日期可点击继续。"
+        );
+        addDateValidation(
+                sheet, 6, "yyyy-mm-dd",
+                "选填，请输入交收日期，如 2026-12-09",
+                "建议使用日期格式（如 2026-12-09）；若粘贴纯文本日期可点击继续。"
+        );
+    }
+
+    private void addTemplateNumericValidations(Sheet sheet) {
+        DataValidationHelper helper = sheet.getDataValidationHelper();
+        DataValidationConstraint nonNegative = helper.createDecimalConstraint(
+                DataValidationConstraint.OperatorType.GREATER_OR_EQUAL, "0", null);
+        addWarningValidation(
+                sheet, 7, 13, nonNegative,
+                "请输入大于或等于 0 的数字（支持小数）",
+                "请输入大于或等于 0 的有效数字；若粘贴带格式文本可点击继续。"
+        );
+        DataValidationConstraint signedDecimal = helper.createDecimalConstraint(
+                DataValidationConstraint.OperatorType.BETWEEN, "-999999999999", "999999999999");
+        addWarningValidation(
+                sheet, 14, 14, signedDecimal,
+                "选填（留空将自动推算）；卖出/分红/银证转入填正数，买入/银证转出/扣费填负数",
+                "请输入有效数字（正负均可）；若粘贴带格式文本可点击继续。"
+        );
+    }
+
+    private void addDateValidation(Sheet sheet, int colIndex, String dateFormat, String promptText, String errorText) {
+        DataValidationHelper helper = sheet.getDataValidationHelper();
+        DataValidationConstraint constraint = helper.createDateConstraint(
+                DataValidationConstraint.OperatorType.BETWEEN,
+                "DATE(1990,1,1)",
+                "DATE(2100,1,1)",
+                dateFormat
+        );
+        addWarningValidation(sheet, colIndex, colIndex, constraint, promptText, errorText);
+    }
+
+    private void addWarningValidation(Sheet sheet, int firstCol, int lastCol, DataValidationConstraint constraint,
+                                      String promptText, String errorText) {
+        DataValidationHelper helper = sheet.getDataValidationHelper();
+        CellRangeAddressList regions = new CellRangeAddressList(1, MAX_ROWS, firstCol, lastCol);
+        DataValidation validation = helper.createValidation(constraint, regions);
+        validation.setErrorStyle(DataValidation.ErrorStyle.WARNING);
+        validation.setShowPromptBox(true);
+        validation.createPromptBox("格式提示", promptText);
+        validation.setShowErrorBox(true);
+        validation.createErrorBox("格式提示", errorText);
+        sheet.addValidationData(validation);
+    }
+
+    private void addDropdownValidation(Sheet sheet, int colIndex, String[] options) {
+        DataValidationHelper helper = sheet.getDataValidationHelper();
+        DataValidationConstraint constraint = helper.createExplicitListConstraint(options);
+        CellRangeAddressList regions = new CellRangeAddressList(1, MAX_ROWS, colIndex, colIndex);
+        DataValidation validation = helper.createValidation(constraint, regions);
+        validation.setShowErrorBox(true);
+        validation.createErrorBox("输入提示", "请从下拉列表中选择有效选项");
+        sheet.addValidationData(validation);
     }
 
     private PortfolioTradeFileParseResult convert(String fileName, byte[] content, List<List<String>> rows) {
@@ -216,7 +324,7 @@ public class PortfolioTradeFileParser {
 
         if (POSITION_TYPES.contains(trade.getTradeType())) {
             if (StringUtils.isBlank(trade.getAssetCode())) {
-                throw new IllegalArgumentException("持仓类流水必须填写证券代码");
+                throw new IllegalArgumentException("持仓类流水必须填写标的代码");
             }
             if (trade.getQuantity() == null || trade.getQuantity().signum() <= 0) {
                 throw new IllegalArgumentException("持仓类流水的数量必须大于 0");
@@ -422,8 +530,8 @@ public class PortfolioTradeFileParser {
         Map<String, String> aliases = new HashMap<>();
         addAliases(aliases, "assetType", "资产类型", "品种类型", "assettype");
         addAliases(aliases, "market", "市场", "交易市场", "market");
-        addAliases(aliases, "assetCode", "证券代码", "股票代码", "基金代码", "代码", "assetcode", "symbol");
-        addAliases(aliases, "assetName", "证券名称", "股票名称", "基金名称", "名称", "assetname");
+        addAliases(aliases, "assetCode", "标的代码", "代码", "assetcode", "symbol");
+        addAliases(aliases, "assetName", "标的名称", "名称", "assetname");
         addAliases(aliases, "tradeType", "交易类型", "业务类型", "买卖标志", "tradetype");
         addAliases(aliases, "tradeTime", "交易时间", "成交时间", "发生时间", "tradetime");
         addAliases(aliases, "settlementDate", "交收日期", "清算日期", "settlementdate");
@@ -451,12 +559,12 @@ public class PortfolioTradeFileParser {
         return StringUtils.defaultString(value).replaceAll("[\\s_()（）/-]", "").toLowerCase(Locale.ROOT);
     }
 
-    private static String sanitizeFileName(String value) {
+    private String sanitizeFileName(String value) {
         String normalized = StringUtils.defaultIfBlank(value, "trade-file").replace('\\', '/');
         return normalized.substring(normalized.lastIndexOf('/') + 1);
     }
 
-    private static String toCsvLine(List<String> values) {
+    private String toCsvLine(List<String> values) {
         return values.stream().map(value -> '"' + value.replace("\"", "\"\"") + '"')
                 .reduce((left, right) -> left + "," + right).orElse("");
     }

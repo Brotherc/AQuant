@@ -2,6 +2,7 @@ package com.brotherc.aquant.portfolio.service;
 
 import com.brotherc.aquant.common.exception.BusinessException;
 import com.brotherc.aquant.portfolio.model.dto.PortfolioTradeFileParseResult;
+import org.apache.poi.ss.usermodel.DataValidation;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
@@ -23,7 +24,7 @@ class PortfolioTradeFileParserTest {
 
     @Test
     void shouldParseUtf8CsvAndQuotedValue() {
-        String csv = "资产类型,市场,证券代码,证券名称,交易类型,交易时间,数量,成交价格,佣金,备注\n"
+        String csv = "资产类型,市场,标的代码,标的名称,交易类型,交易时间,数量,成交价格,佣金,备注\n"
                 + "股票,上交所,600000,浦发银行,买入,2026-09-10 10:30:00,100,10.5,5,\"首次买入,标准模板\"\n";
 
         PortfolioTradeFileParseResult result = parser.parse("trade.csv", csv.getBytes(StandardCharsets.UTF_8));
@@ -41,7 +42,7 @@ class PortfolioTradeFileParserTest {
 
     @Test
     void shouldCollectInvalidRowsWithoutAcceptingThem() {
-        String csv = "资产类型,交易类型,交易时间,证券代码,数量,成交价格\n"
+        String csv = "资产类型,交易类型,交易时间,标的代码,数量,成交价格\n"
                 + "股票,买入,2026-09-10,600000,100,10\n"
                 + "股票,未知类型,2026-09-10,600001,100,10\n";
 
@@ -65,7 +66,7 @@ class PortfolioTradeFileParserTest {
             header.createCell(1).setCellValue("交易类型");
             header.createCell(2).setCellValue("交易时间");
             header.createCell(3).setCellValue("交收日期");
-            header.createCell(4).setCellValue("证券代码");
+            header.createCell(4).setCellValue("标的代码");
             header.createCell(5).setCellValue("数量");
             header.createCell(6).setCellValue("成交价格");
             Row data = sheet.createRow(1);
@@ -96,5 +97,28 @@ class PortfolioTradeFileParserTest {
         assertThatThrownBy(() -> parser.parse("trade.txt", "test".getBytes(StandardCharsets.UTF_8)))
                 .isInstanceOf(BusinessException.class)
                 .hasMessageContaining("仅支持");
+    }
+
+    @Test
+    void shouldCreateXlsxTemplateWithDropdownAndDateValidations() throws Exception {
+        byte[] content = parser.createTemplate("xlsx");
+
+        try (Workbook workbook = new XSSFWorkbook(new java.io.ByteArrayInputStream(content))) {
+            Sheet sheet = workbook.getSheetAt(0);
+            assertThat(sheet.getRow(0).getCell(2).getStringCellValue()).isEqualTo("标的代码");
+            assertThat(sheet.getRow(0).getCell(3).getStringCellValue()).isEqualTo("标的名称");
+            assertThat(sheet.getDataValidations()).hasSize(8);
+            assertThat(sheet.getColumnStyle(2).getDataFormatString()).isEqualTo("@");
+            assertThat(sheet.getColumnStyle(5).getDataFormatString()).isEqualTo("yyyy-mm-dd hh:mm:ss");
+            assertThat(sheet.getColumnStyle(6).getDataFormatString()).isEqualTo("yyyy-mm-dd");
+            assertThat(sheet.getColumnStyle(7).getDataFormatString()).isEqualTo("#,##0.####");
+            assertThat(sheet.getColumnStyle(8).getDataFormatString()).isEqualTo("#,##0.00##");
+            assertThat(sheet.getColumnStyle(14).getDataFormatString()).isEqualTo("#,##0.00##");
+            assertThat(sheet.getDataValidations().subList(4, 8))
+                    .allSatisfy(validation -> {
+                        assertThat(validation.getErrorStyle()).isEqualTo(DataValidation.ErrorStyle.WARNING);
+                        assertThat(validation.getShowPromptBox()).isTrue();
+                    });
+        }
     }
 }
