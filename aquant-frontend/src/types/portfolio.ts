@@ -149,7 +149,6 @@ export interface UserPortfolio {
   defaultPortfolio?: boolean;
   isDefault?: number;
   description?: string;
-  accountCount?: number;
   createTime?: string;
   createdAt?: string;
 }

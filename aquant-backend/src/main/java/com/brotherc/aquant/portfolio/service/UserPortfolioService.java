@@ -77,12 +77,7 @@ public class UserPortfolioService {
             portfolio.setDefaultPortfolio(true);
             portfolios = List.of(portfolioRepository.save(portfolio));
         }
-        List<Long> portfolioIds = portfolios.stream().map(UserPortfolio::getId).toList();
-        Map<Long, Long> accountCount = accountRepository
-                .findAllByPortfolioIdInAndUserIdAndDeletedFalse(portfolioIds, userId).stream()
-                .collect(Collectors.groupingBy(UserBrokerAccount::getPortfolioId, Collectors.counting()));
-        return portfolios.stream().map(portfolio -> UserPortfolioVO.from(portfolio,
-                accountCount.getOrDefault(portfolio.getId(), 0L).intValue())).toList();
+        return portfolios.stream().map(UserPortfolioVO::from).toList();
     }
 
     @Transactional(rollbackFor = Exception.class)
@@ -129,9 +124,7 @@ public class UserPortfolioService {
             }
         }
         UserPortfolio savedPortfolio = portfolioRepository.save(portfolio);
-        int accountCount = Math.toIntExact(accountRepository
-                .countByPortfolioIdAndUserIdAndDeletedFalse(savedPortfolio.getId(), userId));
-        return UserPortfolioVO.from(savedPortfolio, accountCount);
+        return UserPortfolioVO.from(savedPortfolio);
     }
 
     @Transactional(rollbackFor = Exception.class)

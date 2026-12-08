@@ -25,23 +25,19 @@ public class UserPortfolioVO {
     @Schema(description = "是否为用户默认投资组合")
     private Boolean defaultPortfolio;
 
-    @Schema(description = "组合下的券商账户数量")
-    private Integer accountCount;
-
     @Schema(description = "创建时间")
     private LocalDateTime createTime;
 
     /**
-     * 根据投资组合及其账户数量构造前端展示对象。
+     * 根据投资组合构造前端展示对象。
      */
-    public static UserPortfolioVO from(UserPortfolio portfolio, int accountCount) {
+    public static UserPortfolioVO from(UserPortfolio portfolio) {
         UserPortfolioVO result = new UserPortfolioVO();
         result.setId(portfolio.getId());
         result.setName(portfolio.getName());
         result.setBaseCurrency(portfolio.getBaseCurrency());
         result.setBenchmarkCode(portfolio.getBenchmarkCode());
         result.setDefaultPortfolio(portfolio.getDefaultPortfolio());
-        result.setAccountCount(accountCount);
         result.setCreateTime(portfolio.getCreateTime());
         return result;
     }
