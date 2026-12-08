@@ -10,6 +10,8 @@ import com.brotherc.aquant.common.utils.UserContext;
 import com.brotherc.aquant.fund.entity.StockFundNetValue;
 import com.brotherc.aquant.fund.repository.StockFundNetValueRepository;
 import com.brotherc.aquant.portfolio.entity.*;
+import com.brotherc.aquant.portfolio.enums.BrokerAccountType;
+import com.brotherc.aquant.portfolio.enums.BrokerSyncMode;
 import com.brotherc.aquant.portfolio.model.vo.*;
 import com.brotherc.aquant.portfolio.model.vo.BrokerPositionSnapshotVO.BrokerPositionItemVO;
 import com.brotherc.aquant.portfolio.repository.*;
@@ -154,40 +156,19 @@ public class UserPortfolioService {
         Long userId = UserContext.requireCurrentUserId();
         getPortfolio(reqVO.getPortfolioId(), userId);
         UserBrokerAccount account;
-        String previousBrokerCode = null;
-        String previousAccountHash = null;
         if (reqVO.getId() == null) {
             account = new UserBrokerAccount();
             account.setUserId(userId);
         } else {
             account = getAccount(reqVO.getId(), userId);
-            previousBrokerCode = account.getBrokerCode();
-            previousAccountHash = account.getAccountNoHash();
         }
         account.setPortfolioId(reqVO.getPortfolioId());
         account.setAccountName(reqVO.getAccountName().trim());
         account.setBrokerCode(reqVO.getBrokerCode().trim().toUpperCase());
         account.setBrokerName(StringUtils.trimToNull(reqVO.getBrokerName()));
-        account.setAccountType(StringUtils.defaultIfBlank(reqVO.getAccountType(), "SECURITIES").toUpperCase());
-        account.setSyncMode(StringUtils.defaultIfBlank(reqVO.getSyncMode(), "MANUAL").toUpperCase());
+        account.setAccountType(BrokerAccountType.parseOrDefault(reqVO.getAccountType()).getCode());
+        account.setSyncMode(BrokerSyncMode.parseOrDefault(reqVO.getSyncMode()).getCode());
         validatePortfolioAccountUnique(userId, account);
-        if (previousAccountHash != null && !account.getBrokerCode().equals(previousBrokerCode)
-                && StringUtils.isBlank(reqVO.getAccountNo())) {
-            throw new BusinessException(ExceptionEnum.PORTFOLIO_TRADE_PARAMS_ILLEGAL,
-                    "修改券商时需要重新输入券商账号");
-        }
-        if (StringUtils.isNotBlank(reqVO.getAccountNo())) {
-            String accountNo = reqVO.getAccountNo().replaceAll("\\s+", "");
-            String accountHash = DigestUtils.sha256((userId + "|" + account.getBrokerCode() + "|" + accountNo)
-                    .getBytes(StandardCharsets.UTF_8));
-            if ((!accountHash.equals(previousAccountHash) || !account.getBrokerCode().equals(previousBrokerCode))
-                    && accountRepository.existsByUserIdAndBrokerCodeAndAccountNoHashAndDeletedFalse(
-                    userId, account.getBrokerCode(), accountHash)) {
-                throw ExceptionEnum.PORTFOLIO_ACCOUNT_DUPLICATE.toException();
-            }
-            account.setAccountNoHash(accountHash);
-            account.setAccountNoMasked(maskAccountNo(accountNo));
-        }
         return BrokerAccountVO.from(accountRepository.save(account));
     }
 
@@ -701,7 +682,7 @@ public class UserPortfolioService {
         }
         String syncMode = StringUtils.defaultString(account.getSyncMode()).toUpperCase(Locale.ROOT);
         String brokerCode = StringUtils.defaultString(account.getBrokerCode()).toUpperCase(Locale.ROOT);
-        return "EM_WEB".equals(syncMode) || "EM".equals(brokerCode) || "EASTMONEY".equals(brokerCode);
+        return BrokerSyncMode.EM_WEB.getCode().equals(syncMode) || "EM".equals(brokerCode) || "EASTMONEY".equals(brokerCode);
     }
 
     /** 是否为券商自动同步渠道（持仓以接口快照为准，不用成交流水重算） */
@@ -1085,13 +1066,6 @@ public class UserPortfolioService {
 
     private String plainCode(String code) {
         return code != null && code.length() > 6 ? code.substring(code.length() - 6) : code;
-    }
-
-    private String maskAccountNo(String accountNo) {
-        if (accountNo.length() <= 4) {
-            return "****";
-        }
-        return "****" + accountNo.substring(accountNo.length() - 4);
     }
 
     private UserPortfolio getPortfolio(Long portfolioId, Long userId) {

@@ -1,5 +1,7 @@
 package com.brotherc.aquant.portfolio.entity;
 
+import com.brotherc.aquant.portfolio.enums.BrokerAccountType;
+import com.brotherc.aquant.portfolio.enums.BrokerSyncMode;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -51,34 +53,16 @@ public class UserBrokerAccount {
     private String brokerName;
 
     /**
-     * 脱敏账户号码
-     */
-    @Column(name = "account_no_masked")
-    private String accountNoMasked;
-
-    /**
-     * 用户、券商和账户号码的SHA-256摘要
-     */
-    @Column(name = "account_no_hash")
-    private String accountNoHash;
-
-    /**
      * 账户类型
      */
     @Column(name = "account_type")
-    private String accountType = "SECURITIES";
+    private String accountType = BrokerAccountType.SECURITIES.getCode();
 
     /**
      * 同步方式
      */
     @Column(name = "sync_mode")
-    private String syncMode = "MANUAL";
-
-    /**
-     * 账户状态
-     */
-    @Column(name = "status")
-    private String status = "ACTIVE";
+    private String syncMode = BrokerSyncMode.MANUAL.getCode();
 
     /**
      * 是否删除

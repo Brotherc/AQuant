@@ -31,10 +31,6 @@ public class BrokerAccountSaveReqVO {
     @Size(max = 100, message = "券商名称不能超过100个字符")
     private String brokerName;
 
-    @Schema(description = "券商资金账号（后端仅保存脱敏账号与摘要）")
-    @Size(max = 100, message = "券商账号不能超过100个字符")
-    private String accountNo;
-
     @Schema(description = "账户类型（如 SECURITIES、FUND）", defaultValue = "SECURITIES")
     @Size(max = 30, message = "账户类型不能超过30个字符")
     private String accountType = "SECURITIES";

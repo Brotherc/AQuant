@@ -39,13 +39,6 @@
             <span class="cash-balance-text">{{ formatAccountCash(record.id) }}</span>
           </template>
 
-          <template v-else-if="column.dataIndex === 'status'">
-            <div class="status-dot-wrap">
-              <span class="status-dot dot-green"></span>
-              <span class="status-text">正常</span>
-            </div>
-          </template>
-
           <template v-else-if="column.dataIndex === 'action'">
             <div class="action-btn-group">
               <button class="table-op-btn op-edit" @click="openCashModal(record)">
@@ -217,7 +210,6 @@ const accountColumns: TableColumnType<BrokerAccountVO>[] = [
   { title: '券商代码', dataIndex: 'brokerCode', key: 'brokerCode', width: 110 },
   { title: '同步方式', dataIndex: 'syncMode', key: 'syncMode', width: 160 },
   { title: '现金余额', dataIndex: 'cashBalance', key: 'cashBalance', width: 160 },
-  { title: '状态', dataIndex: 'status', key: 'status', width: 100, align: 'center' },
   { title: '操作', dataIndex: 'action', key: 'action', width: 210, align: 'center' }
 ];
 
@@ -703,28 +695,6 @@ const handleSaveCash = async () => {
   padding: 2px 8px;
   border-radius: 4px;
   border: 1px solid #e2e8f0;
-}
-
-.status-dot-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-.status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-}
-
-.dot-green {
-  background: #10b981;
-}
-
-.status-text {
-  font-size: 12px;
-  color: #1e293b;
 }
 
 .text-muted {

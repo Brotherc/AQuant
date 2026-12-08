@@ -25,7 +25,6 @@ export type TradeType =
   | 'POSITION_INIT';
 
 export type TradeStatus = 'NORMAL' | 'REVERSED';
-export type AccountStatus = 'ACTIVE' | 'DISABLED';
 export type AccountType = 'SECURITIES' | 'FUND' | 'CASH' | 'MARGIN' | 'FUTURES';
 /** 券商实时持仓快照（直取券商接口口径，本地不推算） */
 export interface BrokerPositionItem {
@@ -160,12 +159,9 @@ export interface BrokerAccount {
   accountName: string;
   brokerCode?: string;
   brokerName?: string;
-  accountNo?: string;
-  accountNoMasked?: string;
   accountType: AccountType;
   currency?: string;
   syncMode?: SyncMode;
-  status?: AccountStatus | number;
   createTime?: string;
   createdAt?: string;
 }
@@ -345,11 +341,9 @@ export interface BrokerAccountSaveReq {
   accountName: string;
   brokerCode?: string;
   brokerName?: string;
-  accountNo?: string;
   accountType?: AccountType;
   currency?: string;
   syncMode?: SyncMode;
-  status?: AccountStatus | number;
 }
 export type BrokerAccountCreateRequest = BrokerAccountSaveReq;
 export type BrokerAccountUpdateRequest = Partial<BrokerAccountSaveReq>;

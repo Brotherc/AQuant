@@ -16,6 +16,4 @@ public interface UserBrokerAccountRepository extends JpaRepository<UserBrokerAcc
 
     List<UserBrokerAccount> findAllByDeletedFalse();
 
-    boolean existsByUserIdAndBrokerCodeAndAccountNoHashAndDeletedFalse(Long userId, String brokerCode, String accountNoHash);
-
 }

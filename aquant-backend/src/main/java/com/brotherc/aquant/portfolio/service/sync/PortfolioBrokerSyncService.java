@@ -4,6 +4,7 @@ import com.brotherc.aquant.common.exception.BusinessException;
 import com.brotherc.aquant.common.exception.ExceptionEnum;
 import com.brotherc.aquant.common.utils.UserContext;
 import com.brotherc.aquant.portfolio.entity.UserBrokerAccount;
+import com.brotherc.aquant.portfolio.enums.BrokerSyncMode;
 import com.brotherc.aquant.portfolio.model.vo.BrokerPositionSnapshotVO;
 import com.brotherc.aquant.portfolio.model.vo.PortfolioImportResultVO;
 import com.brotherc.aquant.portfolio.model.vo.PortfolioTradeBatchReqVO;
@@ -82,7 +83,7 @@ public class PortfolioBrokerSyncService {
     @Async
     public void triggerSynchronizeAfterCookieUpdate(Long userId, String username) {
         List<UserBrokerAccount> accounts = accountRepository.findAllByUserIdAndDeletedFalse(userId).stream()
-                .filter(account -> "EM_WEB".equalsIgnoreCase(account.getSyncMode()))
+                .filter(account -> BrokerSyncMode.EM_WEB.getCode().equalsIgnoreCase(account.getSyncMode()))
                 .toList();
         if (accounts.isEmpty()) {
             log.info("交易 Cookie 已更新，但当前用户没有 EM_WEB 渠道的券商账户，跳过自动同步");
@@ -129,16 +130,16 @@ public class PortfolioBrokerSyncService {
     }
 
     private PortfolioBrokerSyncProvider route(String syncMode) {
-        String mode = StringUtils.defaultIfBlank(syncMode, "MANUAL").toUpperCase();
-        if ("MANUAL".equals(mode)) {
+        BrokerSyncMode mode = BrokerSyncMode.parseOrDefault(syncMode);
+        if (mode == BrokerSyncMode.MANUAL) {
             throw new BusinessException(ExceptionEnum.SYS_CHECK_ERROR,
                     "该账户为手动导入模式（MANUAL），请使用交割单文件导入");
         }
         return providers.stream()
-                .filter(provider -> provider.channel().equalsIgnoreCase(mode))
+                .filter(provider -> provider.channel().equalsIgnoreCase(mode.getCode()))
                 .findFirst()
                 .orElseThrow(() -> new BusinessException(ExceptionEnum.SYS_CHECK_ERROR,
-                        "暂不支持该账户同步方式：" + mode + "（可用：" + providers.stream()
+                        "暂不支持该账户同步方式：" + mode.getCode() + "（可用：" + providers.stream()
                                 .map(PortfolioBrokerSyncProvider::channel).toList() + "）"));
     }
 

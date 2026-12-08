@@ -964,17 +964,14 @@ CREATE TABLE `user_broker_account` (
   `account_name` varchar(100) NOT NULL COMMENT '账户名称',
   `broker_code` varchar(50) NOT NULL COMMENT '券商代码',
   `broker_name` varchar(100) DEFAULT NULL COMMENT '券商名称',
-  `account_no_masked` varchar(100) DEFAULT NULL COMMENT '脱敏账户号码',
-  `account_no_hash` char(64) DEFAULT NULL COMMENT '用户、券商和账户号码的SHA-256摘要',
   `account_type` varchar(30) NOT NULL DEFAULT 'SECURITIES' COMMENT '账户类型',
   `sync_mode` varchar(30) NOT NULL DEFAULT 'MANUAL' COMMENT '同步方式',
-  `status` varchar(20) NOT NULL DEFAULT 'ACTIVE' COMMENT '账户状态',
   `deleted` tinyint(1) NOT NULL DEFAULT '0' COMMENT '是否删除',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `uk_broker_account_hash` (`user_id`,`broker_code`,`account_no_hash`),
   KEY `idx_broker_account_portfolio` (`portfolio_id`,`deleted`),
+  KEY `idx_broker_account_user` (`user_id`),
   CONSTRAINT `fk_broker_account_portfolio` FOREIGN KEY (`portfolio_id`) REFERENCES `user_portfolio` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_broker_account_user` FOREIGN KEY (`user_id`) REFERENCES `sys_user` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='用户券商账户';

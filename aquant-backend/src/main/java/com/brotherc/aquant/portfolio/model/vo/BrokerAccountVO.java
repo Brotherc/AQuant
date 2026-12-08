@@ -25,17 +25,11 @@ public class BrokerAccountVO {
     @Schema(description = "券商名称")
     private String brokerName;
 
-    @Schema(description = "脱敏后的券商账号")
-    private String accountNoMasked;
-
     @Schema(description = "账户类型")
     private String accountType;
 
     @Schema(description = "数据同步方式")
     private String syncMode;
-
-    @Schema(description = "账户状态")
-    private String status;
 
     @Schema(description = "创建时间")
     private LocalDateTime createTime;
@@ -50,10 +44,8 @@ public class BrokerAccountVO {
         result.setAccountName(account.getAccountName());
         result.setBrokerCode(account.getBrokerCode());
         result.setBrokerName(account.getBrokerName());
-        result.setAccountNoMasked(account.getAccountNoMasked());
         result.setAccountType(account.getAccountType());
         result.setSyncMode(account.getSyncMode());
-        result.setStatus(account.getStatus());
         result.setCreateTime(account.getCreateTime());
         return result;
     }

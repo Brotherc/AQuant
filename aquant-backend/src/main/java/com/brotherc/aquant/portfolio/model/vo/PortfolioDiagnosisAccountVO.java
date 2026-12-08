@@ -26,9 +26,6 @@ public class PortfolioDiagnosisAccountVO {
     @Schema(description = "数据同步方式")
     private String syncMode;
 
-    @Schema(description = "账户状态")
-    private String status;
-
     /**
      * 根据券商账户构造会诊所需的账户摘要，不复制账户号码等敏感字段。
      */
@@ -40,7 +37,6 @@ public class PortfolioDiagnosisAccountVO {
         result.setBrokerName(account.getBrokerName());
         result.setAccountType(account.getAccountType());
         result.setSyncMode(account.getSyncMode());
-        result.setStatus(account.getStatus());
         return result;
     }
 
