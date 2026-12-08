@@ -67,10 +67,10 @@
 
         <!-- 操作 -->
         <template v-else-if="column.dataIndex === 'action'">
-          <div class="action-btn-group">
-            <button class="table-op-btn op-view" @click="$emit('viewBatch', record)">
+          <a-space :size="8">
+            <a-button size="small" class="table-op-btn" @click="$emit('viewBatch', record)">
               查看
-            </button>
+            </a-button>
             <a-popconfirm
               v-if="isSuccess(record.status)"
               title="确定要整批冲正该批次吗？"
@@ -79,11 +79,11 @@
               ok-type="danger"
               @confirm="handleReverse(record.id || record.batchNo)"
             >
-              <button class="table-op-btn op-reverse">
+              <a-button size="small" danger class="table-op-btn">
                 冲正
-              </button>
+              </a-button>
             </a-popconfirm>
-          </div>
+          </a-space>
         </template>
       </template>
     </a-table>
@@ -265,69 +265,4 @@ const handleReverse = async (batchIdOrNo: number | string) => {
   color: #94a3b8;
 }
 
-.action-btn-group {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-.table-op-btn {
-  padding: 2px 10px;
-  font-size: 11px;
-  border-radius: 4px;
-  background: #ffffff;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  line-height: 18px;
-}
-
-.op-view {
-  border: 1px solid #e2e8f0;
-  color: #0f172a;
-}
-
-.op-view:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
-}
-
-.op-reverse {
-  border: 1px solid #fecaca;
-  color: #ef4444;
-}
-
-.op-reverse:hover {
-  background: #fef2f2;
-}
-
-:deep(.clean-batch-table .ant-table) {
-  background: transparent;
-}
-
-:deep(.clean-batch-table .ant-table-tbody > tr) {
-  transition: none !important;
-}
-
-:deep(.clean-batch-table .ant-table-thead > tr > th) {
-  background: #f1f5f9 !important;
-  color: #334155;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 10px 12px;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-:deep(.clean-batch-table .ant-table-tbody > tr > td) {
-  padding: 12px;
-  border-bottom: 1px solid #f8fafc;
-  background: #ffffff !important;
-  transition: none !important;
-}
-
-:deep(.clean-batch-table .ant-table-tbody > tr:hover > td),
-:deep(.clean-batch-table .ant-table-tbody > tr > td.ant-table-cell-row-hover) {
-  background: #f8fafc !important;
-  transition: none !important;
-}
 </style>

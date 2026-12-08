@@ -166,7 +166,7 @@
 
         <!-- 操作 -->
         <template v-else-if="column.dataIndex === 'action'">
-          <div class="action-btn-group">
+          <a-space :size="8">
             <a-popconfirm
               title="确定要冲正/删除这笔交易记录吗？"
               ok-text="删除"
@@ -174,11 +174,11 @@
               ok-type="danger"
               @confirm="handleReverse(record.id)"
             >
-              <button class="table-op-btn op-delete">
+              <a-button size="small" danger class="table-op-btn">
                 删除
-              </button>
+              </a-button>
             </a-popconfirm>
-          </div>
+          </a-space>
         </template>
       </template>
     </a-table>
@@ -198,6 +198,7 @@ import type {
 } from '@/types/portfolio';
 import { TRADE_TYPE_LABELS } from '@/types/portfolio';
 import { reverseTrade } from '@/api/portfolio';
+import { buildTablePagination } from '@/utils/table';
 
 const props = defineProps<{
   trades: PortfolioTradeVO[];
@@ -234,15 +235,13 @@ const filters = reactive<{
   endDate?: string;
 }>({});
 
-const pagination = computed(() => ({
-  current: props.current,
-  pageSize: props.pageSize,
-  total: props.total,
-  showSizeChanger: true,
-  showQuickJumper: true,
-  pageSizeOptions: ['10', '20', '50'],
-  showTotal: (total: number) => `共 ${total} 笔`
-}));
+const pagination = computed(() =>
+  buildTablePagination({
+    current: props.current,
+    pageSize: props.pageSize,
+    total: props.total
+  })
+);
 
 const columns: TableColumnType<PortfolioTradeVO>[] = [
   { title: '交易时间', dataIndex: 'tradeTime', key: 'tradeTime', width: 150 },
@@ -619,90 +618,4 @@ const formatSource = (source?: string): string => {
   color: #94a3b8;
 }
 
-.action-btn-group {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.table-op-btn {
-  padding: 2px 10px;
-  font-size: 12px;
-  border-radius: 4px;
-  background: #ffffff;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  line-height: 18px;
-}
-
-.op-delete {
-  border: 1px solid #fecaca;
-  color: #ef4444;
-  background: #ffffff;
-}
-
-.op-delete:hover {
-  background: #fef2f2;
-  border-color: #fca5a5;
-}
-
-:deep(.clean-trade-table .ant-table) {
-  background: transparent;
-}
-
-:deep(.clean-trade-table .ant-table-tbody > tr) {
-  transition: none !important;
-}
-
-:deep(.clean-trade-table .ant-table-thead > tr > th),
-:deep(.clean-trade-table .ant-table-thead > tr > th.ant-table-column-sort) {
-  background: #f1f5f9 !important;
-  color: #334155;
-  font-weight: 600;
-  border-bottom: 1px solid #e2e8f0;
-  padding: 10px 12px;
-  white-space: nowrap !important;
-}
-
-:deep(.clean-trade-table .ant-table-thead th.ant-table-column-has-sorters:hover) {
-  background: #e2e8f0 !important;
-}
-
-:deep(.clean-trade-table .ant-table-tbody > tr > td) {
-  padding: 10px 12px;
-  border-bottom: 1px solid #f8fafc;
-  background: #ffffff !important;
-  transition: none !important;
-}
-
-:deep(.clean-trade-table .ant-table-tbody > tr:hover > td),
-:deep(.clean-trade-table .ant-table-tbody > tr > td.ant-table-cell-row-hover) {
-  background: #f8fafc !important;
-  transition: none !important;
-}
-
-:deep(.clean-trade-table .ant-table-cell-fix-right) {
-  background: #ffffff !important;
-  transition: none !important;
-}
-
-:deep(.clean-trade-table .ant-table-thead th.ant-table-cell-fix-right),
-:deep(.clean-trade-table .ant-table-thead > tr > th.ant-table-cell-fix-right) {
-  background: #f1f5f9 !important;
-  color: #334155;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-:deep(.clean-trade-table .ant-table-tbody > tr:hover > td.ant-table-cell-fix-right),
-:deep(.clean-trade-table .ant-table-tbody > tr > td.ant-table-cell-fix-right.ant-table-cell-row-hover) {
-  background: #f8fafc !important;
-  transition: none !important;
-}
-
-:deep(.clean-trade-table .ant-table-pagination.ant-pagination),
-:deep(.clean-trade-table .ant-pagination) {
-  margin: 16px 0 0 0 !important;
-  padding: 0 !important;
-}
 </style>

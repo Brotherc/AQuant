@@ -1,0 +1,82 @@
+---
+name: aquant-frontend-ui
+description: AQuant 前端样式与交互统一规范，覆盖表格、操作列按钮、分页、弹窗、导入引导及样式复用指南。在新增或重构 aquant-frontend 页面、表格、弹窗或样式时使用。
+---
+
+# AQuant 前端样式与交互规范
+
+本技能沉淀了 `aquant-frontend`（Vue 3 + TypeScript + Ant Design Vue 4.x）的统一视觉与交互标准。
+
+## 1. 全局样式入口与主题
+
+- 全局样式在 `aquant-frontend/src/main.ts` 按顺序引入：`./style.css` -> `./styles/theme.css` -> `./styles/antd-apple.css`。
+- `aquant-frontend/src/App.vue` 通过 `<a-config-provider>` 配置中文语言包与主色 Token（`colorPrimary: '#000000'`）。
+- **全局交互色梯度**：表格行、下拉选项（Select / Dropdown）、分页按钮、菜单项、开关等组件的鼠标悬停背景统一使用 `#f8fafc`（配合边框 `#cbd5e1`），选中/表头底色使用 `#f1f5f9`。
+- **新增全局控件规范优先沉淀到 `src/styles/antd-apple.css`**，不要修改 `src/styles/antd.css`（未在 `main.ts` 引入）。
+
+## 2. 表格（`<a-table>`）规范
+
+### 2.1 尺寸与边框
+- **主列表页面**：统一 `size="middle"`，不传 `bordered`。
+- **弹窗内或卡片内嵌套子表**：统一 `size="small"`，不传 `bordered`。
+- **例外**：指标与分红详情抽屉中的紧凑只读横向对比表（`annual-snapshot-table`、`dividend-history-table`）允许保留轻量原生 `<table>`。
+
+### 2.2 操作列按钮（强制统一）
+操作列样式已在 `src/styles/antd-apple.css` 通过 `.ant-table .ant-btn.table-op-btn` 限定在表格内部，不影响表格外的普通 `<a-button>`：
+- **按钮间距**：统一 `<a-space :size="8">`。
+- **常规操作**（查看、编辑、测试、买入、行情、回测详情等）：
+  ```html
+  <a-button size="small" class="table-op-btn" @click="handleAction(record)">编辑</a-button>
+  ```
+- **危险 / 卖出 / 冲正操作**：直接使用 AntD 原生 `danger` 属性（全局 CSS 已适配柔和浅红边框 `#fecaca` / `#ef4444` 及禁用灰态）：
+  ```html
+  <a-popconfirm title="确定要删除吗？" ok-text="删除" cancel-text="取消" ok-type="danger" @confirm="handleDelete(record.id)">
+    <a-button size="small" danger class="table-op-btn">删除</a-button>
+  </a-popconfirm>
+  ```
+- **禁止**：不要在组件 `<style scoped>` 中重复定义 `.table-op-btn`、`.action-btn-group`、`.op-*`，也不要在表格操作列使用 `<a-button type="link">` 或 `<a class="table-text-link">`。
+
+### 2.3 分页配置
+统一调用 `aquant-frontend/src/utils/table.ts`：
+- `reactive` 状态场景：`const pagination = createTablePagination(10);`（或 `20`）
+- `computed` / props 受控场景：
+  ```ts
+  const pagination = computed(() =>
+    buildTablePagination({
+      current: props.current,
+      pageSize: props.pageSize,
+      total: props.total
+    })
+  );
+  ```
+- 统一选项：`pageSizeOptions: ['10', '20', '50', '100']`，`showSizeChanger: true`，`showQuickJumper: true`，`showTotal: (total) => \`共 \${total.toLocaleString()} 条\``。
+
+### 2.4 表头、内边距、选中行、行悬停与滚动
+- 表头样式（`#f1f5f9` 背景、`#e2e8f0` 下边框、`#334155` 文字）、单元格内边距（主表 `12px 14px`，`small` 子表 `8px 12px`）、单元格底边框（`1px solid #f1f5f9`）、表格分页器间距（`margin: 16px 0 0 0`）、外层容器 `.table-body-wrap`（`padding: 0 16px 16px 16px`）、表格行悬停及默认选中行类 `.selected-row` 背景（`#f8fafc`）已由 `src/styles/antd-apple.css` 全局统一，不要在页面组件中重复编写 `:deep(.xxx-table .ant-table-thead > tr > th)`、局部 `td { padding / border-bottom }`、局部 `tr:hover > td`、局部 `.table-body-wrap` 或各自另起选中行类名。
+- **固定高度面板内的弹性占高**：当表格需要撑满右侧固定高度面板或 Tab 容器剩余空间并让空状态垂直居中时，直接给 `<a-table>` 或其外层容器添加全局工具类 `class="table-flex-fill"`，禁止再手写多层 `:deep(.ant-table-wrapper / .ant-spin-container / .ant-table-container)` `flex: 1` 穿透样式。
+- **可整行点击的表格**：如“左表右详情”列表中整行支持点击时，直接给 `<a-table>` 添加全局工具类 `class="table-clickable-rows"`，不再在页面局部手写 `cursor: pointer`。
+- 宽表使用 `:scroll="{ x: 'max-content' }"` 或明确像素宽度，并在固定右侧操作列时设置 `fixed: 'right'`。
+
+## 3. 弹窗与交互规范
+
+### 3.1 明细查看弹窗
+参考 `aquant-frontend/src/views/portfolio/components/ImportBatchDetailModal.vue`：
+- 启用 `centered`、`destroy-on-close`、`:footer="null"`（纯查看场景）。
+- 宽度使用响应式：`width="min(1240px, 92vw)"`。
+- 高度自适应内容且限制上限：`:body-style="{ maxHeight: '85vh', overflowY: 'auto' }"`。
+- 仅在必要时展示标题与错误提示条，避免堆砌冗余摘要卡片。
+
+### 3.2 导入引导交互
+参考 `aquant-frontend/src/views/portfolio/components/ImportUploadSection.vue`：
+- 当系统已直接支持某券商的原始导出文件（如 `CMS`、`EM`/`EASTMONEY`）时，隐藏「下载模板」按钮并引导用户直接上传原始文件，减少手动整理出错率。
+
+### 3.3 浮层与菜单定位
+- 顶部导航二级菜单及类似弹出层，必须跟随触发容器正常定位或随滚动收起，禁止使用脱离锚点的 `position: fixed` 导致页面滚动时浮层定在原地。
+
+## 4. 交付自检清单
+
+1. 表格是否已设置正确的 `size`（主表 `middle` / 子表 `small`）且未多余加 `bordered`？
+2. 表格操作列是否统一使用 `<a-space :size="8">` + `<a-button size="small" class="table-op-btn">`（危险操作加 `danger`）？
+3. 分页是否复用了 `@/utils/table` 中的 `createTablePagination` / `buildTablePagination`？
+4. 是否清理了组件内重复的 `.table-op-btn`、`.table-text-link`、`.ant-table-thead` 样式？
+5. 是否已运行 `npm --prefix aquant-frontend run build` 且通过 `vue-tsc -b && vite build`？

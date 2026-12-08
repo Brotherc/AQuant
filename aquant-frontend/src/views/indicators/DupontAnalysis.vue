@@ -170,7 +170,7 @@
             :custom-row="customRow"
             :row-class-name="rowClassName"
             size="middle"
-            class="dupont-main-table"
+            class="dupont-main-table table-clickable-rows"
           >
             <!-- 股票列 -->
             <template #bodyCell="{ column, record, text }">
@@ -572,6 +572,7 @@
 
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted } from 'vue';
+import { createTablePagination } from '@/utils/table';
 import {
   getDupontAnalysisPage,
   getDupontOverview,
@@ -631,14 +632,7 @@ const selectedRoeRange = ref<string | undefined>(undefined);
 const sortState = ref<string[]>(['qualityScore,desc']);
 
 // 分页配置
-const pagination = reactive({
-  current: 1,
-  pageSize: 25,
-  total: 0,
-  showSizeChanger: true,
-  pageSizeOptions: ['15', '25', '50', '100'],
-  showTotal: (total: number) => `共 ${total} 条`
-});
+const pagination = createTablePagination(20);
 
 // 表格列定义（支持表头原生排序）
 const columns = computed<TableProps['columns']>(() => [
@@ -948,7 +942,7 @@ const customRow = (record: StockDupontAnalysis) => {
 };
 
 const rowClassName = (record: StockDupontAnalysis) => {
-  return selectedStock.value?.id === record.id ? 'dupont-row--selected' : '';
+  return selectedStock.value?.id === record.id ? 'selected-row' : '';
 };
 
 // 数据加载
@@ -1246,10 +1240,6 @@ onMounted(() => {
   background: #ffffff;
 }
 
-.table-body-wrap {
-  padding: 0 16px 16px 16px;
-}
-
 .filter-inputs-row {
   display: flex;
   align-items: center;
@@ -1262,54 +1252,6 @@ onMounted(() => {
   align-items: center;
   gap: 8px;
   margin-left: auto;
-}
-
-/* 表格样式与单元格 */
-:deep(.dupont-main-table .ant-table) {
-  font-size: 13px;
-}
-
-:deep(.dupont-main-table .ant-table-thead > tr > th),
-:deep(.dupont-main-table .ant-table-thead > tr > th.ant-table-column-sort) {
-  background: #f1f5f9 !important;
-  color: #334155;
-  font-weight: 600;
-  border-bottom: 1px solid #e2e8f0;
-  padding: 12px 14px;
-  white-space: nowrap !important;
-}
-
-:deep(.dupont-main-table .ant-table-thead th.ant-table-column-has-sorters:hover) {
-  background: #e2e8f0 !important;
-}
-
-:deep(.dupont-main-table .ant-table-tbody > tr > td) {
-  border-bottom: 1px solid #f1f5f9;
-  padding: 12px 14px;
-  transition: background 0.15s ease;
-  cursor: pointer;
-  background: #ffffff;
-}
-
-:deep(.dupont-main-table .ant-table-tbody > tr > td.ant-table-column-sort) {
-  background: inherit;
-}
-
-:deep(.dupont-main-table .ant-table-tbody > tr:hover > td),
-:deep(.dupont-main-table .ant-table-tbody > tr:hover > td.ant-table-column-sort) {
-  background: #f8fafc !important;
-}
-
-:deep(.dupont-main-table .dupont-row--selected td),
-:deep(.dupont-main-table .dupont-row--selected td.ant-table-column-sort),
-:deep(.dupont-main-table .ant-table-tbody > tr.dupont-row--selected > td),
-:deep(.dupont-main-table .ant-table-tbody > tr.dupont-row--selected > td.ant-table-column-sort) {
-  background-color: #f8fafc !important;
-}
-
-:deep(.dupont-main-table .ant-table-row) {
-  cursor: pointer;
-  transition: background-color 0.15s ease;
 }
 
 /* 股票列 */

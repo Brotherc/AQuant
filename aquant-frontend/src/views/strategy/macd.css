@@ -10,7 +10,6 @@
 .strategy-help-link { display: flex; align-items: center; gap: 4px; height: auto; padding: 0; color: #64748b; font-size: 13px; }
 .table-card { overflow: hidden; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; }
 .table-toolbar { padding: 16px 16px 4px; }
-.table-body-wrap { padding: 0 16px; }
 .strategy-search-form { display: flex; align-items: flex-start; gap: 0; }
 .strategy-search-form :deep(.ant-form-item) { margin-right: 16px; margin-bottom: 12px; }
 .strategy-search-form :deep(.ant-input-number) { width: 78px; }
@@ -20,29 +19,6 @@
 .field-signal, .field-years { width: 95px; }
 .field-reliability { width: 110px; }
 .field-watchlist { width: 125px; }
-.strategy-main-table :deep(.ant-table) { border-radius: 0; }
-:deep(.strategy-main-table .ant-table-thead > tr > th) {
-  padding: 12px 14px;
-  border-bottom: 1px solid #e2e8f0;
-  color: #334155;
-  background: #f1f5f9 !important;
-  font-weight: 600;
-  white-space: nowrap !important;
-}
-:deep(.strategy-main-table .ant-table-thead th.ant-table-column-has-sorters:hover) {
-  background: #e2e8f0 !important;
-}
-:deep(.strategy-main-table .ant-table-tbody > tr > td) {
-  padding: 12px 14px;
-  border-bottom: 1px solid #f1f5f9;
-  background: #ffffff;
-  transition: none !important;
-}
-:deep(.strategy-main-table .ant-table-tbody > tr.ant-table-row:hover > td),
-:deep(.strategy-main-table .ant-table-tbody > tr > td.ant-table-cell-row-hover) {
-  background: #f8fafc !important;
-  transition: none !important;
-}
 .stock-code-tag { color: #334155; background: #f1f5f9; font-variant-numeric: tabular-nums; }
 .signal-tag {
   padding: 2px 8px;
@@ -89,13 +65,6 @@
   color: #94a3b8 !important;
   background-color: #f1f5f9 !important;
 }
-.table-text-link {
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  color: #3b6ea8;
-}
-.operation-links :deep(.ant-space-item) { flex: none; }
 .strategy-info { color: #475569; line-height: 1.75; }
 .strategy-info h3 { margin: 18px 0 8px; color: #1e293b; font-size: 15px; }
 .strategy-info h3:first-child { margin-top: 0; }

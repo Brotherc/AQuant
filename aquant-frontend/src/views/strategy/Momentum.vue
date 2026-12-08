@@ -128,6 +128,7 @@
           :scroll="{ x: tableScrollX }"
           @change="handleTableChange"
           row-key="id"
+          size="middle"
           class="strategy-main-table"
         >
           <template #bodyCell="{ column, text, record }">
@@ -169,9 +170,16 @@
               <span v-else>-</span>
             </template>
             <template v-if="column.key === 'operation'">
-              <a-space :size="12" class="operation-links">
-                <a class="table-text-link" @click="handleChart(record)">行情</a>
-                <a v-if="analysisMode === 'backtest'" class="table-text-link" @click="handleBacktestDetail(record)">回测详情</a>
+              <a-space :size="8">
+                <a-button size="small" class="table-op-btn" @click="handleChart(record)">行情</a-button>
+                <a-button
+                  v-if="analysisMode === 'backtest'"
+                  size="small"
+                  class="table-op-btn"
+                  @click="handleBacktestDetail(record)"
+                >
+                  回测详情
+                </a-button>
               </a-space>
             </template>
           </template>
@@ -248,6 +256,7 @@
 
 <script lang="ts" setup>
 import { ref, reactive, onMounted, onBeforeUnmount, computed, nextTick } from 'vue';
+import { createTablePagination } from '@/utils/table';
 import {
   getMomentumPage,
   getMomentumBacktestPage,
@@ -302,14 +311,7 @@ const loadWatchlistGroups = async () => {
   }
 };
 
-const pagination = reactive({
-  current: 1,
-  pageSize: 10,
-  total: 0,
-  showSizeChanger: true,
-  showQuickJumper: true,
-  showTotal: (total: number) => `共 ${total} 条数据`,
-});
+const pagination = createTablePagination(10);
 
 // 图表弹窗
 const chartVisible = ref(false);
@@ -363,7 +365,7 @@ const columns = computed(() => {
     );
   }
 
-  baseColumns.push({ title: '操作', key: 'operation', width: analysisMode.value === 'backtest' ? 150 : 95 } as any);
+  baseColumns.push({ title: '操作', key: 'operation', width: analysisMode.value === 'backtest' ? 168 : 95 } as any);
   return baseColumns;
 });
 
@@ -671,14 +673,6 @@ onBeforeUnmount(() => {
   padding: 16px 16px 14px 16px;
 }
 
-.table-body-wrap {
-  padding: 0 16px;
-}
-
-:deep(.strategy-main-table .ant-table) {
-  font-size: 13px;
-}
-
 .strategy-search-form--signal {
   display: flex;
   flex-wrap: wrap;
@@ -712,33 +706,6 @@ onBeforeUnmount(() => {
   justify-content: flex-end;
 }
 
-/* 表格表头统一样式 */
-:deep(.strategy-main-table .ant-table-thead > tr > th) {
-  background: #f1f5f9 !important;
-  color: #334155;
-  font-weight: 600;
-  border-bottom: 1px solid #e2e8f0;
-  padding: 12px 14px;
-  white-space: nowrap !important;
-}
-
-:deep(.strategy-main-table .ant-table-thead th.ant-table-column-has-sorters:hover) {
-  background: #e2e8f0 !important;
-}
-
-:deep(.strategy-main-table .ant-table-tbody > tr > td) {
-  border-bottom: 1px solid #f1f5f9;
-  padding: 12px 14px;
-  background: #ffffff;
-  transition: none !important;
-}
-
-:deep(.strategy-main-table .ant-table-tbody > tr.ant-table-row:hover > td),
-:deep(.strategy-main-table .ant-table-tbody > tr > td.ant-table-cell-row-hover) {
-  background: #f8fafc !important;
-  transition: none !important;
-}
-
 .stock-code-tag {
   background: #f1f5f9 !important;
   border: none !important;
@@ -747,17 +714,6 @@ onBeforeUnmount(() => {
   font-size: 12px;
   padding: 2px 8px;
   border-radius: 4px;
-}
-
-.table-text-link {
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  color: #3b6ea8;
-}
-
-.operation-links :deep(.ant-space-item) {
-  flex: none;
 }
 
 .signal-tag {

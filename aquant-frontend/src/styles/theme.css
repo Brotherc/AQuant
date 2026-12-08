@@ -21,8 +21,8 @@
   --color-bg-surface: rgba(0, 0, 0, 0.03);
   --color-bg-surface-hover: rgba(0, 0, 0, 0.06);
   --color-bg-surface-active: rgba(0, 0, 0, 0.09);
-  --color-bg-table-fixed: #fafafa;
-  --color-bg-table-fixed-hover: #f0f0f0;
+  --color-bg-table-fixed: #ffffff;
+  --color-bg-table-fixed-hover: #f8fafc;
   
   /* 文本色 (Text Colors) */
   --color-text-primary: #000000;

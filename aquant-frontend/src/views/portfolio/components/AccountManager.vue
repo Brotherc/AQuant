@@ -40,13 +40,13 @@
           </template>
 
           <template v-else-if="column.dataIndex === 'action'">
-            <div class="action-btn-group">
-              <button class="table-op-btn op-edit" @click="openCashModal(record)">
+            <a-space :size="8">
+              <a-button size="small" class="table-op-btn" @click="openCashModal(record)">
                 调整资金
-              </button>
-              <button class="table-op-btn op-edit" @click="openAccountModal(record)">
+              </a-button>
+              <a-button size="small" class="table-op-btn" @click="openAccountModal(record)">
                 编辑
-              </button>
+              </a-button>
               <a-popconfirm
                 title="确定要删除该券商账户吗？"
                 ok-text="删除"
@@ -54,11 +54,11 @@
                 ok-type="danger"
                 @confirm="handleDeleteAccount(record.id)"
               >
-                <button class="table-op-btn op-delete">
+                <a-button size="small" danger class="table-op-btn">
                   删除
-                </button>
+                </a-button>
               </a-popconfirm>
-            </div>
+            </a-space>
           </template>
         </template>
       </a-table>
@@ -513,78 +513,6 @@ const handleSaveCash = async () => {
 .text-muted {
   color: #94a3b8;
   font-size: 12px;
-}
-
-.action-btn-group {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-.table-op-btn {
-  padding: 2px 10px;
-  font-size: 12px;
-  border-radius: 4px;
-  background: #ffffff;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  line-height: 18px;
-}
-
-.op-edit {
-  border: 1px solid #e2e8f0;
-  color: #0f172a;
-}
-
-.op-edit:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
-}
-
-.op-more {
-  border: 1px solid #e2e8f0;
-  color: #64748b;
-  padding: 2px 6px;
-}
-
-.op-delete {
-  border: 1px solid #fecaca;
-  color: #ef4444;
-}
-
-.op-delete:hover {
-  background: #fef2f2;
-}
-
-:deep(.clean-mgmt-table .ant-table) {
-  background: transparent;
-}
-
-:deep(.clean-mgmt-table .ant-table-tbody > tr) {
-  transition: none !important;
-}
-
-:deep(.clean-mgmt-table .ant-table-thead > tr > th) {
-  background: #f1f5f9 !important;
-  color: #334155;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 10px 12px;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-:deep(.clean-mgmt-table .ant-table-tbody > tr > td) {
-  padding: 10px 12px;
-  border-bottom: 1px solid #f8fafc;
-  background: #ffffff !important;
-  transition: none !important;
-}
-
-:deep(.clean-mgmt-table .ant-table-tbody > tr:hover > td),
-:deep(.clean-mgmt-table .ant-table-tbody > tr > td.ant-table-cell-row-hover) {
-  background: #f8fafc !important;
-  transition: none !important;
 }
 
 :global(.mgmt-form-modal-wrap .ant-modal-footer) {

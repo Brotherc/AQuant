@@ -227,7 +227,7 @@
           <div class="fund-detail-tabs-section">
             <a-tabs v-model:activeKey="activeTabKey" size="small" class="fund-custom-tabs">
               <a-tab-pane key="limits" tab="官方渠道额度明细">
-                <div class="tab-table-container">
+                <div class="tab-table-container table-flex-fill">
                   <a-table
                     :columns="purchaseLimitColumns"
                     :data-source="purchaseLimitList"
@@ -270,7 +270,7 @@
               </a-tab-pane>
 
               <a-tab-pane key="holdings" tab="最新重仓持仓明细">
-                <div class="tab-table-container">
+                <div class="tab-table-container table-flex-fill">
                   <a-table
                     :columns="holdingColumns"
                     :data-source="holdingList"
@@ -1211,83 +1211,8 @@ onMounted(() => {
 }
 
 .tab-table-container {
-  flex: 1;
   height: 100%;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
   overflow-y: auto;
-}
-
-.tab-table-container :deep(.ant-table-wrapper) {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.tab-table-container :deep(.ant-spin-nested-loading) {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.tab-table-container :deep(.ant-spin-container) {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.tab-table-container :deep(.ant-table) {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.tab-table-container :deep(.ant-table-container) {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.tab-table-container :deep(.ant-table-content) {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.tab-table-container :deep(.ant-table-tbody) {
-  flex: 1;
-}
-
-.tab-table-container :deep(.ant-table-placeholder) {
-  height: 100%;
-}
-
-.tab-table-container :deep(.ant-table-placeholder .ant-table-cell) {
-  border-bottom: none !important;
-  background: transparent !important;
-}
-
-.tab-table-container :deep(.ant-table-thead > tr > th),
-.tab-table-container :deep(.ant-table-thead > tr > th.ant-table-column-sort) {
-  background: #f1f5f9 !important;
-  color: #334155;
-  font-weight: 600;
-  border-bottom: 1px solid #e2e8f0;
-  white-space: nowrap !important;
-}
-
-.tab-table-container :deep(.ant-table-thead th.ant-table-column-has-sorters:hover) {
-  background: #e2e8f0 !important;
-}
-
-.tab-table-container :deep(.ant-table-tbody > tr > td) {
-  border-bottom: 1px solid #f1f5f9;
-  transition: background 0.15s ease;
-}
-
-.tab-table-container :deep(.ant-table-tbody > tr:hover > td) {
-  background: #f8fafc !important;
 }
 
 /* 右侧基金档案看板 */

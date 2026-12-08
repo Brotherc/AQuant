@@ -105,6 +105,7 @@
           :pagination="pagination"
           :scroll="{ x: tableScrollX }"
           row-key="code"
+          size="middle"
           class="strategy-main-table"
           @change="handleTableChange"
         >
@@ -138,9 +139,16 @@
             <span v-else>-</span>
           </template>
           <template v-else-if="column.key === 'operation'">
-            <a-space :size="12" class="operation-links">
-              <a class="table-text-link" @click="handleChart(record)">行情</a>
-              <a v-if="analysisMode === 'backtest'" class="table-text-link" @click="handleBacktestDetail(record)">回测详情</a>
+            <a-space :size="8">
+              <a-button size="small" class="table-op-btn" @click="handleChart(record)">行情</a-button>
+              <a-button
+                v-if="analysisMode === 'backtest'"
+                size="small"
+                class="table-op-btn"
+                @click="handleBacktestDetail(record)"
+              >
+                回测详情
+              </a-button>
             </a-space>
           </template>
           </template>
@@ -195,6 +203,7 @@
 
 <script lang="ts" setup>
 import { computed, onMounted, reactive, ref } from 'vue';
+import { createTablePagination } from '@/utils/table';
 import { message } from 'ant-design-vue';
 import { InfoCircleOutlined } from '@ant-design/icons-vue';
 import {
@@ -239,14 +248,7 @@ const queryParams = reactive({
   watchlistGroupId: undefined as number | undefined,
 });
 
-const pagination = reactive({
-  current: 1,
-  pageSize: 10,
-  total: 0,
-  showSizeChanger: true,
-  showQuickJumper: true,
-  showTotal: (total: number) => `共 ${total} 条数据`,
-});
+const pagination = createTablePagination(10);
 
 const columns = computed(() => {
   const result: any[] = [
@@ -271,7 +273,7 @@ const columns = computed(() => {
       { title: '累计收益率', dataIndex: 'totalReturn', key: 'totalReturn', sorter: true, defaultSortOrder: 'descend' },
     );
   }
-  result.push({ title: '操作', key: 'operation', width: analysisMode.value === 'backtest' ? 150 : 90 });
+  result.push({ title: '操作', key: 'operation', width: analysisMode.value === 'backtest' ? 168 : 95 });
   return result;
 });
 

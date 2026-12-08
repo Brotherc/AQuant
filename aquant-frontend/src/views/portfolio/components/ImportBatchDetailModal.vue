@@ -75,6 +75,7 @@ import { computed, ref, watch } from 'vue';
 import type { TableColumnType } from 'ant-design-vue';
 import { message } from 'ant-design-vue';
 import { getTradePage } from '@/api/portfolio';
+import { buildTablePagination } from '@/utils/table';
 import type {
   PortfolioImportBatchVO,
   PortfolioTradeVO,
@@ -103,14 +104,13 @@ const modalTitle = computed(() => {
   return `导入批次明细 - ${name}`;
 });
 
-const pagination = computed(() => ({
-  current: current.value,
-  pageSize: pageSize.value,
-  total: total.value,
-  showSizeChanger: true,
-  pageSizeOptions: ['10', '20', '50'],
-  showTotal: (count: number) => `共 ${count} 笔`
-}));
+const pagination = computed(() =>
+  buildTablePagination({
+    current: current.value,
+    pageSize: pageSize.value,
+    total: total.value
+  })
+);
 
 const columns: TableColumnType<PortfolioTradeVO>[] = [
   { title: '交易时间', dataIndex: 'tradeTime', key: 'tradeTime', width: 150 },

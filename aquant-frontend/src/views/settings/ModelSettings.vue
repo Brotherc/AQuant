@@ -213,7 +213,8 @@
                 :pagination="false"
                 :scroll="{ y: 460 }"
                 row-key="id"
-                class="modern-model-table"
+                size="middle"
+                class="modern-model-table table-flex-fill"
               >
                 <template #bodyCell="{ column, record }">
                   <!-- 模型标识 -->
@@ -228,25 +229,23 @@
 
                   <!-- 操作列 -->
                   <template v-else-if="column.key === 'action'">
-                    <div class="table-action-btns">
-                       <a-button
-                        type="link"
+                    <a-space :size="8">
+                      <a-button
                         size="small"
-                        class="action-btn action-test"
+                        class="table-op-btn"
                         :loading="testingModelId === record.id"
                         @click="handleTest(record)"
                       >
-                        <span>测试</span>
+                        测试
                       </a-button>
 
                       <template v-if="!selectedProvider?.builtin">
                         <a-button
-                          type="link"
                           size="small"
-                          class="action-btn action-edit"
+                          class="table-op-btn"
                           @click="openModelModal(record)"
                         >
-                          <span>编辑</span>
+                          编辑
                         </a-button>
 
                         <a-popconfirm
@@ -256,25 +255,15 @@
                           placement="topRight"
                           @confirm="removeModel(record)"
                         >
-                          <a-button type="link" size="small" class="action-btn action-delete">
-                            <span>删除</span>
+                          <a-button size="small" danger class="table-op-btn">
+                            删除
                           </a-button>
                         </a-popconfirm>
                       </template>
-                    </div>
+                    </a-space>
                   </template>
                 </template>
 
-                <template #emptyText>
-                  <div class="table-empty-box">
-                    <a-empty
-                      :description="!selectedProvider.has_api_key
-                        ? '请先配置当前供应商的 API 密钥'
-                        : (selectedProvider.builtin ? '点击右上角「添加模型」同步可用模型' : '点击右上角「添加模型」手动添加或同步可用模型')"
-                      :image="simpleImage"
-                    />
-                  </div>
-                </template>
               </a-table>
             </div>
           </main>
@@ -1237,88 +1226,6 @@ onBeforeUnmount(() => {
   flex-direction: column;
 }
 
-.modern-model-table {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-
-.modern-model-table :deep(.ant-table-wrapper),
-.modern-model-table :deep(.ant-spin-nested-loading),
-.modern-model-table :deep(.ant-spin-container),
-.modern-model-table :deep(.ant-table) {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-
-.modern-model-table :deep(.ant-table-container) {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  border: 1px solid #f1f5f9;
-  border-radius: 10px;
-  overflow: hidden;
-  box-sizing: border-box;
-}
-
-.modern-model-table :deep(.ant-table-body) {
-  flex: 1;
-  min-height: 0;
-  max-height: none !important;
-  overflow-y: auto !important;
-}
-
-.modern-model-table :deep(.ant-table-empty .ant-table-body) {
-  overflow-y: hidden !important;
-}
-
-.modern-model-table :deep(.ant-table-empty .ant-table-body > table) {
-  height: 100%;
-}
-
-.modern-model-table :deep(.ant-table-placeholder) {
-  height: 100%;
-}
-
-.modern-model-table :deep(.ant-table-placeholder > .ant-table-cell) {
-  vertical-align: middle !important;
-  text-align: center;
-  padding: 0 !important;
-  border-bottom: 0 !important;
-}
-
-.modern-model-table :deep(.ant-table-thead > tr > th) {
-  background: #f1f5f9 !important;
-  color: #334155 !important;
-  font-weight: 600;
-  font-size: 13px;
-  padding: 12px 14px;
-  border-bottom: 1px solid #e2e8f0;
-  white-space: nowrap !important;
-}
-
-.modern-model-table :deep(.ant-table-tbody > tr:not(.ant-table-placeholder) > td) {
-  padding: 12px 14px;
-  border-bottom: 1px solid #f1f5f9 !important;
-  transition: background 0.15s;
-}
-
-.modern-model-table :deep(.ant-table-tbody > tr:not(.ant-table-placeholder):hover > td),
-.modern-model-table :deep(.ant-table-tbody > tr:not(.ant-table-placeholder) > td.ant-table-cell-row-hover) {
-  background: #fafcff !important;
-  transition: none !important;
-}
-
-.modern-model-table :deep(.ant-table-tbody > tr.ant-table-placeholder > td),
-.modern-model-table :deep(.ant-table-tbody > tr.ant-table-placeholder:hover > td),
-.modern-model-table :deep(.ant-table-tbody > tr.ant-table-placeholder > td.ant-table-cell-row-hover) {
-  background: transparent !important;
-}
-
 /* 表格单元格定制 */
 .model-name-text {
   font-size: 13px;
@@ -1336,63 +1243,6 @@ onBeforeUnmount(() => {
   color: #475569;
   font-size: 12px;
   font-weight: 400;
-}
-
-/* 表格操作按钮 */
-.table-action-btns {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  white-space: nowrap;
-}
-
-.modern-model-table :deep(.ant-table-tbody > tr > td .ant-btn-link.action-btn) {
-  padding: 0 10px !important;
-  font-size: 12px !important;
-  font-weight: 400 !important;
-  height: 24px !important;
-  line-height: 22px !important;
-  border: 1px solid #e2e8f0 !important;
-  border-radius: 4px !important;
-  background: transparent !important;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.modern-model-table :deep(.ant-table-tbody > tr > td .ant-btn-link.action-test),
-.modern-model-table :deep(.ant-table-tbody > tr > td .ant-btn-link.action-edit) {
-  color: #64748b !important;
-  border-color: #e2e8f0 !important;
-}
-
-.modern-model-table :deep(.ant-table-tbody > tr > td .ant-btn-link.action-test:hover),
-.modern-model-table :deep(.ant-table-tbody > tr > td .ant-btn-link.action-edit:hover) {
-  color: #334155 !important;
-  border-color: #cbd5e1 !important;
-  background: #f8fafc !important;
-}
-
-.modern-model-table :deep(.ant-table-tbody > tr > td .ant-btn-link.action-delete) {
-  color: #f87171 !important;
-  border-color: transparent !important;
-  padding: 0 6px !important;
-}
-
-.modern-model-table :deep(.ant-table-tbody > tr > td .ant-btn-link.action-delete:hover) {
-  color: #ef4444 !important;
-  border-color: transparent !important;
-  background: #fef2f2 !important;
-}
-
-.table-empty-box {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  width: 100%;
-  padding: 24px 0;
-  box-sizing: border-box;
 }
 
 /* 弹窗表单通用美化 */

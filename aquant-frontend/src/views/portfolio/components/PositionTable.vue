@@ -141,14 +141,14 @@
 
         <!-- 操作 -->
         <template v-else-if="column.dataIndex === 'action'">
-          <div class="action-btn-group">
-            <button class="table-op-btn op-buy" @click="$emit('quickTrade', record, 'BUY')">
+          <a-space :size="8">
+            <a-button size="small" class="table-op-btn" @click="$emit('quickTrade', record, 'BUY')">
               买入
-            </button>
-            <button class="table-op-btn op-sell" @click="$emit('quickTrade', record, 'SELL')">
+            </a-button>
+            <a-button size="small" danger class="table-op-btn" @click="$emit('quickTrade', record, 'SELL')">
               卖出
-            </button>
-          </div>
+            </a-button>
+          </a-space>
         </template>
       </template>
     </a-table>
@@ -418,76 +418,4 @@ const getProfitClass = (val?: number | null): string => {
   color: #94a3b8;
 }
 
-.action-btn-group {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.table-op-btn {
-  padding: 2px 10px;
-  font-size: 12px;
-  border-radius: 4px;
-  background: #ffffff;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  line-height: 18px;
-}
-
-.op-buy {
-  border: 1px solid #e2e8f0;
-  color: #0f172a;
-}
-
-.op-buy:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
-}
-
-.op-sell {
-  border: 1px solid #fecaca;
-  color: #ef4444;
-  background: #ffffff;
-}
-
-.op-sell:hover {
-  background: #fef2f2;
-  border-color: #fca5a5;
-}
-
-:deep(.clean-data-table .ant-table) {
-  background: transparent;
-}
-
-:deep(.clean-data-table .ant-table-tbody > tr) {
-  transition: none !important;
-}
-
-:deep(.clean-data-table .ant-table-thead > tr > th),
-:deep(.clean-data-table .ant-table-thead > tr > th.ant-table-column-sort) {
-  background: #f1f5f9 !important;
-  color: #334155;
-  font-weight: 600;
-  border-bottom: 1px solid #e2e8f0;
-  padding: 10px 12px;
-  white-space: nowrap !important;
-}
-
-:deep(.clean-data-table .ant-table-thead th.ant-table-column-has-sorters:hover) {
-  background: #e2e8f0 !important;
-}
-
-:deep(.clean-data-table .ant-table-tbody > tr > td) {
-  padding: 12px;
-  border-bottom: 1px solid #f8fafc;
-  background: #ffffff !important;
-  transition: none !important;
-}
-
-:deep(.clean-data-table .ant-table-tbody > tr:hover > td),
-:deep(.clean-data-table .ant-table-tbody > tr > td.ant-table-cell-row-hover) {
-  background: #f8fafc !important;
-  transition: none !important;
-}
 </style>

@@ -197,7 +197,7 @@
               :custom-row="customRow"
               :row-class-name="rowClassName"
               size="middle"
-              class="growth-table"
+              class="growth-table table-clickable-rows"
               :scroll="{ x: 'max-content' }"
             >
             <!-- 自定义单元格渲染 -->
@@ -580,6 +580,7 @@
 
 <script setup lang="ts">
 import { ref, reactive, onMounted, computed } from 'vue';
+import { createTablePagination } from '@/utils/table';
 import {
   RiseOutlined,
   BarChartOutlined,
@@ -643,14 +644,7 @@ const selectedRevRange = ref<string | undefined>(undefined);
 const selectedNetProfitRange = ref<string | undefined>(undefined);
 
 // 分页与排序
-const pagination = reactive({
-  current: 1,
-  pageSize: 15,
-  total: 0,
-  showSizeChanger: true,
-  pageSizeOptions: ['10', '15', '20', '50'],
-  showTotal: (total: number) => `共 ${total} 条数据`,
-});
+const pagination = createTablePagination(20);
 const sortParams = ref<string[]>(['growthScore,desc']);
 
 // 自选股状态
@@ -1249,10 +1243,6 @@ onMounted(() => {
   overflow: hidden;
 }
 
-.table-body-wrap {
-  padding: 0 16px 16px 16px;
-}
-
 .table-toolbar {
   padding: 14px 16px;
   border-bottom: 1px solid #f1f5f9;
@@ -1274,48 +1264,6 @@ onMounted(() => {
 
 .reset-btn {
   color: #64748b;
-}
-
-/* 表格样式与单元格 */
-:deep(.growth-table .ant-table) {
-  font-size: 13px;
-}
-
-:deep(.growth-table .ant-table-thead > tr > th) {
-  background: #f1f5f9 !important;
-  color: #334155;
-  font-weight: 600;
-  border-bottom: 1px solid #e2e8f0;
-  padding: 12px 14px;
-  white-space: nowrap !important;
-}
-
-:deep(.growth-table .ant-table-thead th.ant-table-column-has-sorters:hover) {
-  background: #e2e8f0 !important;
-}
-
-:deep(.growth-table .ant-table-thead th.ant-table-column-sort) {
-  background: #f1f5f9 !important;
-}
-
-:deep(.growth-table .ant-table-tbody > tr > td) {
-  border-bottom: 1px solid #f1f5f9;
-  padding: 12px 14px;
-  transition: background 0.15s ease;
-  cursor: pointer;
-}
-
-:deep(.growth-table .ant-table-tbody > tr:hover > td) {
-  background: #f8fafc !important;
-}
-
-:deep(.growth-table .selected-row td) {
-  background-color: #f8fafc !important;
-}
-
-:deep(.growth-table .ant-table-row) {
-  cursor: pointer;
-  transition: background-color 0.15s ease;
 }
 
 .stock-cell {

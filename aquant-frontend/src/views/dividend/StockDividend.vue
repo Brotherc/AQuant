@@ -178,7 +178,7 @@
             :custom-row="customRow"
             :row-class-name="rowClassName"
             size="middle"
-            class="dividend-main-table"
+            class="dividend-main-table table-clickable-rows"
             :scroll="{ x: 'max-content' }"
           >
             <!-- 自定义单元格渲染 -->
@@ -337,6 +337,7 @@
 
 <script setup lang="ts">
 import { computed, ref, reactive, onMounted } from 'vue';
+import { createTablePagination } from '@/utils/table';
 import { useRouter } from 'vue-router';
 import {
   SearchOutlined,
@@ -403,15 +404,7 @@ const searchParams = reactive<StockDividendStatPageReqVO>({
 const watchlistGroups = ref<WatchlistGroupVO[]>([]);
 const watchlistGroupsLoading = ref(false);
 
-const pagination = reactive({
-  current: 1,
-  pageSize: 10,
-  pageSizeOptions: ['10', '20', '50', '100'],
-  total: 0,
-  showSizeChanger: true,
-  showQuickJumper: false,
-  showTotal: (total: number) => `共 ${total.toLocaleString()} 条数据`,
-});
+const pagination = createTablePagination(10);
 
 const sortState = ref<string[]>(['dividendScore,desc']);
 const getDefaultSort = () => ['dividendScore,desc'];
@@ -849,50 +842,6 @@ onMounted(() => {
 
 .reset-btn {
   color: #64748b;
-}
-
-.table-body-wrap {
-  padding: 0 16px 16px 16px;
-}
-
-/* 表格样式与单元格 */
-:deep(.dividend-main-table .ant-table) {
-  font-size: 13px;
-}
-
-:deep(.dividend-main-table .ant-table-thead > tr > th),
-:deep(.dividend-main-table .ant-table-thead > tr > th.ant-table-column-sort) {
-  background: #f1f5f9 !important;
-  color: #334155;
-  font-weight: 600;
-  border-bottom: 1px solid #e2e8f0;
-  padding: 12px 14px;
-  white-space: nowrap !important;
-}
-
-:deep(.dividend-main-table .ant-table-thead th.ant-table-column-has-sorters:hover) {
-  background: #e2e8f0 !important;
-}
-
-:deep(.dividend-main-table .ant-table-tbody > tr > td) {
-  border-bottom: 1px solid #f1f5f9;
-  padding: 12px 14px;
-  transition: background 0.15s ease;
-  cursor: pointer;
-  white-space: nowrap !important;
-}
-
-:deep(.dividend-main-table .ant-table-tbody > tr:hover > td) {
-  background: #f8fafc !important;
-}
-
-:deep(.dividend-main-table .selected-row td) {
-  background-color: #f8fafc !important;
-}
-
-:deep(.dividend-main-table .ant-table-row) {
-  cursor: pointer;
-  transition: background-color 0.15s ease;
 }
 
 /* 股票列 */

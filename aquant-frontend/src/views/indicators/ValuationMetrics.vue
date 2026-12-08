@@ -195,7 +195,7 @@
             :custom-row="customRow"
             :row-class-name="rowClassName"
             size="middle"
-            class="valuation-table"
+            class="valuation-table table-clickable-rows"
             :scroll="{ x: 'max-content' }"
           >
             <!-- 自定义单元格渲染 -->
@@ -597,6 +597,7 @@
 
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted } from 'vue';
+import { createTablePagination } from '@/utils/table';
 import {
   getValuationMetricsPage,
   getValuationOverview,
@@ -667,14 +668,7 @@ const valuationScoreSortOrder = computed(() => {
 });
 
 // 分页配置
-const pagination = reactive({
-  current: 1,
-  pageSize: 25,
-  total: 0,
-  showSizeChanger: true,
-  pageSizeOptions: ['15', '25', '50', '100'],
-  showTotal: (total: number) => `共 ${total} 条`
-});
+const pagination = createTablePagination(20);
 
 // 表格列定义（支持表头原生排序）
 const columns = computed<TableProps['columns']>(() => [
@@ -1236,10 +1230,6 @@ onMounted(() => {
   overflow: hidden;
 }
 
-.table-body-wrap {
-  padding: 0 16px 16px 16px;
-}
-
 /* 顶部搜索与过滤工具栏 */
 .table-toolbar {
   padding: 14px 16px;
@@ -1267,48 +1257,6 @@ onMounted(() => {
 
 .reset-btn {
   color: #64748b;
-}
-
-/* 表格样式与单元格 */
-:deep(.valuation-table .ant-table) {
-  font-size: 13px;
-}
-
-:deep(.valuation-table .ant-table-thead > tr > th) {
-  background: #f1f5f9 !important;
-  color: #334155;
-  font-weight: 600;
-  border-bottom: 1px solid #e2e8f0;
-  padding: 12px 14px;
-  white-space: nowrap !important;
-}
-
-:deep(.valuation-table .ant-table-thead th.ant-table-column-has-sorters:hover) {
-  background: #e2e8f0 !important;
-}
-
-:deep(.valuation-table .ant-table-thead th.ant-table-column-sort) {
-  background: #f1f5f9 !important;
-}
-
-:deep(.valuation-table .ant-table-tbody > tr > td) {
-  border-bottom: 1px solid #f1f5f9;
-  padding: 12px 14px;
-  transition: background 0.15s ease;
-  cursor: pointer;
-}
-
-:deep(.valuation-table .ant-table-tbody > tr:hover > td) {
-  background: #f8fafc !important;
-}
-
-:deep(.valuation-table .selected-row td) {
-  background-color: #f8fafc !important;
-}
-
-:deep(.valuation-table .ant-table-row) {
-  cursor: pointer;
-  transition: background-color 0.15s ease;
 }
 
 .stock-cell {
