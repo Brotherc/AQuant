@@ -935,8 +935,7 @@ CREATE TABLE `user_article` (
   PRIMARY KEY (`id`),
   KEY `idx_author_id` (`author_id`),
   KEY `idx_created_at` (`created_at`),
-  KEY `idx_visibility` (`visibility`),
-  CONSTRAINT `fk_article_author` FOREIGN KEY (`author_id`) REFERENCES `sys_user` (`id`) ON DELETE CASCADE
+  KEY `idx_visibility` (`visibility`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='用户文章表';
 
 DROP TABLE IF EXISTS `user_portfolio`;
@@ -952,8 +951,7 @@ CREATE TABLE `user_portfolio` (
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`),
   KEY `idx_user_portfolio_user` (`user_id`,`deleted`),
-  KEY `idx_user_portfolio_name` (`user_id`,`name`,`deleted`),
-  CONSTRAINT `fk_user_portfolio_user` FOREIGN KEY (`user_id`) REFERENCES `sys_user` (`id`) ON DELETE CASCADE
+  KEY `idx_user_portfolio_name` (`user_id`,`name`,`deleted`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='用户投资组合';
 
 DROP TABLE IF EXISTS `user_broker_account`;
@@ -971,9 +969,7 @@ CREATE TABLE `user_broker_account` (
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`),
   KEY `idx_broker_account_portfolio` (`portfolio_id`,`deleted`),
-  KEY `idx_broker_account_user` (`user_id`),
-  CONSTRAINT `fk_broker_account_portfolio` FOREIGN KEY (`portfolio_id`) REFERENCES `user_portfolio` (`id`) ON DELETE CASCADE,
-  CONSTRAINT `fk_broker_account_user` FOREIGN KEY (`user_id`) REFERENCES `sys_user` (`id`) ON DELETE CASCADE
+  KEY `idx_broker_account_user` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='用户券商账户';
 
 DROP TABLE IF EXISTS `user_portfolio_import_batch`;
@@ -994,8 +990,7 @@ CREATE TABLE `user_portfolio_import_batch` (
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   PRIMARY KEY (`id`),
   KEY `idx_portfolio_import_account` (`account_id`,`create_time`),
-  KEY `idx_portfolio_import_file` (`account_id`,`source_file_hash`),
-  CONSTRAINT `fk_portfolio_import_account` FOREIGN KEY (`account_id`) REFERENCES `user_broker_account` (`id`) ON DELETE CASCADE
+  KEY `idx_portfolio_import_file` (`account_id`,`source_file_hash`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='持仓交易导入批次';
 
 DROP TABLE IF EXISTS `user_portfolio_trade`;
@@ -1030,9 +1025,7 @@ CREATE TABLE `user_portfolio_trade` (
   UNIQUE KEY `uk_portfolio_trade_dedup` (`account_id`,`dedup_key`),
   KEY `idx_portfolio_trade_time` (`account_id`,`trade_time`),
   KEY `idx_portfolio_trade_asset` (`account_id`,`asset_type`,`asset_code`),
-  KEY `idx_portfolio_trade_batch` (`import_batch_id`),
-  CONSTRAINT `fk_portfolio_trade_account` FOREIGN KEY (`account_id`) REFERENCES `user_broker_account` (`id`) ON DELETE CASCADE,
-  CONSTRAINT `fk_portfolio_trade_batch` FOREIGN KEY (`import_batch_id`) REFERENCES `user_portfolio_import_batch` (`id`) ON DELETE SET NULL
+  KEY `idx_portfolio_trade_batch` (`import_batch_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='用户投资组合交易流水';
 
 DROP TABLE IF EXISTS `user_portfolio_position`;
@@ -1061,8 +1054,7 @@ CREATE TABLE `user_portfolio_position` (
   `day_income_rate` decimal(24, 4) DEFAULT NULL COMMENT '当日盈亏比例(%)（券商同步直取接口值）',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_portfolio_position_asset` (`account_id`,`asset_type`,`asset_code`),
-  KEY `idx_portfolio_position_value` (`account_id`,`market_value`),
-  CONSTRAINT `fk_portfolio_position_account` FOREIGN KEY (`account_id`) REFERENCES `user_broker_account` (`id`) ON DELETE CASCADE
+  KEY `idx_portfolio_position_value` (`account_id`,`market_value`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='用户账户当前持仓';
 
 DROP TABLE IF EXISTS `user_portfolio_cash`;
@@ -1076,8 +1068,7 @@ CREATE TABLE `user_portfolio_cash` (
   `frozen_balance` decimal(24,4) DEFAULT NULL COMMENT '冻结余额',
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `uk_portfolio_cash_currency` (`account_id`,`currency`),
-  CONSTRAINT `fk_portfolio_cash_account` FOREIGN KEY (`account_id`) REFERENCES `user_broker_account` (`id`) ON DELETE CASCADE
+  UNIQUE KEY `uk_portfolio_cash_currency` (`account_id`,`currency`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='用户账户当前现金';
 
 DROP TABLE IF EXISTS `user_portfolio_account_snapshot`;
@@ -1095,6 +1086,5 @@ CREATE TABLE `user_portfolio_account_snapshot` (
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_portfolio_account_snapshot` (`account_id`,`snapshot_date`),
-  KEY `idx_portfolio_snapshot_date` (`snapshot_date`),
-  CONSTRAINT `fk_portfolio_snapshot_account` FOREIGN KEY (`account_id`) REFERENCES `user_broker_account` (`id`) ON DELETE CASCADE
+  KEY `idx_portfolio_snapshot_date` (`snapshot_date`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='用户账户每日资产快照';
