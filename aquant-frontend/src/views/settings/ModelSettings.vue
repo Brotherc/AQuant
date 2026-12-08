@@ -211,7 +211,7 @@
                 :columns="modelColumns"
                 :data-source="models"
                 :pagination="false"
-                :scroll="{ y: 460 }"
+                :scroll="{ x: 'max-content', y: 460 }"
                 row-key="id"
                 size="middle"
                 class="modern-model-table table-flex-fill"
@@ -498,9 +498,9 @@ const selectedProvider = computed(() => (
   providers.value.find((item) => item.id === selectedProviderId.value)
 ));
 const modelColumns = computed<TableColumnsType<AiModelConfig>>(() => [
-  { title: '模型', key: 'modelName', width: '45%', ellipsis: true },
-  { title: '连通性', key: 'testStatus', width: '25%' },
-  { title: '操作', key: 'action', width: '30%' }
+  { title: '模型', key: 'modelName', minWidth: 220, ellipsis: true },
+  { title: '连通性', key: 'testStatus', width: 120 },
+  { title: '操作', key: 'action', width: 190, align: 'center', fixed: 'right' }
 ]);
 
 const pickPreferredProviderId = (list: ModelProvider[]) => {

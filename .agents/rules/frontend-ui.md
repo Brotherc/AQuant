@@ -9,7 +9,7 @@ globs: aquant-frontend/**
 
 1. **表格统一规范**
    - **尺寸与边框**：主列表 `<a-table>` 使用 `size="middle"`，弹窗或局部嵌套子表使用 `size="small"`；不开启 `bordered`（只读局部历史快照对比表可使用轻量原生 `<table>`）。
-   - **操作列按钮**：统一使用 `<a-space :size="8">` 包裹 `<a-button size="small" class="table-op-btn">`；删除、冲正、卖出等警示操作直接加 AntD 原生 `danger` 属性（禁止再手写 `.table-op-btn` 局部样式、`type="link"` 或 `<a class="table-text-link">`）；不可逆操作外层统一套 `<a-popconfirm>`。
+   - **操作列按钮**：统一固定在右侧（`fixed: 'right'`、`align: 'center'`，并确保表格开启 `:scroll="{ x: 'max-content' }"` 或明确 `scroll.x`）；使用 `<a-space :size="8">` 包裹 `<a-button size="small" class="table-op-btn">`；删除、冲正、卖出等警示操作直接加 AntD 原生 `danger` 属性（禁止再手写 `.table-op-btn` 局部样式、`type="link"` 或 `<a class="table-text-link">`）；不可逆操作外层统一套 `<a-popconfirm>`。
    - **分页配置**：统一使用 `src/utils/table.ts` 中的 `createTablePagination`（`reactive` 场景）或 `buildTablePagination`（`computed` 场景），禁止各页面散写 `pageSizeOptions` / `showTotal`。
    - **表头样式**：复用 `src/styles/antd-apple.css` 中的全局 `.ant-table-thead` 样式，禁止在 `<style scoped>` 中重复覆写表头背景与字体。
 

@@ -23,6 +23,7 @@
       row-key="id"
       :pagination="false"
       size="middle"
+      :scroll="{ x: 'max-content' }"
       class="clean-mgmt-table"
     >
       <template #bodyCell="{ column, record }">
@@ -167,7 +168,7 @@ const portfolioColumns: TableColumnType<UserPortfolioVO>[] = [
   { title: '基准指数', dataIndex: 'benchmark', key: 'benchmark', width: 165 },
   { title: '默认组合', dataIndex: 'defaultPortfolio', key: 'defaultPortfolio', width: 90, align: 'center' },
   { title: '创建时间', dataIndex: 'createTime', key: 'createTime', width: 165 },
-  { title: '操作', dataIndex: 'action', key: 'action', width: 130, align: 'center' }
+  { title: '操作', dataIndex: 'action', key: 'action', width: 140, align: 'center', fixed: 'right' }
 ];
 
 const isDefaultPortfolio = (portfolio: UserPortfolioVO) =>

@@ -53,6 +53,10 @@
   background: transparent !important;
 }
 
+.ant-table-content {
+  overflow-x: auto;
+}
+
 .ant-table-thead > tr > th {
   background: #f1f5f9 !important;
   border-bottom: 1px solid #e2e8f0 !important;

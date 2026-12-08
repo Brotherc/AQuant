@@ -280,8 +280,9 @@ const columns: TableColumnType<PortfolioPositionVO>[] = [
     title: '操作',
     dataIndex: 'action',
     key: 'action',
-    width: 130,
-    align: 'center'
+    width: 140,
+    align: 'center',
+    fixed: 'right'
   }
 ];
 

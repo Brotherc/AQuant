@@ -22,7 +22,7 @@ description: AQuant 前端样式与交互统一规范，覆盖表格、操作列
 - **例外**：指标与分红详情抽屉中的紧凑只读横向对比表（`annual-snapshot-table`、`dividend-history-table`）允许保留轻量原生 `<table>`。
 
 ### 2.2 操作列按钮（强制统一）
-操作列样式已在 `src/styles/antd-apple.css` 通过 `.ant-table .ant-btn.table-op-btn` 限定在表格内部，不影响表格外的普通 `<a-button>`：
+操作列统一**固定在右侧**（`fixed: 'right', align: 'center'`，并配合表格 `:scroll="{ x: 'max-content' }"` 或明确 `scroll.x` 宽度），按钮样式已在 `src/styles/antd-apple.css` 通过 `.ant-table .ant-btn.table-op-btn` 限定在表格内部，不影响表格外的普通 `<a-button>`：
 - **按钮间距**：统一 `<a-space :size="8">`。
 - **常规操作**（查看、编辑、测试、买入、行情、回测详情等）：
   ```html
@@ -55,7 +55,7 @@ description: AQuant 前端样式与交互统一规范，覆盖表格、操作列
 - 表头样式（`#f1f5f9` 背景、`#e2e8f0` 下边框、`#334155` 文字）、单元格内边距（主表 `12px 14px`，`small` 子表 `8px 12px`）、单元格底边框（`1px solid #f1f5f9`）、表格分页器间距（`margin: 16px 0 0 0`）、外层容器 `.table-body-wrap`（`padding: 0 16px 16px 16px`）、表格行悬停及默认选中行类 `.selected-row` 背景（`#f8fafc`）已由 `src/styles/antd-apple.css` 全局统一，不要在页面组件中重复编写 `:deep(.xxx-table .ant-table-thead > tr > th)`、局部 `td { padding / border-bottom }`、局部 `tr:hover > td`、局部 `.table-body-wrap` 或各自另起选中行类名。
 - **固定高度面板内的弹性占高**：当表格需要撑满右侧固定高度面板或 Tab 容器剩余空间并让空状态垂直居中时，直接给 `<a-table>` 或其外层容器添加全局工具类 `class="table-flex-fill"`，禁止再手写多层 `:deep(.ant-table-wrapper / .ant-spin-container / .ant-table-container)` `flex: 1` 穿透样式。
 - **可整行点击的表格**：如“左表右详情”列表中整行支持点击时，直接给 `<a-table>` 添加全局工具类 `class="table-clickable-rows"`，不再在页面局部手写 `cursor: pointer`。
-- 宽表使用 `:scroll="{ x: 'max-content' }"` 或明确像素宽度，并在固定右侧操作列时设置 `fixed: 'right'`。
+- **横向滚动**：全局已通过 `.ant-table-content { overflow-x: auto; }` 兜底防止普通表格横向撑破容器；凡使用 `fixed: 'right'` / `fixed: 'left'` 固定列时，仍必须显式设置 `:scroll="{ x: 'max-content' }"`（或明确像素宽度）以激活 AntD 固定列逻辑。
 
 ## 3. 弹窗与交互规范
 

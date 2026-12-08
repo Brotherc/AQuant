@@ -16,6 +16,7 @@
         row-key="id"
         :pagination="false"
         size="middle"
+        :scroll="{ x: 'max-content' }"
         class="clean-mgmt-table"
       >
         <template #bodyCell="{ column, record }">
@@ -205,7 +206,7 @@ const accountColumns: TableColumnType<BrokerAccountVO>[] = [
   { title: '券商代码', dataIndex: 'brokerCode', key: 'brokerCode', width: 110 },
   { title: '同步方式', dataIndex: 'syncMode', key: 'syncMode', width: 160 },
   { title: '现金余额', dataIndex: 'cashBalance', key: 'cashBalance', width: 160 },
-  { title: '操作', dataIndex: 'action', key: 'action', width: 210, align: 'center' }
+  { title: '操作', dataIndex: 'action', key: 'action', width: 210, align: 'center', fixed: 'right' }
 ];
 
 const ALL_ACCOUNT_TYPE_OPTIONS: { value: AccountType; label: string }[] = [

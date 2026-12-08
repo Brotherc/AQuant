@@ -15,6 +15,7 @@
       row-key="id"
       size="middle"
       :pagination="false"
+      :scroll="{ x: 'max-content' }"
       class="clean-batch-table"
     >
       <template #bodyCell="{ column, record }">
@@ -118,7 +119,7 @@ const columns: TableColumnType<PortfolioImportBatchVO>[] = [
   { title: '状态', dataIndex: 'status', key: 'status', width: 110 },
   { title: '错误说明', dataIndex: 'errorMessage', key: 'errorMessage', ellipsis: true },
   { title: '导入时间', dataIndex: 'createdAt', key: 'createdAt', width: 160 },
-  { title: '操作', dataIndex: 'action', key: 'action', width: 110, align: 'center' }
+  { title: '操作', dataIndex: 'action', key: 'action', width: 140, align: 'center', fixed: 'right' }
 ];
 
 const displayBatches = computed(() => {

@@ -279,7 +279,7 @@ const columns = computed(() => {
       { title: '累计收益率', dataIndex: 'totalReturn', key: 'totalReturn', sorter: true, defaultSortOrder: 'descend' },
     );
   }
-  result.push({ title: '操作', key: 'operation', width: analysisMode.value === 'backtest' ? 168 : 95 });
+  result.push({ title: '操作', key: 'operation', width: analysisMode.value === 'backtest' ? 168 : 95, align: 'center', fixed: 'right' });
   return result;
 });
 

@@ -340,7 +340,7 @@ const columns = computed(() => {
     );
   }
 
-  baseColumns.push({ title: '操作', key: 'operation', width: analysisMode.value === 'backtest' ? 168 : 95 } as any);
+  baseColumns.push({ title: '操作', key: 'operation', width: analysisMode.value === 'backtest' ? 168 : 95, align: 'center', fixed: 'right' } as any);
   return baseColumns;
 });
 
