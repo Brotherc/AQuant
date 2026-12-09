@@ -324,222 +324,54 @@
 }
 
 /* ========================================
-   Input 输入框组件 - Professional Style
+   Input / InputNumber / Select / DatePicker 控件 - 沿用 AntD 原生尺寸，颜色对齐系统 Slate 色系
    ======================================== */
 
-.ant-input,
-.ant-input-affix-wrapper {
-  background: var(--color-bg-elevated) !important;
-  border-color: var(--color-border) !important;
-  color: var(--color-text-primary) !important;
-  border-radius: var(--radius-md) !important;
-  transition: none !important;
-  font-size: var(--font-size-sm);
-  line-height: 20px !important;
+.ant-input:not(.ant-input-disabled),
+.ant-input-affix-wrapper:not(.ant-input-affix-wrapper-disabled),
+.ant-input-number:not(.ant-input-number-disabled),
+.ant-select:not(.ant-select-disabled) .ant-select-selector,
+.ant-picker:not(.ant-picker-disabled) {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: #0f172a;
 }
 
-.ant-input {
-  padding: 6px 11px !important;
-}
-
-/* 固定高度仅适用于单行输入框，避免覆盖 textarea 的 rows 和拖动高度。 */
-input.ant-input {
-  height: 32px !important;
-}
-
-textarea.ant-input {
-  resize: vertical;
-}
-
-.ant-input-affix-wrapper {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px !important;
-  padding: 0 11px !important;
-}
-
-.ant-input-affix-wrapper > input.ant-input {
-  background: transparent !important;
-  background-color: transparent !important;
-  border-color: transparent !important;
-  border-radius: 0 !important;
-  color: var(--color-text-primary) !important;
-  height: auto !important;
-  padding: 0 !important;
-  border: none !important;
-  box-shadow: none !important;
-  transition: none !important;
-  font-size: var(--font-size-sm);
-  line-height: 20px !important;
-}
-
-.ant-input-affix-wrapper .ant-input-prefix,
-.ant-input-affix-wrapper .ant-input-suffix {
-  display: inline-flex;
-  align-items: center;
-}
-
-.ant-input:hover,
-.ant-input-affix-wrapper:hover {
-  border-color: var(--color-border-hover) !important;
-  background: var(--color-bg-surface) !important;
+.ant-input:not(.ant-input-disabled):hover,
+.ant-input-affix-wrapper:not(.ant-input-affix-wrapper-disabled):hover,
+.ant-input-number:not(.ant-input-number-disabled):hover,
+.ant-select:not(.ant-select-disabled):hover .ant-select-selector,
+.ant-pagination-options-size-changer:hover .ant-select-selector,
+.ant-picker:not(.ant-picker-disabled):hover {
+  border-color: #cbd5e1 !important;
+  background: #f8fafc !important;
 }
 
 .ant-input:focus,
-.ant-input-affix-wrapper:focus,
-.ant-input-affix-wrapper-focused {
-  border-color: var(--color-accent) !important;
-  box-shadow: 0 0 0 3px var(--color-accent-light) !important;
-  background: var(--color-bg-elevated) !important;
+.ant-input-affix-wrapper-focused,
+.ant-input-number-focused,
+.ant-select-focused .ant-select-selector,
+.ant-picker-focused {
+  border-color: #94a3b8 !important;
+  box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.16) !important;
+  background: #ffffff !important;
 }
 
-.ant-input-affix-wrapper:hover > input.ant-input,
-.ant-input-affix-wrapper-focused > input.ant-input {
+/* affix 内部 input 保持透明无边框 */
+.ant-input-affix-wrapper > input.ant-input,
+.ant-input-affix-wrapper > input.ant-input:hover,
+.ant-input-affix-wrapper > input.ant-input:focus {
   background: transparent !important;
-  background-color: transparent !important;
   border: none !important;
   box-shadow: none !important;
 }
 
 .ant-input::placeholder,
-.ant-input-affix-wrapper input::placeholder {
-  color: var(--color-text-tertiary) !important;
-  opacity: 1 !important;
-}
-
-.ant-input-number input::placeholder {
-  color: var(--color-text-tertiary) !important;
-  opacity: 1 !important;
-}
-
-.ant-input-prefix,
-.ant-input-prefix .anticon {
-  color: var(--color-text-tertiary) !important;
-  margin-right: 8px !important;
-}
-
-.ant-input-suffix,
-.ant-input-suffix .anticon {
-  color: var(--color-text-tertiary) !important;
-  margin-left: 8px !important;
-}
-
-.ant-input-clear-icon,
-.ant-input-clear-icon .anticon {
-  color: var(--color-text-tertiary) !important;
-}
-
-.ant-input-clear-icon:hover,
-.ant-input-clear-icon:hover .anticon {
-  color: var(--color-text-secondary) !important;
-}
-
-/* Input Number */
-.ant-input-number {
-  background: var(--color-bg-elevated) !important;
-  border-color: var(--color-border) !important;
-  border-radius: var(--radius-md) !important;
-  transition: none !important;
-  padding: 0 11px !important;
-  height: 32px !important;
-  line-height: 30px !important;
-}
-
-.ant-input-number:hover {
-  border-color: var(--color-border-hover) !important;
-  background: var(--color-bg-surface) !important;
-}
-
-.ant-input-number:focus,
-.ant-input-number-focused {
-  border-color: var(--color-accent) !important;
-  box-shadow: 0 0 0 3px var(--color-accent-light) !important;
-  background: var(--color-bg-elevated) !important;
-}
-
-.ant-input-number-input {
-  background: transparent !important;
-  color: var(--color-text-primary) !important;
-  padding: 0 !important;
-  height: 30px !important;
-  line-height: 30px !important;
-}
-
-/* InputNumber 右侧按钮 - 深色调整 */
-.ant-input-number-handler-wrap {
-  background: var(--color-bg-surface) !important;
-  border-left-color: var(--color-border) !important;
-}
-
-.ant-input-number-handler {
-  border-color: var(--color-border) !important;
-}
-
-.ant-input-number-handler:hover {
-  background: #f8fafc !important;
-}
-
-.ant-input-number-handler-up-inner,
-.ant-input-number-handler-down-inner {
-  color: var(--color-text-secondary) !important;
-}
-
-.ant-input-number-handler:hover .ant-input-number-handler-up-inner,
-.ant-input-number-handler:hover .ant-input-number-handler-down-inner {
-  color: var(--color-text-primary) !important;
-}
-
-/* ========================================
-   Select 下拉选择组件 - Apple Style
-   ======================================== */
-
-.ant-select-selector {
-  background: var(--color-bg-elevated) !important;
-  border-color: var(--color-border) !important;
-  color: var(--color-text-primary) !important;
-  border-radius: var(--radius-md) !important;
-}
-
-.ant-select:not(.ant-select-disabled):hover .ant-select-selector,
-.ant-pagination-options-size-changer:hover .ant-select-selector {
-  border-color: #cbd5e1 !important;
-  background: #f8fafc !important;
-}
-
-.ant-select-focused .ant-select-selector {
-  border-color: var(--color-accent) !important;
-  box-shadow: 0 0 0 3px var(--color-accent-light) !important;
-}
-
-/* 修复：下拉框展开时选中项文字颜色 */
-.ant-select-open .ant-select-selection-item {
-  color: var(--color-text-primary) !important;
-}
-
-.ant-select-selection-item {
-  color: var(--color-text-primary) !important;
-}
-
+.ant-input-affix-wrapper input::placeholder,
+.ant-input-number input::placeholder,
+.ant-picker-input > input::placeholder,
 .ant-select-selection-placeholder {
-  color: var(--color-text-tertiary) !important;
-}
-
-.ant-select-arrow {
-  color: var(--color-text-tertiary) !important;
-}
-
-.ant-select-clear,
-.ant-select-clear .anticon,
-.ant-select-clear svg {
-  background: transparent !important;
-  color: var(--color-text-tertiary) !important;
-}
-
-.ant-select-clear:hover,
-.ant-select-clear:hover .anticon,
-.ant-select-clear:hover svg {
-  background: transparent !important;
-  color: var(--color-text-secondary) !important;
+  color: #94a3b8 !important;
 }
 
 .ant-select-dropdown {

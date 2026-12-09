@@ -21,5 +21,8 @@ globs: aquant-frontend/**
 3. **普通按钮规范**
    - 表格之外的主操作、次操作、文字/链接按钮统一使用 `<a-button>`（主操作加 `type="primary"`），外观与交互沿用 AntD 原生默认风格，颜色由 `App.vue` 主题 Token（`colorPrimary: '#000000'`）自动派生；禁止再手写黑底原生 `<button>`（如 `.btn-black-create`）或在全局/局部覆写 `.ant-btn-primary` / `.ant-btn-default`。
 
-4. **构建校验**
+4. **表单与输入控件规范**
+   - `<a-input>`、`<a-input-number>`、`<a-select>`、`<a-date-picker>` / `<a-range-picker>` 沿用 AntD 原生 `small` / `middle` / `large` 尺寸体系，颜色与悬停/聚焦态由 `antd-apple.css` 全局统一对齐系统 Slate 色系（常态 `#ffffff` 底 / `#e2e8f0` 边，悬停 `#f8fafc` 底 / `#cbd5e1` 边，聚焦 `#94a3b8` 边）；禁止在全局锁死高度或在页面 `<style>` 中局部覆写 `.ant-input` / `.ant-select` / `.ant-input-number` / `.ant-picker` 外观。
+
+5. **构建校验**
    - 每次修改前端代码后，必须运行 `npm --prefix aquant-frontend run build`（`vue-tsc -b && vite build`）确认无类型或构建错误。

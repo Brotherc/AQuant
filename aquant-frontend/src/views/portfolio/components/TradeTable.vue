@@ -465,15 +465,6 @@ const formatSource = (source?: string): string => {
   border-color: #e2e8f0;
 }
 
-.toolbar-search-input :deep(.ant-input-suffix) {
-  gap: 4px;
-  margin-left: 0 !important;
-}
-
-.toolbar-search-input :deep(.ant-input-suffix .anticon) {
-  margin-left: 0 !important;
-}
-
 @media (max-width: 640px) {
   .toolbar-right {
     width: 100%;

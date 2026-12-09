@@ -83,7 +83,7 @@
               v-model:value="globalSearchQuery"
               placeholder="输入名称或代码搜索"
               allowClear
-              class="watchlist-search-input global-filter-search"
+              class="global-filter-search"
             >
               <template #prefix>
                 <search-outlined />
@@ -2482,58 +2482,6 @@ watch(() => groups.value.length, async () => {
   width: 100%;
 }
 
-/* ========================================
-   搜索框样式 - 浅色主题下增强可见性
-   ======================================== */
-
-.watchlist-search-input.ant-input-affix-wrapper,
-.watchlist-search-input.ant-input-affix-wrapper:hover,
-.watchlist-search-input.ant-input-affix-wrapper:focus {
-  background: rgba(255, 255, 255, 0.96) !important;
-  border-color: rgba(110, 132, 158, 0.2) !important;
-  box-shadow: 0 6px 16px rgba(25, 48, 78, 0.06) !important;
-  border-radius: var(--radius-lg) !important;
-}
-
-.watchlist-search-input.ant-input-affix-wrapper-focused,
-.watchlist-search-input.ant-input-affix-wrapper-focused:hover {
-  background: #ffffff !important;
-  border-color: rgba(0, 0, 0, 0.28) !important;
-  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1), 0 8px 18px rgba(25, 48, 78, 0.08) !important;
-  border-radius: var(--radius-lg) !important;
-}
-
-.watchlist-search-input :deep(.ant-input),
-.watchlist-search-input.ant-input-affix-wrapper > input.ant-input,
-.watchlist-search-input.ant-input-affix-wrapper:hover > input.ant-input,
-.watchlist-search-input.ant-input-affix-wrapper-focused > input.ant-input,
-.watchlist-search-input :deep(.ant-input:hover),
-.watchlist-search-input :deep(.ant-input:focus) {
-  background: transparent !important;
-  background-color: transparent !important;
-  color: var(--color-text-primary) !important;
-  box-shadow: none !important;
-  border: none !important;
-}
-
-.watchlist-search-input :deep(.ant-input::placeholder) {
-  color: var(--color-text-secondary) !important;
-}
-
-.watchlist-search-input :deep(.ant-input-prefix),
-.watchlist-search-input :deep(.anticon-search) {
-  color: var(--color-accent) !important;
-}
-
-.watchlist-search-input :deep(.ant-input-suffix),
-.watchlist-search-input :deep(.ant-input-clear-icon) {
-  color: var(--color-text-secondary) !important;
-}
-
-.watchlist-search-input :deep(.ant-input-clear-icon:hover) {
-  color: var(--color-text-secondary) !important;
-}
-
 .notification-enable-switch :deep(.ant-switch-inner-checked),
 .notification-enable-switch :deep(.ant-switch-inner-unchecked) {
   color: inherit;
@@ -2546,29 +2494,6 @@ watch(() => groups.value.length, async () => {
 /* 确保所有输入控件垂直居中对齐 */
 :deep(.ant-list-item .ant-row) {
   align-items: center !important;
-}
-
-/* Select 下拉框对齐 */
-:deep(.ant-list-item .ant-select) {
-  display: flex;
-  align-items: center;
-}
-
-:deep(.ant-list-item .ant-select-selector) {
-  display: flex;
-  align-items: center;
-  height: 32px;
-}
-
-/* InputNumber 对齐 */
-:deep(.ant-list-item .ant-input-number) {
-  height: 32px;
-  display: flex;
-  align-items: center;
-}
-
-:deep(.ant-list-item .ant-input-number-input) {
-  height: 30px;
 }
 
 /* Radio Group 对齐 */

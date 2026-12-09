@@ -497,49 +497,6 @@ onBeforeUnmount(() => {
   padding: 0;
 }
 
-/* 浅灰蓝主题输入框样式 */
-:deep(.ant-input),
-:deep(.ant-input-password),
-:deep(.ant-input-affix-wrapper) {
-  background: rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(110, 132, 158, 0.16);
-  border-radius: 8px;
-  color: var(--color-text-primary);
-  transition: all 0.3s ease;
-}
-
-:deep(.ant-input::placeholder),
-:deep(.ant-input-password::placeholder) {
-  color: var(--color-text-tertiary);
-}
-
-:deep(.ant-input:hover),
-:deep(.ant-input-password:hover),
-:deep(.ant-input-affix-wrapper:hover) {
-  border-color: rgba(0, 0, 0, 0.24);
-  background: rgba(255, 255, 255, 0.95);
-}
-
-:deep(.ant-input:focus),
-:deep(.ant-input-password:focus),
-:deep(.ant-input-affix-wrapper-focused) {
-  border-color: rgba(0, 0, 0, 0.42);
-  background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.12);
-}
-
-:deep(.ant-input-prefix) {
-  color: var(--color-text-secondary);
-}
-
-:deep(.ant-input-suffix) {
-  color: var(--color-text-secondary);
-}
-
-:deep(.ant-form-item-label > label) {
-  color: var(--color-text-primary);
-}
-
 @media (max-width: 768px) {
   .login-container {
     flex-direction: column;

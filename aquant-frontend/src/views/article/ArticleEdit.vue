@@ -226,14 +226,6 @@ onMounted(() => {
   padding: 0;
 }
 
-:deep(.ant-form-item-label > label) {
-  font-weight: 500;
-}
-
-:deep(.ant-input) {
-  font-size: 15px;
-}
-
 :deep(.ant-radio-wrapper) {
   display: inline-flex;
   align-items: center;

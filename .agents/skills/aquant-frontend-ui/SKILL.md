@@ -81,7 +81,11 @@ description: AQuant 前端样式与交互统一规范，覆盖表格、操作列
 - **样式原则**：表格之外的普通 `<a-button>`（`primary` / `default` / `text` / `link` / `danger`）沿用 Ant Design Vue 原生尺寸、圆角与布局结构，仅对齐系统配色：主按钮通过 `src/App.vue` 的 `colorPrimary: '#000000'` 派生，默认按钮与文本按钮（非危险态）在 `antd-apple.css` 中统一对齐 Slate 色系（`default` 常态 `#ffffff` 底 / `#e2e8f0` 边 / `#0f172a` 字；`text` 常态透明底 / `#64748b` 字；两者悬停均为 `#f8fafc` 底 / `#0f172a` 字），不在页面中局部覆写 `.ant-btn-*`。
 - **组件使用**：新增、查询、导入、提交等主操作统一使用 `<a-button type="primary">`（配合 `#icon` 插槽），重置/下载模板等次操作使用默认 `<a-button>`，禁止再手写 `.btn-black-*`、`.btn-create-*` 等原生 `<button>` 替代。
 
-## 5. 交付自检清单
+## 5. 表单与输入控件规范
+- **尺寸与结构**：`<a-input>`、`<a-input-number>`、`<a-select>`、`<a-date-picker>` / `<a-range-picker>` 沿用 Ant Design Vue 原生尺寸（`small` / 默认 `middle` / `large`）、内边距与前缀/后缀间距，不在全局或页面中强行锁死 `height: 32px !important`。
+- **配色统一**：`src/styles/antd-apple.css` 统一对齐输入框/数字框/选择器/日期选择器的常态（`#ffffff` 底 / `#e2e8f0` 边）、悬停态（`#f8fafc` 底 / `#cbd5e1` 边）及聚焦态（`#94a3b8` 边 + 柔和聚焦环），下拉菜单保持 `#f8fafc` 悬停与 `#f1f5f9` 选中。禁止在页面组件中局部重写 `.ant-input*`、`.ant-select*`、`.ant-input-number*` 或 `.ant-picker*` 外观。
+
+## 6. 交付自检清单
 
 1. 表格是否已设置正确的 `size`（主表 `middle` / 子表 `small`）且未多余加 `bordered`？
 2. 表格操作列是否统一使用 `<a-space :size="8">` + `<a-button size="small" class="table-op-btn">`（危险操作加 `danger`）？
