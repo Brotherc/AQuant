@@ -26,8 +26,9 @@
           更新于 {{ formatDateTime(backtestLastTime) }}
         </span>
         <span v-if="analysisMode === 'backtest' && backtestLastTime" class="strategy-meta-divider" />
-        <a-button type="link" class="strategy-help-link" @click="infoVisible = true">
-          <info-circle-outlined /> 了解MACD策略
+        <a-button type="text" size="small" @click="infoVisible = true">
+          <template #icon><info-circle-outlined /></template>
+          了解MACD策略
         </a-button>
       </div>
     </div>

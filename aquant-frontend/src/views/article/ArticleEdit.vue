@@ -3,7 +3,7 @@
     <a-card :loading="loading" :bordered="false">
       <!-- 顶部操作栏 -->
       <div class="header-actions">
-        <a-button type="link" @click="handleBack" class="back-button">
+        <a-button type="text" @click="handleBack" class="back-button">
           <template #icon><ArrowLeftOutlined /></template>
           返回
         </a-button>
@@ -212,8 +212,8 @@ onMounted(() => {
 }
 
 .back-button {
-  padding-left: 0;
   grid-column: 1;
+  justify-self: start;
 }
 
 .action-buttons {

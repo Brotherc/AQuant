@@ -1,7 +1,7 @@
 <template>
   <div class="stock-terminal-layout">
     <Teleport to="#page-header-extra-left" v-if="isMounted && isFromIndustryAnalysis">
-      <a-button type="text" class="analysis-return-button" @click="handleReturnToIndustryAnalysis">
+      <a-button type="text" @click="handleReturnToIndustryAnalysis">
         <template #icon><arrow-left-outlined /></template>
         返回行业涨幅分析
       </a-button>
@@ -21,9 +21,6 @@
           更新于 {{ lastRefreshTime }}
         </span>
         <a-button
-          type="text"
-          size="small"
-          class="global-refresh-btn"
           :loading="refreshLoading"
           @click="handleRefresh"
           title="刷新板块行情"
@@ -584,21 +581,6 @@ watch(() => route.query.industry, industry => {
   gap: 12px;
 }
 
-.analysis-return-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: 30px;
-  padding: 0 8px;
-  color: #475569;
-  font-size: 13px;
-}
-
-.analysis-return-button:hover {
-  color: #0f172a;
-  background: #f1f5f9;
-}
-
 .source-select {
   width: 118px;
 }
@@ -607,27 +589,6 @@ watch(() => route.query.industry, industry => {
   font-size: 12px;
   color: #64748b;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}
-
-.global-refresh-btn {
-  color: #475569;
-  font-size: 15px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 6px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  transition: all 0.2s ease;
-}
-
-.global-refresh-btn:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
-  color: #0f172a;
 }
 
 /* 左侧栏 */

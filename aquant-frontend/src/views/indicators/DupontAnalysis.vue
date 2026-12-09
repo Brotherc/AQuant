@@ -539,7 +539,6 @@
               block
               @click="showAddWatchlist"
               :disabled="!isLoggedIn"
-              class="add-watchlist-btn"
             >
               <template #icon><StarOutlined /></template>
               加入自选
@@ -1910,13 +1909,6 @@ onMounted(() => {
   padding: 14px 20px;
   border-top: 1px solid #f1f5f9;
   background: #ffffff;
-}
-
-.add-watchlist-btn {
-  height: 38px;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 13px;
 }
 
 /* 过渡动画 */

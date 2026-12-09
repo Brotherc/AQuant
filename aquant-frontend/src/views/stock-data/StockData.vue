@@ -7,9 +7,6 @@
           更新于 {{ lastRefreshTime }}
         </span>
         <a-button
-          type="text"
-          size="small"
-          class="global-refresh-btn"
           :loading="refreshLoading"
           @click="handleRefresh"
           title="刷新全市场行情"
@@ -110,9 +107,7 @@
         <div class="header-right">
           <!-- 加入自选按钮 -->
           <a-button
-            size="small"
-            class="watchlist-action-btn"
-            :class="{ 'in-watchlist': isInWatchlist }"
+            :type="isInWatchlist ? 'default' : 'primary'"
             @click="showAddWatchlist"
             :loading="addLoading"
           >
@@ -710,38 +705,6 @@ onMounted(() => {
   gap: 10px;
 }
 
-.watchlist-action-btn {
-  background: #18181b !important;
-  border: 1px solid #18181b !important;
-  color: #ffffff !important;
-  border-radius: 6px;
-  height: 30px;
-  font-size: 13px;
-  font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  transition: all 0.2s ease;
-}
-
-.watchlist-action-btn:hover {
-  background: #27272a !important;
-  border-color: #27272a !important;
-  color: #ffffff !important;
-}
-
-.watchlist-action-btn.in-watchlist {
-  background: #f1f5f9 !important;
-  border-color: #cbd5e1 !important;
-  color: #475569 !important;
-}
-
-.watchlist-action-btn.in-watchlist:hover {
-  background: #e2e8f0 !important;
-  border-color: #94a3b8 !important;
-  color: #1e293b !important;
-}
-
 .page-header-extra-actions {
   display: inline-flex;
   align-items: center;
@@ -752,27 +715,6 @@ onMounted(() => {
   font-size: 12px;
   color: #64748b;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}
-
-.global-refresh-btn {
-  color: #475569;
-  font-size: 15px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 6px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  transition: all 0.2s ease;
-}
-
-.global-refresh-btn:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
-  color: #0f172a;
 }
 
 /* 下部区域：图表 + 行情数据 */

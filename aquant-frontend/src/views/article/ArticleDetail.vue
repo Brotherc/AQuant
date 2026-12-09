@@ -2,7 +2,7 @@
   <div class="article-detail-container">
     <a-card :loading="loading" :bordered="false">
       <!-- 返回按钮 -->
-      <a-button type="link" @click="handleBack" class="back-button">
+      <a-button type="text" @click="handleBack" class="back-button">
         <template #icon><ArrowLeftOutlined /></template>
         返回列表
       </a-button>
@@ -203,7 +203,6 @@ onMounted(() => {
 
 .back-button {
   margin-bottom: 16px;
-  padding-left: 0;
 }
 
 .article-content {

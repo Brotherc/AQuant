@@ -176,7 +176,7 @@
               <a-button type="primary" @click="handleSearch" :loading="loading">
                 查询
               </a-button>
-              <a-button @click="resetSearch" class="reset-btn">
+              <a-button @click="resetSearch">
                 重置
               </a-button>
             </div>
@@ -563,7 +563,6 @@
               block
               @click="showAddWatchlist"
               :disabled="!isLoggedIn"
-              class="add-watchlist-btn"
             >
               <template #icon><StarOutlined /></template>
               加入自选
@@ -1254,10 +1253,6 @@ onMounted(() => {
   margin-left: auto;
 }
 
-.reset-btn {
-  color: #64748b;
-}
-
 .stock-cell {
   display: flex;
   flex-direction: column;
@@ -1894,16 +1889,6 @@ onMounted(() => {
   padding: 14px 20px;
   border-top: 1px solid #f1f5f9;
   background: #ffffff;
-}
-
-.add-watchlist-btn {
-  height: 38px;
-  font-weight: 500;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
 }
 
 /* 动画效果 */

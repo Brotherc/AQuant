@@ -159,7 +159,7 @@
               <a-button type="primary" @click="handleSearch" :loading="loading">
                 查询
               </a-button>
-              <a-button @click="resetSearch" class="reset-btn">
+              <a-button @click="resetSearch">
                 重置
               </a-button>
             </div>
@@ -837,10 +837,6 @@ onMounted(() => {
   align-items: center;
   gap: 8px;
   margin-left: auto;
-}
-
-.reset-btn {
-  color: #64748b;
 }
 
 /* 股票列 */

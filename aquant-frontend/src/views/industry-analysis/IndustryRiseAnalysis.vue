@@ -26,9 +26,6 @@
           @change="handleRankLimitChange"
         />
         <a-button
-          type="text"
-          size="small"
-          class="refresh-button"
           :loading="loading"
           title="刷新行业涨幅分析"
           @click="loadAnalysis"
@@ -386,18 +383,6 @@ onBeforeUnmount(() => {
 
 .source-notice {
   margin: 0 20px 12px;
-}
-
-.refresh-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  color: #475569;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
 }
 
 .analysis-surface {

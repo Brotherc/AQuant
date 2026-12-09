@@ -178,7 +178,7 @@
                 <a-button type="primary" @click="handleSearch" :loading="loading">
                   查询
                 </a-button>
-                <a-button @click="resetSearch" class="reset-btn">
+                <a-button @click="resetSearch">
                   重置
                 </a-button>
               </div>
@@ -540,10 +540,8 @@
           <!-- 抽屉底部固定操作区 -->
           <div class="detail-drawer__footer">
             <a-button
-              type="primary"
+              :type="isStockStarred(selectedStock.stockCode) ? 'default' : 'primary'"
               block
-              class="add-watchlist-btn"
-              :class="{ 'is-added': isStockStarred(selectedStock.stockCode) }"
               @click="toggleWatchlist(selectedStock)"
             >
               <template #icon>
@@ -1261,10 +1259,6 @@ onMounted(() => {
   margin-left: auto;
 }
 
-.reset-btn {
-  color: #64748b;
-}
-
 .stock-cell {
   display: flex;
   flex-direction: column;
@@ -1869,22 +1863,6 @@ onMounted(() => {
   border-top: 1px solid #f1f5f9;
   background: #ffffff;
   flex-shrink: 0;
-}
-
-.add-watchlist-btn {
-  height: 38px;
-  font-weight: 500;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-.add-watchlist-btn.is-added {
-  background: #f1f5f9;
-  color: #475569;
-  border-color: #e2e8f0;
 }
 
 /* 抽屉过渡动画 */

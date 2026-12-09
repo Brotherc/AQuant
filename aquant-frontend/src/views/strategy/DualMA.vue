@@ -28,8 +28,9 @@
 
         <span v-if="analysisMode === 'backtest' && backtestLastTime" class="strategy-meta-divider" />
 
-        <a-button type="link" class="strategy-help-link" @click="infoVisible = true">
-          <info-circle-outlined /> 了解双均线策略
+        <a-button type="text" size="small" @click="infoVisible = true">
+          <template #icon><info-circle-outlined /></template>
+          了解双均线策略
         </a-button>
       </div>
     </div>
@@ -547,19 +548,6 @@ onMounted(async () => {
   width: 1px;
   height: 14px;
   background-color: #cbd5e1;
-}
-
-.strategy-help-link {
-  font-size: 13px;
-  color: #64748b;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.strategy-help-link:hover {
-  color: #0f172a;
 }
 
 /* 主数据表格卡片 */

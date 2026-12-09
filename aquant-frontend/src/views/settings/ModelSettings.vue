@@ -47,7 +47,6 @@
                 v-if="providerTab === 'custom'"
                 type="primary"
                 size="small"
-                class="add-provider-btn"
                 @click="openCustomProviderModal()"
               >
                 <plus-outlined />
@@ -169,7 +168,7 @@
                   >
                     <a-button
                       type="primary"
-                      class="add-model-btn"
+                      size="small"
                       :loading="syncingModels"
                       :disabled="!selectedProvider.has_api_key"
                     >
@@ -894,25 +893,6 @@ onBeforeUnmount(() => {
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
 }
 
-.add-provider-btn {
-  height: 28px;
-  padding: 0 10px;
-  font-size: 12px;
-  border-radius: 6px;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: #0f172a;
-  border-color: #0f172a;
-  box-shadow: none !important;
-}
-
-.add-provider-btn:hover {
-  background: #1e293b !important;
-  border-color: #1e293b !important;
-  box-shadow: none !important;
-}
-
 .provider-list {
   flex: 1;
   min-height: 0;
@@ -1170,26 +1150,6 @@ onBeforeUnmount(() => {
 .add-model-dropdown-arrow {
   font-size: 10px;
   margin-left: 1px;
-}
-
-.add-model-btn {
-  flex-shrink: 0;
-  height: 28px;
-  padding: 0 10px;
-  font-size: 12px;
-  border-radius: 6px;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: #0f172a;
-  border-color: #0f172a;
-  box-shadow: none !important;
-}
-
-.add-model-btn:hover:not(:disabled) {
-  background: #1e293b !important;
-  border-color: #1e293b !important;
-  box-shadow: none !important;
 }
 
 .key-only-form-item {

@@ -1,7 +1,7 @@
 <template>
   <section class="industry-detail-page">
     <Teleport to="#page-header-extra-left" v-if="isMounted">
-      <a-button type="text" class="analysis-return-button" @click="handleReturnToIndustryAnalysis">
+      <a-button type="text" @click="handleReturnToIndustryAnalysis">
         <template #icon><arrow-left-outlined /></template>
         返回行业涨幅分析
       </a-button>
@@ -12,9 +12,6 @@
         <span class="source-badge">{{ source === 'EM' ? '东方财富' : '同花顺' }}</span>
         <span v-if="lastRefreshTime" class="refresh-time-text">更新于 {{ lastRefreshTime }}</span>
         <a-button
-          type="text"
-          size="small"
-          class="global-refresh-btn"
           :loading="refreshLoading"
           title="刷新板块行情"
           @click="handleRefresh"
@@ -480,21 +477,6 @@ watch(industryName, async () => {
   gap: 12px;
 }
 
-.analysis-return-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: 30px;
-  padding: 0 8px;
-  color: #475569;
-  font-size: 13px;
-}
-
-.analysis-return-button:hover {
-  color: #0f172a;
-  background: #f1f5f9;
-}
-
 .refresh-time-text {
   color: #64748b;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -511,19 +493,6 @@ watch(industryName, async () => {
 
 .detail-source-notice {
   margin-bottom: 12px;
-}
-
-.global-refresh-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  color: #475569;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .industry-detail-surface {

@@ -308,6 +308,21 @@
   color: #0f172a !important;
 }
 
+.ant-btn-text:not(.ant-btn-dangerous):not(:disabled) {
+  background: transparent;
+  color: #64748b;
+}
+
+.ant-btn-text:not(.ant-btn-dangerous):not(:disabled):hover {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+.ant-btn-text:not(.ant-btn-dangerous):not(:disabled):active {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
 /* ========================================
    Input 输入框组件 - Professional Style
    ======================================== */

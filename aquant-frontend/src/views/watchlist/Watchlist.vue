@@ -2588,13 +2588,6 @@ watch(() => groups.value.length, async () => {
   vertical-align: middle;
 }
 
-/* 按钮对齐 */
-:deep(.ant-list-item .ant-btn-link) {
-  height: auto;
-  line-height: 1;
-  padding: 4px 8px;
-}
-
 .grid-notification-fields {
   display: flex;
   align-items: center;
@@ -2621,13 +2614,6 @@ watch(() => groups.value.length, async () => {
 </style>
 
 <style>
-/* Popconfirm 取消/确定按钮文字垂直居中 */
-.ant-popconfirm-buttons .ant-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
 /* 详情弹窗防溢出与自适应布局 */
 .detail-modal {
   max-width: calc(100vw - 40px);
