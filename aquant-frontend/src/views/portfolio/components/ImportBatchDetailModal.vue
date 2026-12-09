@@ -1,6 +1,6 @@
 <template>
   <a-modal
-    :visible="visible"
+    :open="visible"
     :title="modalTitle"
     :footer="null"
     width="min(1240px, 92vw)"

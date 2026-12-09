@@ -461,7 +461,7 @@
     </div>
 
     <!-- 新增标的 Modal -->
-    <a-modal v-model:visible="addStockModalVisible" :title="currentAssetType === 'FUND' ? '添加自选基金' : '添加自选股票'" @ok="handleAddStock" :confirmLoading="addLoading">
+    <a-modal v-model:open="addStockModalVisible" :title="currentAssetType === 'FUND' ? '添加自选基金' : '添加自选股票'" centered destroy-on-close @ok="handleAddStock" :confirm-loading="addLoading">
       <a-form layout="vertical">
         <a-form-item :label="currentAssetType === 'FUND' ? '基金代码' : '股票代码'" required>
           <a-input
@@ -474,7 +474,7 @@
     </a-modal>
 
     <!-- 新增分组 Modal -->
-    <a-modal v-model:visible="groupModalVisible" title="新增自选分组" @ok="handleCreateGroup" :confirmLoading="createGroupLoading">
+    <a-modal v-model:open="groupModalVisible" title="新增自选分组" centered destroy-on-close @ok="handleCreateGroup" :confirm-loading="createGroupLoading">
       <a-form :model="groupForm" layout="vertical">
         <a-form-item label="分组名称" required>
           <a-input v-model:value="groupForm.name" placeholder="请输入分组名称" />
@@ -483,7 +483,7 @@
     </a-modal>
 
     <!-- 重命名分组 Modal -->
-    <a-modal v-model:visible="renameModalVisible" title="重命名分组" @ok="handleRenameGroup" :confirmLoading="renameLoading">
+    <a-modal v-model:open="renameModalVisible" title="重命名分组" centered destroy-on-close @ok="handleRenameGroup" :confirm-loading="renameLoading">
       <a-form :model="renameForm" layout="vertical">
         <a-form-item label="分组名称" required>
           <a-input v-model:value="renameForm.name" placeholder="请输入分组名称" />
@@ -493,11 +493,12 @@
 
     <!-- 编辑分组 Modal -->
     <a-modal
-      v-model:visible="manageGroupsModalVisible"
+      v-model:open="manageGroupsModalVisible"
       title="编辑分组"
       :footer="null"
       width="460px"
-      wrapClassName="manage-groups-modal"
+      centered
+      destroy-on-close
     >
       <div class="manage-groups-content">
         <div class="manage-groups-header-tip">
@@ -569,12 +570,12 @@
     </a-modal>
 
     <a-modal
-      v-model:visible="detailVisible"
+      v-model:open="detailVisible"
       :title="currentAssetType === 'FUND' ? '基金详情' : '股票详情'"
       :width="currentAssetType === 'FUND' ? '1400px' : '1400px'"
       :footer="null"
       centered
-      destroyOnClose
+      destroy-on-close
       class="detail-modal"
     >
       <FundDetailView v-if="selectedStock && currentAssetType === 'FUND'" :stock="selectedStock" />
@@ -582,7 +583,7 @@
     </a-modal>
 
     <!-- 修改分组 Modal -->
-    <a-modal v-model:visible="moveGroupModalVisible" title="修改分组" @ok="handleExecuteMoveGroup" :confirmLoading="moveGroupLoading">
+    <a-modal v-model:open="moveGroupModalVisible" title="修改分组" centered destroy-on-close @ok="handleExecuteMoveGroup" :confirm-loading="moveGroupLoading">
       <div style="margin-bottom: 20px;">
         <div style="margin-bottom: 8px; color: #8c8c8c;">将股票从当前分组移动到：</div>
         <a-select v-model:value="targetGroupId" placeholder="请选择目标分组" style="width: 100%" size="large">
@@ -596,11 +597,12 @@
 
     <!-- 通知设置 Modal -->
     <a-modal
-      v-model:visible="notiModalVisible"
+      v-model:open="notiModalVisible"
       :title="`${currentNotiAssetType === 'FUND' ? '基金通知设置' : '股票通知设置'} - ${currentStockName}(${currentStockCode})`"
       width="1200px"
+      centered
       :footer="null"
-      destroyOnClose
+      destroy-on-close
     >
       <div v-if="notiLoading" style="text-align: center; padding: 20px;">
         <a-spin />
@@ -1890,10 +1892,6 @@ watch(() => groups.value.length, async () => {
 }
 
 /* 编辑分组弹窗 */
-:global(.manage-groups-modal .ant-modal-body) {
-  padding: 16px 24px;
-}
-
 .manage-groups-header-tip {
   font-size: 13px;
   color: #64748b;
@@ -2734,16 +2732,12 @@ watch(() => groups.value.length, async () => {
 }
 
 .detail-modal .ant-modal-header {
-  padding-bottom: 12px;
-  margin-bottom: 0;
-  border-bottom: 1px solid #f0f0f0;
   flex-shrink: 0;
 }
 
 .detail-modal .ant-modal-body {
   overflow-y: auto;
   max-height: calc(100vh - 100px);
-  padding: 20px 24px 24px 24px;
 }
 
 /* 顶部资产类型切换 (股票自选 / 基金自选) 分段药丸样式 - 统一对齐大盘全景 */

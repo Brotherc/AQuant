@@ -624,7 +624,7 @@ textarea.ant-input {
 }
 
 /* ========================================
-   Modal 模态框组件 - Apple Style
+   Modal 模态框组件 - 保留毛玻璃遮罩与标题底部分割线，其余使用 AntD 原生样式
    ======================================== */
 
 .ant-modal-mask {
@@ -633,85 +633,10 @@ textarea.ant-input {
   -webkit-backdrop-filter: blur(6px);
 }
 
-.ant-modal-content {
-  background: var(--color-bg-secondary) !important;
-  border: 1px solid var(--color-border) !important;
-  box-shadow: var(--shadow-xl) !important;
-  border-radius: var(--radius-xl) !important;
-}
-
 .ant-modal-header {
-  background: transparent !important;
-  border-bottom: 1px solid var(--color-divider) !important;
-  padding: 20px 24px;
-}
-
-.ant-modal-title {
-  color: var(--color-text-primary) !important;
-  font-weight: var(--font-weight-semibold);
-  font-size: var(--font-size-xl);
-}
-
-.ant-modal-body {
-  color: var(--color-text-primary) !important;
-  padding: 24px;
-}
-
-.ant-modal-footer {
-  border-top: 1px solid var(--color-divider) !important;
-  padding: 16px 24px;
-  background: transparent !important;
-}
-
-.ant-modal-close {
-  color: var(--color-text-secondary) !important;
-}
-
-.ant-modal-close:hover {
-  color: var(--color-text-primary) !important;
-  background: var(--color-bg-surface) !important;
-}
-
-/* Modal.confirm 确认对话框样式 */
-.ant-modal-confirm .ant-modal-body {
-  padding: 24px !important;
-}
-
-.ant-modal-confirm-title {
-  color: var(--color-text-primary) !important;
-  font-weight: var(--font-weight-semibold) !important;
-  font-size: var(--font-size-lg) !important;
-}
-
-.ant-modal-confirm-content {
-  color: var(--color-text-secondary) !important;
-  font-size: var(--font-size-base) !important;
-  margin-top: 8px !important;
-}
-
-.ant-modal-confirm-btns {
-  margin-top: 24px !important;
-}
-
-.ant-modal-confirm-btns .ant-btn {
-  margin-left: 12px !important;
-}
-
-/* 确认对话框的警告图标 */
-.ant-modal-confirm-warning .anticon {
-  color: #F59E0B !important;
-}
-
-.ant-modal-confirm-error .anticon {
-  color: var(--color-error) !important;
-}
-
-.ant-modal-confirm-info .anticon {
-  color: var(--color-accent) !important;
-}
-
-.ant-modal-confirm-success .anticon {
-  color: var(--color-success) !important;
+  margin: 0 -24px 16px -24px !important;
+  padding: 0 24px 12px 24px !important;
+  border-bottom: 1px solid #f0f0f0 !important;
 }
 
 /* ========================================

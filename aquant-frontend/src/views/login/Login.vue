@@ -81,7 +81,8 @@
       :confirm-loading="resetLoading"
       @ok="handleResetPassword"
       @cancel="handleResetModalCancel"
-      destroyOnClose
+      centered
+      destroy-on-close
     >
       <a-form layout="vertical">
         <a-form-item label="邮箱" required>
@@ -533,30 +534,6 @@ onBeforeUnmount(() => {
 
 :deep(.ant-input-suffix) {
   color: var(--color-text-secondary);
-}
-
-/* Modal 浅色样式 */
-:deep(.ant-modal-content) {
-  background: rgba(248, 251, 254, 0.98);
-  border: 1px solid rgba(110, 132, 158, 0.14);
-  box-shadow: 0 20px 42px rgba(33, 60, 92, 0.14);
-}
-
-:deep(.ant-modal-header) {
-  background: transparent;
-  border-bottom: 1px solid rgba(110, 132, 158, 0.12);
-}
-
-:deep(.ant-modal-title) {
-  color: var(--color-text-primary);
-}
-
-:deep(.ant-modal-close) {
-  color: var(--color-text-secondary);
-}
-
-:deep(.ant-modal-close:hover) {
-  color: var(--color-text-primary);
 }
 
 :deep(.ant-form-item-label > label) {

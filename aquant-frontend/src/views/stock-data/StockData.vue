@@ -189,11 +189,12 @@
 
     <!-- 加入自选模态框 -->
     <a-modal
-      v-model:visible="watchlistVisible"
+      v-model:open="watchlistVisible"
       title="加入自选分组"
       @ok="handleConfirmAdd"
-      :confirmLoading="addLoading"
-      :destroyOnClose="true"
+      :confirm-loading="addLoading"
+      destroy-on-close
+      centered
       width="420px"
     >
       <div style="margin-bottom: 14px; font-size: 14px; color: #1e293b;">

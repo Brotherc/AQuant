@@ -214,12 +214,12 @@
     </div>
 
     <a-modal
-      v-model:visible="stockDetailVisible"
+      v-model:open="stockDetailVisible"
       title="股票详情"
       width="1400px"
       :footer="null"
       centered
-      destroyOnClose
+      destroy-on-close
       class="stock-detail-modal"
     >
       <StockDetailView v-if="selectedStock" :stock="selectedStock" />

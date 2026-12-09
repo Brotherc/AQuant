@@ -59,18 +59,22 @@ description: AQuant 前端样式与交互统一规范，覆盖表格、操作列
 
 ## 3. 弹窗与交互规范
 
-### 3.1 明细查看弹窗
+### 3.1 弹窗基础外观与通用属性（强制统一）
+- **样式原则**：除 `src/styles/antd-apple.css` 中保留的 `.ant-modal-mask` 毛玻璃遮罩与 `.ant-modal-header` 标题底部分割线外，全站 `<a-modal>` 与确认框默认使用 Ant Design Vue 原生样式，禁止在全局或页面 `<style>` 中自定义 `.ant-modal-content`、`.ant-modal-header`、`.ant-modal-title`、`.ant-modal-body`、`.ant-modal-footer`、`.ant-modal-close` 等外观（仅允许在必要时控制 `width`、`max-height`、`overflow-y`、`flex` 等尺寸/滚动布局）。
+- **通用属性与文案**：所有 `<a-modal>` 统一使用 `v-model:open`（或 `:open`）、`centered`、`destroy-on-close` 与 `:confirm-loading`（避免再混用 `visible`、`destroyOnClose`、`confirmLoading`）；确认/取消按钮默认使用 AntD 中文语言包提供的「确定 / 取消」，非特殊语义场景不再单独写 `ok-text` / `cancel-text`。
+
+### 3.2 明细查看弹窗
 参考 `aquant-frontend/src/views/portfolio/components/ImportBatchDetailModal.vue`：
 - 启用 `centered`、`destroy-on-close`、`:footer="null"`（纯查看场景）。
 - 宽度使用响应式：`width="min(1240px, 92vw)"`。
 - 高度自适应内容且限制上限：`:body-style="{ maxHeight: '85vh', overflowY: 'auto' }"`。
 - 仅在必要时展示标题与错误提示条，避免堆砌冗余摘要卡片。
 
-### 3.2 导入引导交互
+### 3.3 导入引导交互
 参考 `aquant-frontend/src/views/portfolio/components/ImportUploadSection.vue`：
 - 当系统已直接支持某券商的原始导出文件（如 `CMS`、`EM`/`EASTMONEY`）时，隐藏「下载模板」按钮并引导用户直接上传原始文件，减少手动整理出错率。
 
-### 3.3 浮层与菜单定位
+### 3.4 浮层与菜单定位
 - 顶部导航二级菜单及类似弹出层，必须跟随触发容器正常定位或随滚动收起，禁止使用脱离锚点的 `position: fixed` 导致页面滚动时浮层定在原地。
 
 ## 4. 交付自检清单
@@ -78,5 +82,6 @@ description: AQuant 前端样式与交互统一规范，覆盖表格、操作列
 1. 表格是否已设置正确的 `size`（主表 `middle` / 子表 `small`）且未多余加 `bordered`？
 2. 表格操作列是否统一使用 `<a-space :size="8">` + `<a-button size="small" class="table-op-btn">`（危险操作加 `danger`）？
 3. 分页是否复用了 `@/utils/table` 中的 `createTablePagination` / `buildTablePagination`？
-4. 是否清理了组件内重复的 `.table-op-btn`、`.table-text-link`、`.ant-table-thead` 样式？
-5. 是否已运行 `npm --prefix aquant-frontend run build` 且通过 `vue-tsc -b && vite build`？
+4. 是否清理了组件内重复的 `.table-op-btn`、`.table-text-link`、`.ant-table-thead` 样式及自定义的 `.ant-modal-*` 外观覆写？
+5. 所有 `<a-modal>` 是否已配置 `centered` 与 `destroy-on-close`？
+6. 是否已运行 `npm --prefix aquant-frontend run build` 且通过 `vue-tsc -b && vite build`？

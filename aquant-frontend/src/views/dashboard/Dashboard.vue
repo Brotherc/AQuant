@@ -394,11 +394,12 @@
 
     <!-- 核心大盘指数行情 K线图 Modal 弹窗 -->
     <a-modal
-      v-model:visible="indexModalVisible"
+      v-model:open="indexModalVisible"
       :title="selectedIndexCard ? `【${selectedIndexCard.name} (${selectedIndexCard.code})】行情K线图` : '大盘指数K线图'"
       width="1280px"
       :footer="null"
-      destroyOnClose
+      centered
+      destroy-on-close
     >
       <div style="min-height: 500px;" v-if="selectedIndexCard">
         <StockIndexHistoryChart

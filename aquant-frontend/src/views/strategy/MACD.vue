@@ -188,11 +188,11 @@
     </a-drawer>
 
     <a-modal
-      v-model:visible="backtestDetailVisible"
+      v-model:open="backtestDetailVisible"
       :title="`${currentStockName} (${currentStockCode}) MACD回测详情`"
       width="calc(100vw - 64px)"
-      :style="{ top: '2vh', paddingBottom: 0 }"
-      :body-style="{ height: 'calc(88vh - 55px)', maxHeight: 'calc(88vh - 55px)', overflow: 'hidden', padding: '16px 20px' }"
+      centered
+      :body-style="{ height: 'calc(88vh - 55px)', maxHeight: 'calc(88vh - 55px)', overflow: 'hidden' }"
       :footer="null"
       destroy-on-close
     >

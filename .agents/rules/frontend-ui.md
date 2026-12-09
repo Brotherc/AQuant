@@ -14,7 +14,8 @@ globs: aquant-frontend/**
    - **表头样式**：复用 `src/styles/antd-apple.css` 中的全局 `.ant-table-thead` 样式，禁止在 `<style scoped>` 中重复覆写表头背景与字体。
 
 2. **弹窗与浮层规范**
-   - 明细查看或复杂数据弹窗统一配置 `centered`、`destroy-on-close`，宽度使用响应式写法（如 `width="min(1240px, 92vw)"`），高度通过 `:body-style="{ maxHeight: '85vh', overflowY: 'auto' }"` 自适应内容且不溢出视口。
+   - **外观与交互基准**：所有 `<a-modal>` 除全局保留 `.ant-modal-mask` 毛玻璃遮罩与 `.ant-modal-header` 标题底部分割线（`antd-apple.css`）外，统一使用 Ant Design Vue 原生默认外观（圆角、内边距、按钮区、关闭图标均不自定义覆写），并统一使用 `v-model:open` / `:open`、`centered`、`destroy-on-close` 与 `:confirm-loading`；确认/取消按钮默认使用中文语言包「确定 / 取消」，非特殊业务语义不再单独覆写 `ok-text` / `cancel-text`。
+   - 明细查看或复杂数据弹窗宽度使用响应式写法（如 `width="min(1240px, 92vw)"`），高度通过 `:body-style="{ maxHeight: '85vh', overflowY: 'auto' }"` 自适应内容且不溢出视口。
    - 顶部菜单及下拉浮层禁止使用脱离触发锚点的 `position: fixed` 定死坐标，避免页面滚动时浮层悬浮在原地。
 
 3. **构建校验**

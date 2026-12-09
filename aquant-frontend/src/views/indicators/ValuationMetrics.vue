@@ -577,10 +577,12 @@
 
     <!-- 加入自选模态框 -->
     <a-modal
-      v-model:visible="watchlistVisible"
+      v-model:open="watchlistVisible"
       title="加入自选"
+      centered
+      destroy-on-close
       @ok="handleConfirmAdd"
-      :confirmLoading="addLoading"
+      :confirm-loading="addLoading"
     >
       <a-form layout="vertical">
         <a-form-item label="选择分组">

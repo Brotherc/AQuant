@@ -1,10 +1,11 @@
 <template>
   <a-modal
-    :visible="visible"
+    :open="visible"
     title="投资组合管理"
     :footer="null"
-    width="840px"
+    width="min(1000px, 92vw)"
     centered
+    destroy-on-close
     wrap-class-name="portfolio-manage-modal-wrap"
     @cancel="emit('update:visible', false)"
   >
@@ -86,14 +87,12 @@
 
   <!-- 新建 / 编辑组合弹窗 -->
   <a-modal
-    :visible="portfolioFormVisible"
+    :open="portfolioFormVisible"
     :title="editingPortfolio ? '编辑投资组合' : '新建投资组合'"
     :confirm-loading="portfolioSubmitting"
     width="460px"
     centered
-    wrap-class-name="mgmt-form-modal-wrap"
-    ok-text="确认"
-    cancel-text="取消"
+    destroy-on-close
     @ok="handleSavePortfolio"
     @cancel="portfolioFormVisible = false"
   >

@@ -126,11 +126,12 @@
 
     <!-- 修改邮箱 Modal -->
     <a-modal
-      v-model:visible="emailModalVisible"
+      v-model:open="emailModalVisible"
       title="修改邮箱"
+      centered
       @ok="handleUpdateEmail"
-      :confirmLoading="emailLoading"
-      destroyOnClose
+      :confirm-loading="emailLoading"
+      destroy-on-close
     >
       <a-form layout="vertical">
         <a-form-item label="新邮箱地址" required>
@@ -141,11 +142,12 @@
 
     <!-- 东财 Cookie Modal -->
     <a-modal
-      v-model:visible="cookieModalVisible"
+      v-model:open="cookieModalVisible"
       title="东财会话 Cookie"
+      centered
       @ok="handleUpdateCookie"
-      :confirmLoading="cookieSaving"
-      destroyOnClose
+      :confirm-loading="cookieSaving"
+      destroy-on-close
     >
       <a-alert
         v-if="cookieConfigured !== null"
@@ -174,11 +176,12 @@
 
     <!-- 交易 Cookie（jywg 网页交易会话）Modal -->
     <a-modal
-      v-model:visible="jywgModalVisible"
+      v-model:open="jywgModalVisible"
       title="交易 Cookie（东财证券网页交易）"
+      centered
       @ok="handleUpdateJywgCookie"
-      :confirmLoading="jywgSaving"
-      destroyOnClose
+      :confirm-loading="jywgSaving"
+      destroy-on-close
       @cancel="stopJywgCountdown"
       @after-close="stopJywgCountdown"
     >
@@ -996,30 +999,13 @@ onUnmounted(() => {
 .model-settings-modal .ant-modal-content {
   max-height: 90vh;
   overflow: hidden;
-  border-radius: 16px;
-  box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.18), 0 1px 3px rgba(0, 0, 0, 0.05);
-  border: 1px solid #e2e8f0;
   display: flex;
   flex-direction: column;
-}
-
-.model-settings-modal .ant-modal-header {
-  margin-bottom: 0;
-  padding: 18px 24px;
-  background: #ffffff;
-  border-bottom: 1px solid #f1f5f9;
-}
-
-.model-settings-modal .ant-modal-title {
-  font-size: 16px;
-  font-weight: 700;
-  color: #0f172a;
 }
 
 .model-settings-modal .ant-modal-body {
   max-height: calc(90vh - 65px);
   overflow-y: auto;
-  padding: 0;
   scrollbar-width: thin;
 }
 </style>

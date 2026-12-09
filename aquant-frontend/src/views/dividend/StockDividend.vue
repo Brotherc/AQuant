@@ -319,8 +319,10 @@
     <a-modal
       v-model:open="watchlistModalVisible"
       title="加入自选"
+      centered
+      destroy-on-close
       @ok="handleConfirmAddWatchlist"
-      :confirmLoading="watchlistAddLoading"
+      :confirm-loading="watchlistAddLoading"
     >
       <a-form layout="vertical">
         <a-form-item label="选择分组">

@@ -67,14 +67,12 @@
 
     <!-- 券商账户弹窗 -->
     <a-modal
-      :visible="accountModalVisible"
+      :open="accountModalVisible"
       :title="editingAccount ? '编辑券商账户' : '添加券商账户'"
       :confirm-loading="accountSubmitting"
       width="460px"
       centered
-      wrap-class-name="mgmt-form-modal-wrap"
-      ok-text="确认"
-      cancel-text="取消"
+      destroy-on-close
       @ok="handleSaveAccount"
       @cancel="accountModalVisible = false"
     >
@@ -138,14 +136,12 @@
 
     <!-- 调整现金余额弹窗 -->
     <a-modal
-      :visible="cashModalVisible"
+      :open="cashModalVisible"
       :title="`调整资金${cashTargetAccount ? ' · ' + (cashTargetAccount.brokerName || cashTargetAccount.accountName) : ''}`"
       :confirm-loading="cashSubmitting"
       width="420px"
       centered
-      wrap-class-name="mgmt-form-modal-wrap"
-      ok-text="保存"
-      cancel-text="取消"
+      destroy-on-close
       @ok="handleSaveCash"
       @cancel="cashModalVisible = false"
     >
@@ -516,10 +512,6 @@ const handleSaveCash = async () => {
   font-size: 12px;
 }
 
-:global(.mgmt-form-modal-wrap .ant-modal-footer) {
-  border-top: none !important;
-  padding: 10px 24px 20px 24px !important;
-}
 .sync-mode-hint {
   margin: 4px 0 0;
   font-size: 12px;

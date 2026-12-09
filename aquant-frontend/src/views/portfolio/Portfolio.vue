@@ -186,7 +186,7 @@
 
     <!-- 数据导入弹窗 -->
     <a-modal
-      v-model:visible="importModalVisible"
+      v-model:open="importModalVisible"
       title="导入交易数据"
       :footer="null"
       width="560px"

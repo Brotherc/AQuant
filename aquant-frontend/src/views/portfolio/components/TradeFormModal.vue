@@ -1,14 +1,12 @@
 <template>
   <a-modal
-    :visible="visible"
+    :open="visible"
     :title="modalTitle"
     :confirm-loading="submitting"
     width="620px"
     centered
-    wrap-class-name="trade-form-modal-wrap"
-    :body-style="{ maxHeight: 'calc(85vh - 110px)', overflowY: 'auto', padding: '16px 24px' }"
-    ok-text="确认提交"
-    cancel-text="取消"
+    destroy-on-close
+    :body-style="{ maxHeight: 'calc(85vh - 110px)', overflowY: 'auto' }"
     @ok="handleSubmit"
     @cancel="handleCancel"
   >
@@ -382,8 +380,4 @@ const handleSubmit = async () => {
   padding: 8px 0 0 0 !important;
 }
 
-:global(.trade-form-modal-wrap .ant-modal-footer) {
-  border-top: none !important;
-  padding: 10px 24px 20px 24px !important;
-}
 </style>

@@ -277,10 +277,8 @@
       :title="providerModalTitle"
       :confirm-loading="providerSaving"
       :width="isKeyOnlyModal ? '420px' : '500px'"
-      ok-text="保存"
-      cancel-text="取消"
       centered
-      class="custom-form-modal"
+      destroy-on-close
       @ok="saveProvider"
     >
       <a-form ref="providerFormRef" :model="providerForm" :rules="providerRules" layout="vertical" class="modern-form">
@@ -320,10 +318,8 @@
       :title="editingModel ? '编辑模型' : '添加模型'"
       :confirm-loading="modelSaving"
       width="440px"
-      ok-text="保存"
-      cancel-text="取消"
       centered
-      class="custom-form-modal"
+      destroy-on-close
       @ok="saveModel"
     >
       <a-form ref="modelFormRef" :model="modelForm" :rules="modelRules" layout="vertical" class="modern-form">
@@ -812,10 +808,6 @@ onBeforeUnmount(() => {
   background: #ffffff;
   overflow: hidden;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
-}
-
-.model-settings-page.is-embedded {
-  padding: 16px;
 }
 
 .model-settings-page.is-embedded .settings-workspace {
