@@ -552,7 +552,7 @@
                 <StarFilled v-if="isStockStarred(selectedStock.stockCode)" />
                 <StarOutlined v-else />
               </template>
-              {{ isStockStarred(selectedStock.stockCode) ? '已在自选股中' : '加入自选股' }}
+              {{ isStockStarred(selectedStock.stockCode) ? '已在自选' : '加入自选' }}
             </a-button>
           </div>
         </div>
@@ -561,15 +561,15 @@
     <!-- 加入自选模态框 -->
     <a-modal
       v-model:open="watchlistModalVisible"
-      title="选择自选分组"
+      title="加入自选"
       centered
       destroy-on-close
       @ok="handleConfirmAddWatchlist"
       :confirm-loading="watchlistAddLoading"
     >
       <a-form layout="vertical">
-        <a-form-item label="自选分组">
-          <a-select v-model:value="targetGroupId" placeholder="请选择分组">
+        <a-form-item label="选择分组">
+          <a-select v-model:value="targetGroupId" placeholder="请选择自选分组">
             <a-select-option v-for="g in watchlistGroups" :key="g.id" :value="g.id">
               {{ g.name }}
             </a-select-option>
