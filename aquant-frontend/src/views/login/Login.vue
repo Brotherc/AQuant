@@ -540,24 +540,6 @@ onBeforeUnmount(() => {
   color: var(--color-text-primary);
 }
 
-:deep(.ant-btn-default) {
-  background: rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(110, 132, 158, 0.16);
-  color: var(--color-text-primary);
-}
-
-:deep(.ant-btn-default:hover) {
-  background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.24);
-  color: var(--color-accent);
-}
-
-:deep(.ant-btn-default:disabled) {
-  background: rgba(255, 255, 255, 0.5);
-  border-color: rgba(110, 132, 158, 0.08);
-  color: var(--color-text-disabled);
-}
-
 @media (max-width: 768px) {
   .login-container {
     flex-direction: column;

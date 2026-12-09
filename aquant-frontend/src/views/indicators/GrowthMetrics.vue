@@ -273,9 +273,7 @@
               <span class="stock-title__code">{{ selectedStock.stockCode }}</span>
               <span class="meta-tag">{{ selectedStock.industry || '未归类' }}</span>
             </div>
-            <button class="detail-drawer__close-btn" @click="selectedStock = null" title="关闭详情">
-              <CloseOutlined />
-            </button>
+            <CloseOutlined class="detail-drawer__close-btn" @click="selectedStock = null" title="关闭详情" />
           </div>
 
           <div class="detail-drawer__body">
@@ -1442,14 +1440,12 @@ onMounted(() => {
 }
 
 .detail-drawer__close-btn {
-  background: transparent;
-  border: none;
   font-size: 15px;
   color: #94a3b8;
   cursor: pointer;
   padding: 4px;
   border-radius: 6px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   transition: all 0.15s ease;

@@ -10,10 +10,10 @@
   >
     <div class="portfolio-manage-header">
       <span class="manage-sub-title">创建和管理您的投资组合，一个组合可以关联多个券商账户。</span>
-      <button class="btn-black-create" @click="openPortfolioFormModal()">
-        <span class="plus-icon">+</span>
-        <span>新建组合</span>
-      </button>
+      <a-button type="primary" @click="openPortfolioFormModal()">
+        <template #icon><PlusOutlined /></template>
+        新建组合
+      </a-button>
     </div>
 
     <a-table
@@ -136,6 +136,7 @@
 
 <script lang="ts" setup>
 import { ref, reactive } from 'vue';
+import { PlusOutlined } from '@ant-design/icons-vue';
 import { message } from 'ant-design-vue';
 import type { FormInstance, TableColumnType } from 'ant-design-vue';
 import type {
@@ -313,31 +314,6 @@ const handleDeletePortfolio = async (portfolioId: number) => {
 .manage-sub-title {
   font-size: 12px;
   color: #64748b;
-}
-
-.btn-black-create {
-  background: #0f172a;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  padding: 5px 14px;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  transition: background 0.15s;
-  flex-shrink: 0;
-}
-
-.btn-black-create:hover {
-  background: #1e293b;
-}
-
-.plus-icon {
-  font-size: 14px;
-  font-weight: bold;
 }
 
 .portfolio-name-row {

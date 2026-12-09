@@ -286,93 +286,26 @@
 }
 
 /* ========================================
-   Button 按钮组件 - Professional Style
+   Button 按钮组件 - 采用 AntD 原生尺寸与交互结构，颜色对齐系统 Slate 色系
+   （表格内操作列按钮样式见下方 .ant-table .ant-btn.table-op-btn）
    ======================================== */
 
-.ant-btn {
-  border-radius: var(--radius-md) !important;
-  font-weight: var(--font-weight-medium);
-  font-size: var(--font-size-sm);
-  transition: all var(--transition-base) var(--transition-timing);
-  height: 32px;
-  padding: 0 16px;
-  line-height: 30px;
+.ant-btn-default:not(.ant-btn-dangerous):not(:disabled) {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: #0f172a;
 }
 
-/* Default Button */
-.ant-btn-default {
-  background: var(--color-bg-elevated) !important;
-  border-color: rgba(0, 0, 0, 0.45) !important;
-  color: var(--color-text-primary) !important;
+.ant-btn-default:not(.ant-btn-dangerous):not(:disabled):hover {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
 }
 
-.ant-btn-default:hover {
-  background: #f5f5f5 !important;
-  border-color: var(--color-text-primary) !important;
-  color: var(--color-text-primary) !important;
-}
-
-/* Primary Button - Calm Financial Blue */
-.ant-btn-primary {
-  background: var(--color-accent) !important;
-  border-color: var(--color-accent) !important;
-  color: var(--color-text-inverse) !important;
-  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.16);
-  font-weight: var(--font-weight-semibold);
-}
-
-.ant-btn-primary:hover {
-  background: var(--color-accent-hover) !important;
-  border-color: var(--color-accent-hover) !important;
-  color: var(--color-text-inverse) !important;
-  box-shadow: 0 14px 24px rgba(0, 0, 0, 0.2);
-}
-
-.ant-btn-primary:active {
-  background: var(--color-accent) !important;
-  border-color: var(--color-accent) !important;
-  color: var(--color-text-inverse) !important;
-}
-
-/* Ghost Primary Button - 主色细边框 + 白底 + 主色文字（柔和版） */
-.ant-btn-primary.ant-btn-background-ghost {
-  background: #ffffff !important;
-  border-color: rgba(0, 0, 0, 0.45) !important;
-  color: var(--color-accent) !important;
-  font-weight: var(--font-weight-medium);
-  box-shadow: none;
-}
-
-.ant-btn-primary.ant-btn-background-ghost:hover {
-  background: rgba(0, 0, 0, 0.04) !important;
-  border-color: var(--color-text-primary) !important;
-  color: var(--color-text-primary) !important;
-  box-shadow: none;
-}
-
-.ant-btn-primary.ant-btn-background-ghost:active {
-  background: rgba(0, 0, 0, 0.1) !important;
-  border-color: var(--color-accent) !important;
-  color: var(--color-accent) !important;
-}
-
-/* Text Button */
-.ant-btn-text {
-  color: var(--color-text-secondary) !important;
-}
-
-.ant-btn-text:hover {
-  color: var(--color-accent) !important;
-  background: var(--color-accent-light) !important;
-}
-
-/* Link Button */
-.ant-btn-link {
-  color: var(--color-accent) !important;
-}
-
-.ant-btn-link:hover {
-  color: var(--color-accent-hover) !important;
+.ant-btn-default:not(.ant-btn-dangerous):not(:disabled):active {
+  background: #f1f5f9 !important;
+  border-color: #94a3b8 !important;
+  color: #0f172a !important;
 }
 
 /* ========================================

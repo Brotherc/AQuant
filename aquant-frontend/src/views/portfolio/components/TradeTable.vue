@@ -62,10 +62,10 @@
         </a-input>
 
         <!-- 记一笔交易 黑色主按钮 -->
-        <button class="btn-create-trade" @click="$emit('openTradeModal')">
-          <span class="plus-icon">+</span>
-          <span>记一笔交易</span>
-        </button>
+        <a-button type="primary" @click="$emit('openTradeModal')">
+          <template #icon><PlusOutlined /></template>
+          记一笔交易
+        </a-button>
       </div>
     </div>
 
@@ -187,7 +187,7 @@
 
 <script lang="ts" setup>
 import { ref, reactive, computed } from 'vue';
-import { SearchOutlined } from '@ant-design/icons-vue';
+import { SearchOutlined, PlusOutlined } from '@ant-design/icons-vue';
 import type { TableColumnType } from 'ant-design-vue';
 import { message } from 'ant-design-vue';
 import type {
@@ -484,30 +484,6 @@ const formatSource = (source?: string): string => {
     flex: 1 1 260px;
     width: auto;
   }
-}
-
-.btn-create-trade {
-  background: #0f172a;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  padding: 5px 14px;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  transition: background 0.15s;
-}
-
-.btn-create-trade:hover {
-  background: #1e293b;
-}
-
-.plus-icon {
-  font-size: 14px;
-  font-weight: bold;
 }
 
 .trade-time-text {

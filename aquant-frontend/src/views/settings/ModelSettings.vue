@@ -86,9 +86,7 @@
                           placement="bottomRight"
                           @open-change="handleProviderMenuOpenChange(provider.id, $event)"
                         >
-                          <button type="button" class="more-btn" aria-label="更多操作">
-                            <more-outlined />
-                          </button>
+                          <more-outlined class="more-btn" aria-label="更多操作" />
                           <template #overlay>
                             <a-menu class="custom-dropdown-menu">
                               <a-menu-item
@@ -1031,14 +1029,14 @@ onBeforeUnmount(() => {
 }
 
 .more-btn {
-  background: transparent;
-  border: 0;
   color: #64748b;
   cursor: pointer;
-  padding: 3px;
+  padding: 4px;
   border-radius: 4px;
-  display: grid;
-  place-items: center;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .more-btn:hover {

@@ -2,10 +2,10 @@
   <div class="import-batch-card">
     <div class="card-header">
       <div class="card-title">最近导入批次</div>
-      <button type="button" class="btn-black-import" @click="$emit('openImport')">
-        <span class="plus-icon">+</span>
-        <span>导入交易数据</span>
-      </button>
+      <a-button type="primary" @click="$emit('openImport')">
+        <template #icon><PlusOutlined /></template>
+        导入交易数据
+      </a-button>
     </div>
 
     <a-table
@@ -93,6 +93,7 @@
 
 <script lang="ts" setup>
 import { computed } from 'vue';
+import { PlusOutlined } from '@ant-design/icons-vue';
 import { message } from 'ant-design-vue';
 import type { TableColumnType } from 'ant-design-vue';
 import type { PortfolioImportBatchVO, BrokerAccountVO } from '@/types/portfolio';
@@ -168,32 +169,6 @@ const handleReverse = async (batchIdOrNo: number | string) => {
   font-size: 15px;
   font-weight: 600;
   color: #0f172a;
-}
-
-.btn-black-import {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 14px;
-  border-radius: 6px;
-  border: none;
-  background: #0f172a;
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.15s ease;
-}
-
-.btn-black-import:hover {
-  background: #1e293b;
-}
-
-.plus-icon {
-  font-size: 15px;
-  line-height: 1;
 }
 
 .batch-num-text {

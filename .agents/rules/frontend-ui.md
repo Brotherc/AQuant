@@ -18,5 +18,8 @@ globs: aquant-frontend/**
    - 明细查看或复杂数据弹窗宽度使用响应式写法（如 `width="min(1240px, 92vw)"`），高度通过 `:body-style="{ maxHeight: '85vh', overflowY: 'auto' }"` 自适应内容且不溢出视口。
    - 顶部菜单及下拉浮层禁止使用脱离触发锚点的 `position: fixed` 定死坐标，避免页面滚动时浮层悬浮在原地。
 
-3. **构建校验**
+3. **普通按钮规范**
+   - 表格之外的主操作、次操作、文字/链接按钮统一使用 `<a-button>`（主操作加 `type="primary"`），外观与交互沿用 AntD 原生默认风格，颜色由 `App.vue` 主题 Token（`colorPrimary: '#000000'`）自动派生；禁止再手写黑底原生 `<button>`（如 `.btn-black-create`）或在全局/局部覆写 `.ant-btn-primary` / `.ant-btn-default`。
+
+4. **构建校验**
    - 每次修改前端代码后，必须运行 `npm --prefix aquant-frontend run build`（`vue-tsc -b && vite build`）确认无类型或构建错误。

@@ -3,10 +3,10 @@
     <!-- 券商账户管理卡片 -->
     <div class="mgmt-card account-mgmt-card">
       <div class="mgmt-header">
-        <button class="btn-black-create" @click="openAccountModal()">
-          <span class="plus-icon">+</span>
-          <span>添加券商账户</span>
-        </button>
+        <a-button type="primary" @click="openAccountModal()">
+          <template #icon><PlusOutlined /></template>
+          添加券商账户
+        </a-button>
       </div>
 
       <a-table
@@ -163,6 +163,7 @@
 
 <script lang="ts" setup>
 import { ref, reactive, computed, onMounted } from 'vue';
+import { PlusOutlined } from '@ant-design/icons-vue';
 import { message } from 'ant-design-vue';
 import type { FormInstance, TableColumnType } from 'ant-design-vue';
 import type {
@@ -446,30 +447,6 @@ const handleSaveCash = async () => {
   justify-content: flex-end;
   align-items: center;
   margin-bottom: 14px;
-}
-
-.btn-black-create {
-  background: #0f172a;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  padding: 5px 14px;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  transition: background 0.15s;
-}
-
-.btn-black-create:hover {
-  background: #1e293b;
-}
-
-.plus-icon {
-  font-size: 14px;
-  font-weight: bold;
 }
 
 .portfolio-name-row {

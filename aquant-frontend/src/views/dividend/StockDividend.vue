@@ -253,9 +253,7 @@
               {{ selectedStock.dividendLevel || '数据不足' }}
             </span>
           </div>
-          <button class="detail-drawer__close-btn" @click="selectedStock = null" title="关闭详情">
-            <CloseOutlined />
-          </button>
+          <CloseOutlined class="detail-drawer__close-btn" @click="selectedStock = null" title="关闭详情" />
         </div>
 
         <!-- 抽屉滚动主体 -->
@@ -308,9 +306,9 @@
 
         <!-- 底部固定吸底操作按钮 -->
         <div class="detail-drawer__footer">
-          <button class="view-complete-btn" @click="handleCompleteAnalysis">
+          <a-button type="primary" block @click="handleCompleteAnalysis">
             查看完整分析
-          </button>
+          </a-button>
         </div>
       </div>
     </transition>
@@ -976,14 +974,12 @@ onMounted(() => {
 }
 
 .detail-drawer__close-btn {
-  background: transparent;
-  border: none;
   font-size: 15px;
   color: #94a3b8;
   cursor: pointer;
   padding: 4px;
   border-radius: 6px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   transition: all 0.15s ease;
@@ -1088,26 +1084,6 @@ onMounted(() => {
   padding: 12px 18px;
   border-top: 1px solid #f1f5f9;
   background: #ffffff;
-}
-
-.view-complete-btn {
-  width: 100%;
-  height: 38px;
-  border: none;
-  border-radius: 8px;
-  background: #0f172a;
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.15s ease;
-}
-
-.view-complete-btn:hover {
-  background: #1e293b;
 }
 
 /* 抽屉过渡动效 */

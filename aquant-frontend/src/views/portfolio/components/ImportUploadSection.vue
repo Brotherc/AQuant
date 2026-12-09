@@ -69,24 +69,27 @@
       <div class="drop-text-sub">支持 CSV、XLS、XLSX 格式，单文件不超过 5 MB，最多 5000 条记录</div>
 
       <div class="dropzone-actions">
-        <button class="btn-import-file" @click.stop="triggerUpload">
-          <svg viewBox="0 0 1024 1024" width="14" height="14" fill="currentColor">
-            <path d="M544 128H288c-35.3 0-64 28.7-64 64v640c0 35.3 28.7 64 64 64h448c35.3 0 64-28.7 64-64V384L544 128zm192 704H288V192h224v224h224v416z" />
-            <path d="M512 704l-96-96h64V480h64v128h64z" />
-          </svg>
-          <span>导入交易文件</span>
-        </button>
+        <a-button type="primary" @click.stop="triggerUpload">
+          <template #icon>
+            <svg viewBox="0 0 1024 1024" width="14" height="14" fill="currentColor">
+              <path d="M544 128H288c-35.3 0-64 28.7-64 64v640c0 35.3 28.7 64 64 64h448c35.3 0 64-28.7 64-64V384L544 128zm192 704H288V192h224v224h224v416z" />
+              <path d="M512 704l-96-96h64V480h64v128h64z" />
+            </svg>
+          </template>
+          导入交易文件
+        </a-button>
 
-        <button
+        <a-button
           v-if="!supportsBrokerOriginalFile"
-          class="btn-download-tpl"
           @click.stop="$emit('downloadTemplate')"
         >
-          <svg viewBox="0 0 1024 1024" width="14" height="14" fill="currentColor">
-            <path d="M505.7 661a8 8 0 0 0 12.6 0l112-141.7c4.1-5.2.4-12.9-6.3-12.9h-74.1V168c0-4.4-3.6-8-8-8h-60c-4.4 0-8 3.6-8 8v338.3H400c-6.7 0-10.4 7.7-6.3 12.9l112 141.8zM878 626h-60c-4.4 0-8 3.6-8 8v154H214V634c0-4.4-3.6-8-8-8h-60c-4.4 0-8 3.6-8 8v198c0 17.7 14.3 32 32 32h684c17.7 0 32-14.3 32-32V634c0-4.4-3.6-8-8-8z" />
-          </svg>
-          <span>下载模板</span>
-        </button>
+          <template #icon>
+            <svg viewBox="0 0 1024 1024" width="14" height="14" fill="currentColor">
+              <path d="M505.7 661a8 8 0 0 0 12.6 0l112-141.7c4.1-5.2.4-12.9-6.3-12.9h-74.1V168c0-4.4-3.6-8-8-8h-60c-4.4 0-8 3.6-8 8v338.3H400c-6.7 0-10.4 7.7-6.3 12.9l112 141.8zM878 626h-60c-4.4 0-8 3.6-8 8v154H214V634c0-4.4-3.6-8-8-8h-60c-4.4 0-8 3.6-8 8v198c0 17.7 14.3 32 32 32h684c17.7 0 32-14.3 32-32V634c0-4.4-3.6-8-8-8z" />
+            </svg>
+          </template>
+          下载模板
+        </a-button>
       </div>
     </div>
 
@@ -348,45 +351,6 @@ const handleFileChange = (e: Event) => {
   align-items: center;
   justify-content: center;
   gap: 12px;
-}
-
-.btn-import-file {
-  background: #0f172a;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  padding: 6px 18px;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: background 0.15s;
-}
-
-.btn-import-file:hover {
-  background: #1e293b;
-}
-
-.btn-download-tpl {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  color: #0f172a;
-  border-radius: 6px;
-  padding: 6px 18px;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: all 0.15s;
-}
-
-.btn-download-tpl:hover {
-  background: #f8fafc;
-  border-color: #cbd5e1;
 }
 
 .bottom-hint-row {

@@ -96,10 +96,10 @@
 
     <div class="banner-action-side">
       <a-dropdown v-if="isTradeCta" :trigger="['click']" placement="bottomRight">
-        <button class="banner-cta-btn" type="button">
+        <a-button type="primary" block>
           <span>{{ dynamicCtaText }}</span>
           <down-outlined class="btn-arrow" />
-        </button>
+        </a-button>
         <template #overlay>
           <a-menu class="step-action-menu">
             <a-menu-item key="cta-import" @click="$emit('importClick')">
@@ -117,15 +117,15 @@
         </template>
       </a-dropdown>
 
-      <button v-else class="banner-cta-btn" type="button" @click="$emit('ctaClick')">
+      <a-button v-else type="primary" block @click="$emit('ctaClick')">
         <span>{{ dynamicCtaText }}</span>
-        <svg viewBox="0 0 1024 1024" width="14" height="14" class="btn-arrow">
+        <svg viewBox="0 0 1024 1024" width="14" height="14" class="btn-arrow" style="vertical-align: -0.125em;">
           <path
             d="M869 487.8L491.2 159.9c-9.9-8.6-25-1.6-25 11.6v88.2c0 7 3.2 13.6 8.7 17.9L709.7 480H164c-13.3 0-24 10.7-24 24v48c0 13.3 10.7 24 24 24h545.7L474.9 746.4c-5.5 4.3-8.7 10.9-8.7 17.9v88.2c0 13.1 15.1 20.2 25 11.6l377.8-327.9c10.4-8.9 10.4-25.5 0-34.4z"
             fill="currentColor"
           />
         </svg>
-      </button>
+      </a-button>
       <div class="banner-sub-text">{{ dynamicCtaSubText }}</div>
     </div>
   </div>
@@ -321,30 +321,8 @@ const steps = computed(() => [
   min-width: 170px;
 }
 
-.banner-cta-btn {
-  background: #0f172a;
-  color: #ffffff;
-  border: none;
-  border-radius: 8px;
-  padding: 8px 24px;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: all 0.2s ease;
-  width: 100%;
-  justify-content: center;
-}
-
-.banner-cta-btn:hover {
-  background: #1e293b;
-  transform: translateY(-1px);
-}
-
 .btn-arrow {
-  margin-left: 2px;
+  margin-left: 6px;
 }
 
 .banner-sub-text {

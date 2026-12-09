@@ -3,7 +3,7 @@
     <a-card :bordered="false">
       <!-- 标题和操作栏 -->
       <div class="header-section" :class="{ 'justify-end': !isMyArticles }">
-        <a-button v-if="isMyArticles" @click="handleCreate">
+        <a-button v-if="isMyArticles" type="primary" @click="handleCreate">
           <template #icon><PlusOutlined /></template>
           创建文章
         </a-button>

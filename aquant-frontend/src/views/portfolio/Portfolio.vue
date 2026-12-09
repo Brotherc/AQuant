@@ -75,17 +75,15 @@
         </div>
 
         <div v-if="activeTabKey === 'overview' || activeTabKey === 'trades'" class="filter-select-group">
-          <button
-            type="button"
-            class="sync-position-btn"
-            :class="{ 'is-loading': brokerSyncing }"
-            :disabled="!canSyncSelectedAccount || brokerSyncing"
+          <a-button
+            :loading="brokerSyncing"
+            :disabled="!canSyncSelectedAccount"
             :title="syncButtonTitle"
             @click="() => handleBrokerSync()"
           >
-            <sync-outlined :spin="brokerSyncing" class="sync-btn-icon" />
-            <span>{{ brokerSyncing ? '同步中...' : '同步持仓' }}</span>
-          </button>
+            <template #icon><sync-outlined /></template>
+            {{ brokerSyncing ? '同步中...' : '同步持仓' }}
+          </a-button>
         </div>
       </div>
     </div>
@@ -795,52 +793,6 @@ const handleBrokerSyncStarted = () => {
 
 .account-select {
   min-width: 170px;
-}
-
-.sync-position-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 14px;
-  border-radius: 6px;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #0f172a;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.2s ease;
-}
-
-.sync-position-btn:hover:not(:disabled) {
-  background: #f8fafc;
-  border-color: #94a3b8;
-  color: #0f172a;
-}
-
-.sync-position-btn:active:not(:disabled) {
-  background: #f1f5f9;
-}
-
-.sync-position-btn:disabled {
-  background: #f8fafc;
-  border-color: #e2e8f0;
-  color: #94a3b8;
-  cursor: not-allowed;
-}
-
-.sync-position-btn.is-loading {
-  color: #334155;
-  border-color: #cbd5e1;
-  cursor: wait;
-}
-
-.sync-btn-icon {
-  font-size: 13px;
 }
 
 .tab-content-container {

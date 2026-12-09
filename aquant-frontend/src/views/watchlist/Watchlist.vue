@@ -92,9 +92,9 @@
           </div>
           <!-- 右侧三个点下拉菜单：新增分组、编辑分组 -->
           <a-dropdown :trigger="['click']" placement="bottomRight">
-            <div class="toolbar-more-btn" title="分组操作">
-              <ellipsis-outlined style="font-size: 18px;" />
-            </div>
+            <a-button title="分组操作">
+              <template #icon><ellipsis-outlined /></template>
+            </a-button>
             <template #overlay>
               <a-menu>
                 <a-menu-item @click="showAddGroupModal">
@@ -1798,26 +1798,6 @@ watch(() => groups.value.length, async () => {
 .global-filter-search {
   width: 240px;
   max-width: 24vw;
-}
-
-.toolbar-more-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  border: 1px solid var(--color-border);
-  background: #ffffff;
-  color: #64748b;
-  cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.toolbar-more-btn:hover {
-  color: #0f172a;
-  background: #f8fafc;
-  border-color: #cbd5e1;
 }
 
 /* 编辑分组弹窗 */

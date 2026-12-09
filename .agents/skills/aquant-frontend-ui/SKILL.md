@@ -77,7 +77,11 @@ description: AQuant 前端样式与交互统一规范，覆盖表格、操作列
 ### 3.4 浮层与菜单定位
 - 顶部导航二级菜单及类似弹出层，必须跟随触发容器正常定位或随滚动收起，禁止使用脱离锚点的 `position: fixed` 导致页面滚动时浮层定在原地。
 
-## 4. 交付自检清单
+## 4. 普通按钮与操作栏规范（表格外）
+- **样式原则**：表格之外的普通 `<a-button>`（`primary` / `default` / `text` / `link` / `danger`）沿用 Ant Design Vue 原生尺寸、圆角与布局结构，仅对齐系统配色：主按钮通过 `src/App.vue` 的 `colorPrimary: '#000000'` 派生，默认按钮（非危险态）在 `antd-apple.css` 中统一为浅灰边框（`#e2e8f0` / `#0f172a`）与悬停态（`#f8fafc` 底 / `#cbd5e1` 边），不在页面中局部覆写 `.ant-btn-*`。
+- **组件使用**：新增、查询、导入、提交等主操作统一使用 `<a-button type="primary">`（配合 `#icon` 插槽），重置/下载模板等次操作使用默认 `<a-button>`，禁止再手写 `.btn-black-*`、`.btn-create-*` 等原生 `<button>` 替代。
+
+## 5. 交付自检清单
 
 1. 表格是否已设置正确的 `size`（主表 `middle` / 子表 `small`）且未多余加 `bordered`？
 2. 表格操作列是否统一使用 `<a-space :size="8">` + `<a-button size="small" class="table-op-btn">`（危险操作加 `danger`）？
