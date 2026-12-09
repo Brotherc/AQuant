@@ -6,7 +6,6 @@
     width="min(1000px, 92vw)"
     centered
     destroy-on-close
-    wrap-class-name="portfolio-manage-modal-wrap"
     @cancel="emit('update:visible', false)"
   >
     <div class="portfolio-manage-header">
