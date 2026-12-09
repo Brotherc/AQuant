@@ -36,38 +36,18 @@
           </div>
 
           <!-- 各分组 -->
-          <template v-for="group in visibleGroups" :key="group.id">
-            <a-dropdown :trigger="['contextmenu']">
-              <div
-                class="group-tab-item"
-                :class="{ active: activeGroupId === group.id }"
-                :title="group.name"
-                @click="selectGroup(group.id)"
-              >
-                <span class="tab-label">{{ group.name }}</span>
-                <span class="tab-count">{{ group.count ?? (groupStocks[group.id]?.length || 0) }}</span>
-                <span class="tab-underline" v-if="activeGroupId === group.id"></span>
-              </div>
-              <template #overlay>
-                <a-menu>
-                  <a-menu-item @click="openRenameGroupModal(group)">
-                    <edit-outlined style="margin-right: 6px;" /> 重命名
-                  </a-menu-item>
-                  <a-menu-divider />
-                  <a-menu-item :disabled="isFirstGroup(group.id)" @click="handleMoveGroup(group.id, 'UP')">
-                    <arrow-up-outlined style="margin-right: 6px;" /> 上移
-                  </a-menu-item>
-                  <a-menu-item :disabled="isLastGroup(group.id)" @click="handleMoveGroup(group.id, 'DOWN')">
-                    <arrow-down-outlined style="margin-right: 6px;" /> 下移
-                  </a-menu-item>
-                  <a-menu-divider />
-                  <a-menu-item danger @click="onDeleteGroup(group.id)">
-                    <delete-outlined style="margin-right: 6px;" /> 删除
-                  </a-menu-item>
-                </a-menu>
-              </template>
-            </a-dropdown>
-          </template>
+          <div
+            v-for="group in visibleGroups"
+            :key="group.id"
+            class="group-tab-item"
+            :class="{ active: activeGroupId === group.id }"
+            :title="group.name"
+            @click="selectGroup(group.id)"
+          >
+            <span class="tab-label">{{ group.name }}</span>
+            <span class="tab-count">{{ group.count ?? (groupStocks[group.id]?.length || 0) }}</span>
+            <span class="tab-underline" v-if="activeGroupId === group.id"></span>
+          </div>
 
           <!-- 更多下拉 (若超出) -->
           <a-dropdown
@@ -482,15 +462,6 @@
       </a-form>
     </a-modal>
 
-    <!-- 重命名分组 Modal -->
-    <a-modal v-model:open="renameModalVisible" title="重命名分组" centered destroy-on-close @ok="handleRenameGroup" :confirm-loading="renameLoading">
-      <a-form :model="renameForm" layout="vertical">
-        <a-form-item label="分组名称" required>
-          <a-input v-model:value="renameForm.name" placeholder="请输入分组名称" />
-        </a-form-item>
-      </a-form>
-    </a-modal>
-
     <!-- 编辑分组 Modal -->
     <a-modal
       v-model:open="manageGroupsModalVisible"
@@ -837,45 +808,6 @@ const openStockDetail = (stock: WatchlistStockVO) => {
   detailVisible.value = true;
 };
 
-// 重命名分组 Modal
-const renameModalVisible = ref(false);
-const renameLoading = ref(false);
-const renamingGroupId = ref<number>();
-const renameForm = reactive({ name: '' });
-
-const openRenameGroupModal = (group: WatchlistGroupVO) => {
-  renamingGroupId.value = group.id;
-  renameForm.name = group.name;
-  renameModalVisible.value = true;
-};
-
-const handleRenameGroup = async () => {
-  if (!renamingGroupId.value) return;
-  const newName = renameForm.name.trim();
-  if (!newName) {
-    message.warning('请输入分组名称');
-    return;
-  }
-  const target = groups.value.find(g => g.id === renamingGroupId.value);
-  if (target && target.name === newName) {
-    renameModalVisible.value = false;
-    return;
-  }
-  renameLoading.value = true;
-  try {
-    const res = await updateWatchlistGroup({ id: renamingGroupId.value, name: newName });
-    if (res.data.success) {
-      message.success('修改成功');
-      if (target) target.name = newName;
-      renameModalVisible.value = false;
-    }
-  } catch (error) {
-    console.error('Failed to update group name:', error);
-  } finally {
-    renameLoading.value = false;
-  }
-};
-
 // 编辑/管理分组 Modal
 const manageGroupsModalVisible = ref(false);
 const editingGroupId = ref<number | null>(null);
@@ -1198,9 +1130,6 @@ const selectGroup = (groupId: number) => {
 };
 
 /* === 分组上移/下移 === */
-const isFirstGroup = (groupId: number) => groups.value.length > 0 && groups.value[0]?.id === groupId;
-const isLastGroup = (groupId: number) => groups.value.length > 0 && groups.value[groups.value.length - 1]?.id === groupId;
-
 const handleMoveGroup = async (groupId: number, action: 'UP' | 'DOWN') => {
   try {
     const res = await moveWatchlistGroup({ id: groupId, action });
