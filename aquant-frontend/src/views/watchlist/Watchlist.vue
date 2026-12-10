@@ -2,22 +2,15 @@
   <div class="watchlist-container">
     <!-- 穿透/传送资产类型 (股票 / 基金) 切换页签至顶部面包屑左侧 -->
     <Teleport to="#page-header-extra-left" v-if="isMounted">
-      <div class="card-segmented-pill">
-        <button
-          class="pill-btn"
-          :class="{ 'is-active': currentAssetType === 'STOCK' }"
-          @click="setAssetType('STOCK')"
-        >
-          股票自选
-        </button>
-        <button
-          class="pill-btn"
-          :class="{ 'is-active': currentAssetType === 'FUND' }"
-          @click="setAssetType('FUND')"
-        >
-          基金自选
-        </button>
-      </div>
+      <a-segmented
+        :value="currentAssetType"
+        size="small"
+        :options="[
+          { label: '股票自选', value: 'STOCK' },
+          { label: '基金自选', value: 'FUND' },
+        ]"
+        @change="(val: string | number) => setAssetType(val as 'STOCK' | 'FUND')"
+      />
     </Teleport>
 
     <!-- 顶部分组导航与全局过滤 -->
@@ -2560,46 +2553,4 @@ watch(() => groups.value.length, async () => {
   max-height: calc(100vh - 100px);
 }
 
-/* 顶部资产类型切换 (股票自选 / 基金自选) 分段药丸样式 - 统一对齐大盘全景 */
-#page-header-extra-left .card-segmented-pill,
-#page-header-extra .card-segmented-pill,
-.card-segmented-pill {
-  display: inline-flex;
-  align-items: center;
-  background: #f1f5f9;
-  border-radius: 8px;
-  padding: 2px;
-  border: 1px solid #e2e8f0;
-}
-
-#page-header-extra-left .pill-btn,
-#page-header-extra .pill-btn,
-.pill-btn {
-  border: none;
-  background: transparent;
-  padding: 4px 14px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 500;
-  color: #64748b;
-  cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  line-height: 1.4;
-  outline: none;
-}
-
-#page-header-extra-left .pill-btn:hover,
-#page-header-extra .pill-btn:hover,
-.pill-btn:hover {
-  color: #0f172a;
-}
-
-#page-header-extra-left .pill-btn.is-active,
-#page-header-extra .pill-btn.is-active,
-.pill-btn.is-active {
-  background: #ffffff !important;
-  color: #0f172a !important;
-  font-weight: 700;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
-}
 </style>

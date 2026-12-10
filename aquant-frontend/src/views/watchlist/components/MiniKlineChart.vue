@@ -1,13 +1,18 @@
 <template>
   <div class="mini-kline-wrapper">
     <div class="kline-header">
-      <a-radio-group v-model:value="frequency" size="small" class="freq-selector">
-        <a-radio-button value="1d">日</a-radio-button>
-        <a-radio-button value="1w">周</a-radio-button>
-        <a-radio-button value="1M">月</a-radio-button>
-        <a-radio-button value="1Q">季</a-radio-button>
-        <a-radio-button value="1Y">年</a-radio-button>
-      </a-radio-group>
+      <a-segmented
+        v-model:value="frequency"
+        size="small"
+        class="freq-selector"
+        :options="[
+          { label: '日', value: '1d' },
+          { label: '周', value: '1w' },
+          { label: '月', value: '1M' },
+          { label: '季', value: '1Q' },
+          { label: '年', value: '1Y' },
+        ]"
+      />
     </div>
     <div class="mini-kline-container" ref="chartContainer"></div>
   </div>
@@ -274,43 +279,8 @@ onUnmounted(() => {
 }
 
 .freq-selector {
-  display: inline-flex;
-  align-items: center;
-  background: #f1f5f9;
-  border-radius: 6px;
-  padding: 2px;
-  border: 1px solid #edf2f7;
   transform: scale(0.8);
   transform-origin: right top;
-}
-
-.freq-selector :deep(.ant-radio-button-wrapper) {
-  border: none !important;
-  background: transparent !important;
-  color: #64748b !important;
-  box-shadow: none !important;
-  border-radius: 4px !important;
-  padding: 0 6px !important;
-  height: 20px !important;
-  line-height: 20px !important;
-  font-size: 12px !important;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.freq-selector :deep(.ant-radio-button-wrapper::before) {
-  display: none !important;
-}
-
-.freq-selector :deep(.ant-radio-button-wrapper:hover) {
-  color: #0f172a !important;
-}
-
-.freq-selector :deep(.ant-radio-button-wrapper-checked) {
-  background: #ffffff !important;
-  color: #0f172a !important;
-  font-weight: 700 !important;
-  border: none !important;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08) !important;
 }
 
 .mini-kline-container {

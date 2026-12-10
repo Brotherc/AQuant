@@ -66,18 +66,11 @@
 
       <!-- 快捷胶囊标签（卡片外独立通栏） -->
       <div class="quick-tabs-bar">
-        <div class="quick-tabs">
-          <button
-            v-for="tab in quickTabs"
-            :key="tab.key"
-            class="quick-tab-btn"
-            :class="{ active: currentTab === tab.key }"
-            :title="tab.description"
-            @click="handleTabChange(tab.key)"
-          >
-            {{ tab.label }}
-          </button>
-        </div>
+        <a-segmented
+          :value="currentTab"
+          :options="quickTabs.map((t) => ({ label: t.label, value: t.key, title: t.description }))"
+          @change="(val: string | number) => handleTabChange(String(val))"
+        />
       </div>
 
       <!-- 主数据表格卡片（整合搜索与过滤工具栏） -->
@@ -360,40 +353,16 @@
 
               <!-- 下一行：周期Tab与图例 -->
               <div class="compare-controls-row">
-                <div class="year-mini-tabs">
-                  <button
-                    class="year-mini-tab"
-                    :class="{ 'is-active': compareYearIndex === 1 }"
-                    @click="compareYearIndex = 1"
-                    title="去年"
-                  >
-                    {{ snapshotYears.last1 }}
-                  </button>
-                  <button
-                    class="year-mini-tab"
-                    :class="{ 'is-active': compareYearIndex === 2 }"
-                    @click="compareYearIndex = 2"
-                    title="前年"
-                  >
-                    {{ snapshotYears.last2 }}
-                  </button>
-                  <button
-                    class="year-mini-tab"
-                    :class="{ 'is-active': compareYearIndex === 3 }"
-                    @click="compareYearIndex = 3"
-                    title="前2年"
-                  >
-                    {{ snapshotYears.last3 }}
-                  </button>
-                  <button
-                    class="year-mini-tab"
-                    :class="{ 'is-active': compareYearIndex === 0 }"
-                    @click="compareYearIndex = 0"
-                    title="近三年平均"
-                  >
-                    3年均值
-                  </button>
-                </div>
+                <a-segmented
+                  v-model:value="compareYearIndex"
+                  size="small"
+                  :options="[
+                    { label: String(snapshotYears.last1), value: 1 },
+                    { label: String(snapshotYears.last2), value: 2 },
+                    { label: String(snapshotYears.last3), value: 3 },
+                    { label: '3年均值', value: 0 },
+                  ]"
+                />
 
                 <div class="drawer-section__legend">
                   <span class="legend-item">
@@ -1191,36 +1160,6 @@ onMounted(() => {
   align-items: center;
 }
 
-.quick-tabs {
-  display: flex;
-  gap: 8px;
-  background: #f1f5f9;
-  padding: 4px;
-  border-radius: 10px;
-}
-
-.quick-tab-btn {
-  border: none;
-  background: transparent;
-  padding: 6px 16px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  color: #64748b;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.quick-tab-btn:hover {
-  color: #0f172a;
-}
-
-.quick-tab-btn.active {
-  background: #0f172a;
-  color: #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
 /* ==========================================================================
    3. 主表格卡片（包含内嵌工具栏）
    ========================================================================== */
@@ -1689,38 +1628,6 @@ onMounted(() => {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-}
-
-.year-mini-tabs {
-  display: flex;
-  align-items: center;
-  background: #f1f5f9;
-  border-radius: 6px;
-  padding: 2px;
-  gap: 2px;
-}
-
-.year-mini-tab {
-  padding: 2px 7px;
-  border-radius: 4px;
-  border: none;
-  background: transparent;
-  font-size: 11px;
-  font-weight: 600;
-  color: #64748b;
-  cursor: pointer;
-  line-height: 1.2;
-  transition: all 0.15s ease;
-}
-
-.year-mini-tab:hover {
-  color: #0f172a;
-}
-
-.year-mini-tab.is-active {
-  background: #0f172a;
-  color: #ffffff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .drawer-section__legend {

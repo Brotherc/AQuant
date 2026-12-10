@@ -121,16 +121,20 @@
         <div class="chart-controls">
           <div class="chart-controls-left">
             <span class="section-title">技术走势</span>
-            <a-radio-group v-model:value="frequency" size="small" class="detail-freq-selector">
-              <a-radio-button value="minute">分时</a-radio-button>
-              <a-radio-button value="5d">五日</a-radio-button>
-              <a-radio-button value="1m">1分</a-radio-button>
-              <a-radio-button value="1d">日线</a-radio-button>
-              <a-radio-button value="1w">周线</a-radio-button>
-              <a-radio-button value="1M">月线</a-radio-button>
-              <a-radio-button value="1Q">季线</a-radio-button>
-              <a-radio-button value="1Y">年线</a-radio-button>
-            </a-radio-group>
+            <a-segmented
+              v-model:value="frequency"
+              size="small"
+              :options="[
+                { label: '分时', value: 'minute' },
+                { label: '五日', value: '5d' },
+                { label: '1分', value: '1m' },
+                { label: '日线', value: '1d' },
+                { label: '周线', value: '1w' },
+                { label: '月线', value: '1M' },
+                { label: '季线', value: '1Q' },
+                { label: '年线', value: '1Y' },
+              ]"
+            />
           </div>
           <div class="chart-toolbar-right">
             <div v-if="isDailyMode || isMinuteMode || isCandleMode" class="indicator-switches">
@@ -2638,44 +2642,6 @@ onUnmounted(() => {
   gap: 6px;
   min-width: 0;
   margin-left: auto;
-}
-
-.detail-freq-selector {
-  display: inline-flex;
-  align-items: center;
-  background: #f1f5f9;
-  border-radius: 6px;
-  padding: 2px;
-  border: 1px solid #edf2f7;
-}
-
-.detail-freq-selector :deep(.ant-radio-button-wrapper) {
-  border: none !important;
-  background: transparent !important;
-  color: #64748b !important;
-  box-shadow: none !important;
-  border-radius: 4px !important;
-  padding: 0 10px !important;
-  height: 24px !important;
-  line-height: 24px !important;
-  font-size: 12px !important;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.detail-freq-selector :deep(.ant-radio-button-wrapper::before) {
-  display: none !important;
-}
-
-.detail-freq-selector :deep(.ant-radio-button-wrapper:hover) {
-  color: #0f172a !important;
-}
-
-.detail-freq-selector :deep(.ant-radio-button-wrapper-checked) {
-  background: #ffffff !important;
-  color: #0f172a !important;
-  font-weight: 700 !important;
-  border: none !important;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08) !important;
 }
 
 .indicator-switches {

@@ -24,5 +24,9 @@ globs: aquant-frontend/**
 4. **表单与输入控件规范**
    - `<a-input>`、`<a-input-number>`、`<a-select>`、`<a-date-picker>` / `<a-range-picker>` 沿用 AntD 原生 `small` / `middle` / `large` 尺寸体系，颜色与悬停/聚焦态由 `antd-apple.css` 全局统一对齐系统 Slate 色系（常态 `#ffffff` 底 / `#e2e8f0` 边，悬停 `#f8fafc` 底 / `#cbd5e1` 边，聚焦 `#94a3b8` 边）；禁止在全局锁死高度或在页面 `<style>` 中局部覆写 `.ant-input` / `.ant-select` / `.ant-input-number` / `.ant-picker` 外观。
 
-5. **构建校验**
+5. **卡片与分段切换规范**
+   - `<a-card>` 复用 `antd-apple.css` 全局轻量扁平 Slate 样式（`#ffffff` 背景、`1px solid #e2e8f0` 边框、`10px` 圆角、极轻阴影），禁止在页面内重复覆写 `.ant-card`。
+   - 视图模式切换、图表时间/周期切换、分组分类切换等分段切换场景统一使用 AntD 原生 `<a-segmented>`（紧凑区域配 `size="small"`），禁止再手写 `.card-segmented-pill`、`.strategy-mode-tabs` 或用 `<a-radio-group>` 局部魔改胶囊样式。
+
+6. **构建校验**
    - 每次修改前端代码后，必须运行 `npm --prefix aquant-frontend run build`（`vue-tsc -b && vite build`）确认无类型或构建错误。

@@ -3,22 +3,14 @@
     <!-- 顶部独立模式切换与操作栏 -->
     <div class="strategy-mode-bar">
       <div class="strategy-mode-bar__left">
-        <div class="strategy-mode-tabs">
-          <button
-            class="strategy-mode-tab-btn"
-            :class="{ active: analysisMode === 'signal' }"
-            @click="setAnalysisMode('signal')"
-          >
-            实时信号
-          </button>
-          <button
-            class="strategy-mode-tab-btn"
-            :class="{ active: analysisMode === 'backtest' }"
-            @click="setAnalysisMode('backtest')"
-          >
-            历史回测
-          </button>
-        </div>
+        <a-segmented
+          :value="analysisMode"
+          :options="[
+            { label: '实时信号', value: 'signal' },
+            { label: '历史回测', value: 'backtest' },
+          ]"
+          @change="(val: string | number) => setAnalysisMode(val as 'signal' | 'backtest')"
+        />
       </div>
 
       <div class="strategy-mode-bar__right">
@@ -499,36 +491,6 @@ onMounted(async () => {
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
-}
-
-.strategy-mode-tabs {
-  display: flex;
-  gap: 6px;
-  background: #f1f5f9;
-  padding: 4px;
-  border-radius: 10px;
-}
-
-.strategy-mode-tab-btn {
-  border: none;
-  background: transparent;
-  padding: 5px 16px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  color: #64748b;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.strategy-mode-tab-btn:hover {
-  color: #0f172a;
-}
-
-.strategy-mode-tab-btn.active {
-  background: #0f172a;
-  color: #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .refresh-time-text {

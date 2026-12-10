@@ -85,7 +85,11 @@ description: AQuant 前端样式与交互统一规范，覆盖表格、操作列
 - **尺寸与结构**：`<a-input>`、`<a-input-number>`、`<a-select>`、`<a-date-picker>` / `<a-range-picker>` 沿用 Ant Design Vue 原生尺寸（`small` / 默认 `middle` / `large`）、内边距与前缀/后缀间距，不在全局或页面中强行锁死 `height: 32px !important`。
 - **配色统一**：`src/styles/antd-apple.css` 统一对齐输入框/数字框/选择器/日期选择器的常态（`#ffffff` 底 / `#e2e8f0` 边）、悬停态（`#f8fafc` 底 / `#cbd5e1` 边）及聚焦态（`#94a3b8` 边 + 柔和聚焦环），下拉菜单保持 `#f8fafc` 悬停与 `#f1f5f9` 选中。禁止在页面组件中局部重写 `.ant-input*`、`.ant-select*`、`.ant-input-number*` 或 `.ant-picker*` 外观。
 
-## 6. 交付自检清单
+## 6. 卡片容器与分段切换规范
+- **卡片容器（`<a-card>`）**：全局 `src/styles/antd-apple.css` 已将 `.ant-card` 统一为轻量扁平 Slate 风格（白底、`1px solid #e2e8f0` 边框、`10px` 圆角、轻微阴影，`hoverable` 时加深阴影与边框 `#cbd5e1`）。
+- **分段切换（`<a-segmented>`）**：所有视图切换、图表周期切换（如日K/周K/1月/1年）、模式切换（实时信号/历史回测）及分类切换，统一使用 Ant Design Vue 原生 `<a-segmented>`（图表/顶栏等紧凑区域使用 `size="small"`），全局 `antd-apple.css` 已统一配置为柔和圆角（外框 `8px` / 滑块 `6px`）与 Slate 配色（`#f1f5f9` 底槽 + `#ffffff` 滑块 + `#0f172a` 选中文字），禁止再手写 `.card-segmented-pill`、`.strategy-mode-tabs`、`.provider-tabs` 或用 `:deep(.ant-radio-button-wrapper)` 局部模拟胶囊样式。
+
+## 7. 交付自检清单
 
 1. 表格是否已设置正确的 `size`（主表 `middle` / 子表 `small`）且未多余加 `bordered`？
 2. 表格操作列是否统一使用 `<a-space :size="8">` + `<a-button size="small" class="table-op-btn">`（危险操作加 `danger`）？

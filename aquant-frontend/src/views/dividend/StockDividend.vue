@@ -67,18 +67,11 @@
 
       <!-- 快捷胶囊标签（卡片外独立通栏） -->
       <div class="quick-tabs-bar">
-        <div class="quick-tabs">
-          <button
-            v-for="tab in quickTabs"
-            :key="tab.key"
-            class="quick-tab-btn"
-            :class="{ active: activeQuickTab === tab.key }"
-            :title="tab.description"
-            @click="handleTabChange(tab.key)"
-          >
-            {{ tab.label }}
-          </button>
-        </div>
+        <a-segmented
+          :value="activeQuickTab"
+          :options="quickTabs.map((t) => ({ label: t.label, value: t.key, title: t.description }))"
+          @change="(val: string | number) => handleTabChange(String(val))"
+        />
       </div>
 
       <!-- 主数据表格卡片 -->
@@ -772,36 +765,6 @@ onMounted(() => {
 .quick-tabs-bar {
   display: flex;
   align-items: center;
-}
-
-.quick-tabs {
-  display: flex;
-  gap: 8px;
-  background: #f1f5f9;
-  padding: 4px;
-  border-radius: 10px;
-}
-
-.quick-tab-btn {
-  border: none;
-  background: transparent;
-  padding: 6px 16px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  color: #64748b;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.quick-tab-btn:hover {
-  color: #0f172a;
-}
-
-.quick-tab-btn.active {
-  background: #0f172a;
-  color: #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 /* 主数据表格卡片 */

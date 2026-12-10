@@ -4,38 +4,38 @@
    ======================================== */
 
 /* ========================================
-   Card 卡片组件 - Professional Style
+   Card 卡片组件 - 轻量扁平 Slate 风格
    ======================================== */
 
 .ant-card {
-  background: var(--color-bg-secondary) !important;
-  border: 1px solid var(--color-border) !important;
-  border-radius: var(--radius-lg) !important;
-  box-shadow: 0 10px 26px rgba(36, 63, 94, 0.08) !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
   transition: all var(--transition-base) var(--transition-timing);
 }
 
-/* 仅 hoverable 卡片在 hover 时提升阴影；普通容器卡片不再有 hover 阴影 */
+/* 仅 hoverable 卡片在 hover 时提升阴影与边框 */
 .ant-card.ant-card-hoverable:hover {
-  box-shadow: var(--shadow-card-hover) !important;
-  border-color: var(--color-border-hover) !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06) !important;
+  border-color: #cbd5e1 !important;
 }
 
 .ant-card-head {
   background: transparent !important;
-  border-bottom: 1px solid var(--color-divider) !important;
-  color: var(--color-text-primary) !important;
-  padding: 16px 20px;
+  border-bottom: 1px solid #f1f5f9 !important;
+  color: #0f172a !important;
+  padding: 14px 20px;
 }
 
 .ant-card-head-title {
-  color: var(--color-text-primary) !important;
-  font-weight: var(--font-weight-semibold);
+  color: #0f172a !important;
+  font-weight: 600;
   font-size: var(--font-size-lg);
 }
 
 .ant-card-body {
-  color: var(--color-text-primary) !important;
+  color: #0f172a !important;
   padding: 20px;
 }
 
@@ -1038,6 +1038,35 @@
 .ant-radio-button-wrapper-checked:hover::before,
 .ant-radio-button-wrapper-checked:hover + .ant-radio-button-wrapper::before {
   background-color: var(--color-accent-hover) !important;
+}
+
+/* ========================================
+   Segmented 分段控制器 - 柔和圆角 + Slate 配色
+   ======================================== */
+
+.ant-segmented {
+  background: #f1f5f9 !important;
+  border-radius: 8px !important;
+  padding: 3px !important;
+  color: #64748b;
+}
+
+.ant-segmented .ant-segmented-item,
+.ant-segmented .ant-segmented-thumb {
+  border-radius: 6px !important;
+}
+
+.ant-segmented .ant-segmented-item:hover:not(.ant-segmented-item-selected):not(.ant-segmented-item-disabled) {
+  color: #0f172a;
+  background: transparent;
+}
+
+.ant-segmented .ant-segmented-item-selected,
+.ant-segmented .ant-segmented-thumb {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !important;
 }
 
 /* ========================================

@@ -12,18 +12,10 @@
 
     <!-- 2. 二级导航 Tab 与筛选选择器栏 -->
     <div class="portfolio-nav-tabs-bar">
-      <div class="portfolio-nav-tabs">
-        <button
-          v-for="tab in navTabs"
-          :key="tab.key"
-          class="nav-tab-item"
-          :class="{ 'is-active': activeTabKey === tab.key }"
-          @click="activeTabKey = tab.key"
-        >
-          <span class="tab-label">{{ tab.label }}</span>
-          <span v-if="activeTabKey === tab.key" class="tab-underline"></span>
-        </button>
-      </div>
+      <a-segmented
+        v-model:value="activeTabKey"
+        :options="navTabs.map((t) => ({ label: t.label, value: t.key }))"
+      />
 
       <div class="header-right-filters">
         <div class="filter-select-group">
@@ -709,58 +701,6 @@ const handleBrokerSyncStarted = () => {
   flex-wrap: wrap;
   gap: 16px;
   padding-bottom: 8px;
-}
-
-.portfolio-nav-tabs {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.nav-tab-item {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px 8px 14px;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-  user-select: none;
-  white-space: nowrap;
-  font-size: 14px;
-  color: #64748b;
-  font-weight: 500;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  background: transparent;
-  line-height: 1.2;
-}
-
-.nav-tab-item:hover {
-  color: #0f172a;
-  background: #f8fafc;
-}
-
-.nav-tab-item.is-active {
-  background: #f1f5f9;
-  color: #0f172a;
-  font-weight: 700;
-}
-
-.nav-tab-item .tab-label {
-  font-size: 14px;
-  line-height: 1.2;
-}
-
-.nav-tab-item .tab-underline {
-  position: absolute;
-  bottom: 0px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 24px;
-  height: 2.5px;
-  background: #0f172a;
-  border-radius: 2px;
 }
 
 .header-right-filters {

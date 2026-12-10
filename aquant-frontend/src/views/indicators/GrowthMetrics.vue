@@ -65,18 +65,11 @@
 
         <!-- 快捷分类标签（胶囊 Tab） -->
         <div class="quick-tabs-bar">
-          <div class="quick-tabs">
-            <button
-              v-for="tab in quickTabs"
-              :key="tab.key"
-              class="quick-tab-btn"
-              :class="{ active: currentTab === tab.key }"
-              :title="tab.description"
-              @click="handleTabChange(tab.key)"
-            >
-              {{ tab.label }}
-            </button>
-          </div>
+          <a-segmented
+            :value="currentTab"
+            :options="quickTabs.map((t) => ({ label: t.label, value: t.key, title: t.description }))"
+            @change="(val: string | number) => handleTabChange(String(val))"
+          />
         </div>
 
         <!-- 主数据表格卡片 -->
@@ -405,32 +398,15 @@
 
               <!-- 下一行：周期Tab与图例 -->
               <div class="compare-controls-row">
-                <div class="year-mini-tabs">
-                  <button
-                    class="year-mini-tab"
-                    :class="{ 'is-active': comparePeriod === 'ttm' }"
-                    @click="comparePeriod = 'ttm'"
-                    title="最新 (TTM)"
-                  >
-                    TTM
-                  </button>
-                  <button
-                    class="year-mini-tab"
-                    :class="{ 'is-active': comparePeriod === 'lastYA' }"
-                    @click="comparePeriod = 'lastYA'"
-                    title="去年实际"
-                  >
-                    {{ currentYear - 1 }}
-                  </button>
-                  <button
-                    class="year-mini-tab"
-                    :class="{ 'is-active': comparePeriod === '3yCagr' }"
-                    @click="comparePeriod = '3yCagr'"
-                    title="3年复合增长率"
-                  >
-                    3年复合
-                  </button>
-                </div>
+                <a-segmented
+                  v-model:value="comparePeriod"
+                  size="small"
+                  :options="[
+                    { label: 'TTM', value: 'ttm' },
+                    { label: String(currentYear - 1), value: 'lastYA' },
+                    { label: '3年复合', value: '3yCagr' },
+                  ]"
+                />
 
                 <div class="drawer-section__legend">
                   <span class="legend-item">
@@ -1202,36 +1178,6 @@ onMounted(() => {
   align-items: center;
 }
 
-.quick-tabs {
-  display: flex;
-  gap: 8px;
-  background: #f1f5f9;
-  padding: 4px;
-  border-radius: 10px;
-}
-
-.quick-tab-btn {
-  border: none;
-  background: transparent;
-  padding: 6px 16px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  color: #64748b;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.quick-tab-btn:hover {
-  color: #0f172a;
-}
-
-.quick-tab-btn.active {
-  background: #0f172a;
-  color: #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
 /* 主数据表格卡片 */
 .table-card {
   background: #ffffff;
@@ -1713,38 +1659,6 @@ onMounted(() => {
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 12px;
-}
-
-.year-mini-tabs {
-  display: flex;
-  align-items: center;
-  background: #f1f5f9;
-  border-radius: 6px;
-  padding: 2px;
-  gap: 2px;
-}
-
-.year-mini-tab {
-  padding: 2px 7px;
-  border-radius: 4px;
-  border: none;
-  background: transparent;
-  font-size: 11px;
-  font-weight: 600;
-  color: #64748b;
-  cursor: pointer;
-  line-height: 1.2;
-  transition: all 0.15s ease;
-}
-
-.year-mini-tab:hover {
-  color: #0f172a;
-}
-
-.year-mini-tab.is-active {
-  background: #0f172a;
-  color: #ffffff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .drawer-section__legend {

@@ -297,24 +297,14 @@
               <span class="flow-sub-text">(今日净流入)</span>
             </div>
             <div class="flow-view-switch">
-              <div class="card-segmented-pill">
-                <button
-                  type="button"
-                  class="pill-btn"
-                  :class="{ 'is-active': sectorViewMode === 'rank' }"
-                  @click="sectorViewMode = 'rank'"
-                >
-                  排行
-                </button>
-                <button
-                  type="button"
-                  class="pill-btn"
-                  :class="{ 'is-active': sectorViewMode === 'bubble' }"
-                  @click="sectorViewMode = 'bubble'"
-                >
-                  气泡图
-                </button>
-              </div>
+              <a-segmented
+                v-model:value="sectorViewMode"
+                size="small"
+                :options="[
+                  { label: '排行', value: 'rank' },
+                  { label: '气泡图', value: 'bubble' },
+                ]"
+              />
             </div>
             <div class="flow-header-extra"></div>
           </div>
@@ -1554,40 +1544,6 @@ onUnmounted(() => {
 
 .flow-view-switch {
   justify-self: center;
-}
-
-.card-segmented-pill {
-  display: inline-flex;
-  align-items: center;
-  background: #f1f5f9;
-  border-radius: 8px;
-  padding: 2px;
-  border: 1px solid #e2e8f0;
-}
-
-.pill-btn {
-  border: none;
-  background: transparent;
-  padding: 4px 14px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 500;
-  color: #64748b;
-  cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  line-height: 1.4;
-  outline: none;
-}
-
-.pill-btn:hover {
-  color: #0f172a;
-}
-
-.pill-btn.is-active {
-  background: #ffffff !important;
-  color: #0f172a !important;
-  font-weight: 700;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .flow-header-extra {

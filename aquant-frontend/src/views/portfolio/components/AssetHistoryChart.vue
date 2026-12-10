@@ -2,15 +2,7 @@
   <div class="asset-history-chart-card">
     <div class="chart-header">
       <span class="chart-title">资产走势</span>
-      <a-radio-group v-model:value="timeRange" size="small" class="detail-freq-selector">
-        <a-radio-button
-          v-for="item in timeOptions"
-          :key="item.value"
-          :value="item.value"
-        >
-          {{ item.label }}
-        </a-radio-button>
-      </a-radio-group>
+      <a-segmented v-model:value="timeRange" :options="timeOptions" size="small" />
     </div>
 
     <div class="chart-body">
@@ -243,44 +235,6 @@ onUnmounted(() => {
   font-size: 15px;
   font-weight: 600;
   color: #0f172a;
-}
-
-.detail-freq-selector {
-  display: inline-flex;
-  align-items: center;
-  background: #f1f5f9;
-  border-radius: 6px;
-  padding: 2px;
-  border: 1px solid #edf2f7;
-}
-
-.detail-freq-selector :deep(.ant-radio-button-wrapper) {
-  border: none !important;
-  background: transparent !important;
-  color: #64748b !important;
-  box-shadow: none !important;
-  border-radius: 4px !important;
-  padding: 0 8px !important;
-  height: 22px !important;
-  line-height: 22px !important;
-  font-size: 11px !important;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.detail-freq-selector :deep(.ant-radio-button-wrapper::before) {
-  display: none !important;
-  }
-
-.detail-freq-selector :deep(.ant-radio-button-wrapper:hover) {
-  color: #0f172a !important;
-}
-
-.detail-freq-selector :deep(.ant-radio-button-wrapper-checked) {
-  background: #ffffff !important;
-  color: #0f172a !important;
-  font-weight: 700 !important;
-  border: none !important;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08) !important;
 }
 
 .chart-body {

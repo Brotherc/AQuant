@@ -1,9 +1,5 @@
 .macd-container { width: 100%; }
 .strategy-mode-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
-.strategy-mode-tabs { display: flex; gap: 6px; padding: 4px; border-radius: 10px; background: #f1f5f9; }
-.strategy-mode-tab-btn { padding: 5px 16px; border: 0; border-radius: 8px; color: #64748b; background: transparent; font-size: 13px; cursor: pointer; }
-.strategy-mode-tab-btn:hover { color: #0f172a; }
-.strategy-mode-tab-btn.active { color: #fff; background: #0f172a; box-shadow: 0 1px 3px rgba(15, 23, 42, .14); }
 .strategy-mode-bar__right { display: flex; align-items: center; gap: 12px; }
 .refresh-time-text { color: #64748b; font-size: 12px; }
 .strategy-meta-divider { width: 1px; height: 14px; background: #cbd5e1; }

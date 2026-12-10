@@ -21,28 +21,16 @@
           <!-- 左侧供应商列表 -->
           <aside class="provider-panel">
             <div class="panel-heading">
-              <div class="provider-tabs" role="tablist" aria-label="供应商分类">
-                <button
-                  type="button"
-                  role="tab"
-                  class="provider-tab-btn"
-                  :class="{ 'is-active': providerTab === 'builtin' }"
-                  :aria-selected="providerTab === 'builtin'"
-                  @click="switchProviderTab('builtin')"
-                >
-                  默认
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  class="provider-tab-btn"
-                  :class="{ 'is-active': providerTab === 'custom' }"
-                  :aria-selected="providerTab === 'custom'"
-                  @click="switchProviderTab('custom')"
-                >
-                  自定义
-                </button>
-              </div>
+              <a-segmented
+                :value="providerTab"
+                size="small"
+                aria-label="供应商分类"
+                :options="[
+                  { label: '默认', value: 'builtin' },
+                  { label: '自定义', value: 'custom' },
+                ]"
+                @change="(val: string | number) => switchProviderTab(val as ProviderTab)"
+              />
               <a-button
                 v-if="providerTab === 'custom'"
                 type="primary"
@@ -857,40 +845,6 @@ onBeforeUnmount(() => {
   height: 28px;
   margin-bottom: 12px;
   padding: 0 2px;
-}
-
-.provider-tabs {
-  display: inline-flex;
-  align-items: center;
-  height: 28px;
-  padding: 2px;
-  border-radius: 6px;
-  background: #e2e8f0;
-  box-sizing: border-box;
-}
-
-.provider-tab-btn {
-  height: 24px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 5px;
-  background: transparent;
-  color: #64748b;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 24px;
-  cursor: pointer;
-  transition: all 0.18s ease;
-}
-
-.provider-tab-btn:hover {
-  color: #0f172a;
-}
-
-.provider-tab-btn.is-active {
-  background: #ffffff;
-  color: #0f172a;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
 }
 
 .provider-list {

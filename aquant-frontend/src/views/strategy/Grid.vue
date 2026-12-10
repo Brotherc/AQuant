@@ -1,26 +1,15 @@
 <template>
   <div class="macd-container">
     <div class="strategy-mode-bar">
-      <div class="strategy-mode-tabs" role="tablist" aria-label="网格交易分析模式">
-        <button
-          class="strategy-mode-tab-btn"
-          :class="{ active: analysisMode === 'signal' }"
-          :aria-selected="analysisMode === 'signal'"
-          role="tab"
-          @click="setAnalysisMode('signal')"
-        >
-          实时信号
-        </button>
-        <button
-          class="strategy-mode-tab-btn"
-          :class="{ active: analysisMode === 'backtest' }"
-          :aria-selected="analysisMode === 'backtest'"
-          role="tab"
-          @click="setAnalysisMode('backtest')"
-        >
-          历史回测
-        </button>
-      </div>
+      <a-segmented
+        :value="analysisMode"
+        aria-label="网格交易分析模式"
+        :options="[
+          { label: '实时信号', value: 'signal' },
+          { label: '历史回测', value: 'backtest' },
+        ]"
+        @change="(val: string | number) => setAnalysisMode(val as 'signal' | 'backtest')"
+      />
       <div class="strategy-mode-bar__right">
         <span v-if="analysisMode === 'backtest' && backtestLastTime" class="refresh-time-text">
           更新于 {{ formatDateTime(backtestLastTime) }}

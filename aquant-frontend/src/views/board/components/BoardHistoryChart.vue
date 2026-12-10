@@ -1,16 +1,11 @@
 <template>
   <div v-if="boardCode" class="board-history-chart">
-    <div class="mode-tabs">
-      <span
-        v-for="mode in modes"
-        :key="mode.value"
-        class="mode-tab-item"
-        :class="{ active: activeMode === mode.value }"
-        @click="activeMode = mode.value"
-      >
-        {{ mode.label }}
-      </span>
-    </div>
+    <a-segmented
+      v-model:value="activeMode"
+      :options="modes"
+      size="small"
+      style="align-self: flex-start; margin-bottom: 8px;"
+    />
 
     <BoardMinuteChart
       v-if="activeMode !== 'kline'"
@@ -101,44 +96,6 @@ const loadHistory = async (boardCode: string, frequency: string) => {
   height: 100%;
   display: flex;
   flex-direction: column;
-}
-
-.mode-tabs {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  flex-shrink: 0;
-  background: #f1f5f9;
-  border-radius: 6px;
-  padding: 2px;
-  border: 1px solid #edf2f7;
-  margin-bottom: 8px;
-}
-
-.mode-tab-item {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 12px;
-  height: 24px;
-  line-height: 24px;
-  font-size: 12px;
-  color: #64748b;
-  border-radius: 4px;
-  cursor: pointer;
-  user-select: none;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.mode-tab-item:hover {
-  color: #0f172a;
-}
-
-.mode-tab-item.active {
-  background: #ffffff;
-  color: #0f172a;
-  font-weight: 700;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
 .chart-empty {

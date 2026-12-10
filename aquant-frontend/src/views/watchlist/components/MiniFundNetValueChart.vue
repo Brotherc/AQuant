@@ -1,15 +1,20 @@
 <template>
   <div class="mini-fund-chart-wrapper">
     <div class="fund-chart-header">
-      <a-radio-group v-model:value="timeRange" size="small" class="time-range-selector">
-        <a-radio-button value="1M">1月</a-radio-button>
-        <a-radio-button value="3M">3月</a-radio-button>
-        <a-radio-button value="6M">6月</a-radio-button>
-        <a-radio-button value="1Y">1年</a-radio-button>
-        <a-radio-button value="2Y">2年</a-radio-button>
-        <a-radio-button value="3Y">3年</a-radio-button>
-        <a-radio-button value="ALL">全部</a-radio-button>
-      </a-radio-group>
+      <a-segmented
+        v-model:value="timeRange"
+        size="small"
+        class="time-range-selector"
+        :options="[
+          { label: '1月', value: '1M' },
+          { label: '3月', value: '3M' },
+          { label: '6月', value: '6M' },
+          { label: '1年', value: '1Y' },
+          { label: '2年', value: '2Y' },
+          { label: '3年', value: '3Y' },
+          { label: '全部', value: 'ALL' },
+        ]"
+      />
     </div>
     <div v-show="rawNetValues.length > 0" class="mini-fund-chart-container" ref="chartContainer"></div>
     <div v-show="rawNetValues.length === 0" class="mini-fund-empty">
@@ -270,43 +275,8 @@ onUnmounted(() => {
 }
 
 .time-range-selector {
-  display: inline-flex;
-  align-items: center;
-  background: #f1f5f9;
-  border-radius: 6px;
-  padding: 2px;
-  border: 1px solid #edf2f7;
   transform: scale(0.75);
   transform-origin: right top;
-}
-
-.time-range-selector :deep(.ant-radio-button-wrapper) {
-  border: none !important;
-  background: transparent !important;
-  color: #64748b !important;
-  box-shadow: none !important;
-  border-radius: 4px !important;
-  padding: 0 6px !important;
-  height: 20px !important;
-  line-height: 20px !important;
-  font-size: 12px !important;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.time-range-selector :deep(.ant-radio-button-wrapper::before) {
-  display: none !important;
-}
-
-.time-range-selector :deep(.ant-radio-button-wrapper:hover) {
-  color: #0f172a !important;
-}
-
-.time-range-selector :deep(.ant-radio-button-wrapper-checked) {
-  background: #ffffff !important;
-  color: #0f172a !important;
-  font-weight: 700 !important;
-  border: none !important;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08) !important;
 }
 
 .mini-fund-chart-container {
