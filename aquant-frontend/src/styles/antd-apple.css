@@ -324,6 +324,30 @@
   color: #0f172a !important;
 }
 
+.ant-btn:not(.ant-btn-text):not(.ant-btn-link):disabled,
+.ant-btn:not(.ant-btn-text):not(.ant-btn-link).ant-btn-disabled {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+  color: #94a3b8 !important;
+  box-shadow: none !important;
+}
+
+.ant-btn-primary:disabled,
+.ant-btn-primary.ant-btn-disabled {
+  background: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+  color: #94a3b8 !important;
+}
+
+.ant-btn-text:disabled,
+.ant-btn-text.ant-btn-disabled,
+.ant-btn-link:disabled,
+.ant-btn-link.ant-btn-disabled {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #cbd5e1 !important;
+}
+
 /* ========================================
    Input / InputNumber / Select / DatePicker 控件 - 沿用 AntD 原生尺寸，颜色对齐系统 Slate 色系
    ======================================== */
