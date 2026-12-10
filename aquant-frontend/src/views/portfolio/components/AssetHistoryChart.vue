@@ -1,5 +1,8 @@
 <template>
-  <div class="asset-history-chart-card">
+  <a-card
+    class="asset-history-chart-card"
+    :body-style="{ padding: '16px 20px', flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }"
+  >
     <div class="chart-header">
       <span class="chart-title">资产走势</span>
       <a-segmented v-model:value="timeRange" :options="timeOptions" size="small" />
@@ -14,7 +17,7 @@
       </div>
       <div v-show="!loading && chartData.dates.length" ref="chartRef" class="echarts-container"></div>
     </div>
-  </div>
+  </a-card>
 </template>
 
 <script lang="ts" setup>
@@ -214,11 +217,6 @@ onUnmounted(() => {
 <style scoped>
 .asset-history-chart-card {
   position: relative;
-  background: #ffffff;
-  border-radius: 10px;
-  padding: 16px 20px;
-  border: 1px solid #f1f5f9;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
   height: 240px;
   display: flex;
   flex-direction: column;

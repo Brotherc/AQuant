@@ -12,7 +12,7 @@
     <a-row :gutter="[16, 16]" class="overview-cards-row">
       <!-- 左卡片：情绪环 + 整体状态 + 家数与赚钱效应 (占 10/24) -->
       <a-col :xs="24" :lg="10">
-        <div class="overview-white-card sentiment-overview-card">
+        <a-card class="overview-white-card sentiment-overview-card">
           <!-- 情绪仪表盘 (彩虹弧形转盘) -->
           <div class="sentiment-gauge-wrap">
             <svg class="gauge-svg" viewBox="0 0 100 100">
@@ -105,12 +105,12 @@
               <span class="effect-sub">较昨日 {{ (sentimentData?.sentimentScoreChange || -8) >= 0 ? '+' : '' }}{{ sentimentData?.sentimentScoreChange ?? -8 }}%</span>
             </div>
           </div>
-        </div>
+        </a-card>
       </a-col>
 
       <!-- 右卡片：成交额 + 近5日成交额迷你柱状图 (占 14/24) -->
       <a-col :xs="24" :lg="14">
-        <div class="overview-white-card turnover-overview-card">
+        <a-card class="overview-white-card turnover-overview-card">
           <div class="turnover-summary-col">
             <div class="turnover-title-row">
               <span class="turnover-label">成交额</span>
@@ -181,7 +181,7 @@
               </div>
             </div>
           </div>
-        </div>
+        </a-card>
       </a-col>
     </a-row>
 
@@ -235,7 +235,7 @@
     <a-row :gutter="[16, 16]" class="distribution-and-flow-row">
       <!-- 左侧：全市场涨跌分布 (宽 13/24) -->
       <a-col :xs="24" :lg="13" class="distribution-col">
-        <div class="overview-white-card distribution-card">
+        <a-card class="overview-white-card distribution-card">
           <div class="dist-header">
             <div class="dist-title-box">
               <span class="dist-title">全市场涨跌分布</span>
@@ -285,12 +285,12 @@
               <span class="median-item text-green">跌幅中位数 {{ sentimentData?.fallMedianPercent ?? '-0.92' }}%</span>
             </div>
           </div>
-        </div>
+        </a-card>
       </a-col>
 
       <!-- 右侧：板块资金博弈 (宽 11/24) -->
       <a-col :xs="24" :lg="11" class="flow-col">
-        <div class="overview-white-card flow-card">
+        <a-card class="overview-white-card flow-card">
           <div class="flow-header">
             <div class="flow-title-box">
               <span class="flow-title">板块资金博弈</span>
@@ -378,7 +378,7 @@
               </div>
             </div>
           </div>
-        </div>
+        </a-card>
       </a-col>
     </a-row>
 
@@ -908,17 +908,24 @@ onUnmounted(() => {
   min-height: 190px;
   height: 100%;
   width: 100%;
-  box-sizing: border-box;
-  background: #ffffff !important;
-  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.overview-white-card :deep(.ant-card-body) {
+  flex: 1;
+  min-height: 0;
   padding: 24px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-  border: 1px solid #edf2f7;
   display: flex;
 }
 
+.overview-white-card :deep(.ant-card-body)::before,
+.overview-white-card :deep(.ant-card-body)::after {
+  display: none;
+}
+
 /* 左卡片：情绪环 + 整体状态 + 家数与赚钱效应 */
-.sentiment-overview-card {
+.sentiment-overview-card :deep(.ant-card-body) {
   align-items: center;
   gap: 20px;
 }
@@ -1105,7 +1112,7 @@ onUnmounted(() => {
 }
 
 /* 右卡片：成交额 + 近5日走势 */
-.turnover-overview-card {
+.turnover-overview-card :deep(.ant-card-body) {
   align-items: center;
   gap: 24px;
 }
@@ -1392,21 +1399,25 @@ onUnmounted(() => {
 }
 
 .distribution-card {
+  width: 100%;
+  min-height: 420px;
+}
+
+.distribution-card :deep(.ant-card-body) {
   flex-direction: column;
   justify-content: space-between;
   align-items: stretch;
-  width: 100%;
-  min-height: 420px;
-  padding: 24px !important;
 }
 
 .flow-card {
+  width: 100%;
+  min-height: 420px;
+}
+
+.flow-card :deep(.ant-card-body) {
   flex-direction: column;
   justify-content: flex-start;
   align-items: stretch;
-  width: 100%;
-  min-height: 420px;
-  padding: 24px !important;
 }
 
 /* 全市场涨跌分布 */
@@ -1714,11 +1725,11 @@ onUnmounted(() => {
 }
 
 @media (max-width: 992px) {
-  .sentiment-overview-card {
+  .sentiment-overview-card :deep(.ant-card-body) {
     flex-direction: column;
     align-items: flex-start;
   }
-  .turnover-overview-card {
+  .turnover-overview-card :deep(.ant-card-body) {
     flex-direction: column;
     align-items: flex-start;
   }

@@ -19,7 +19,10 @@
     </Teleport>
 
     <!-- 左侧列表栏 -->
-    <div class="stock-terminal-sidebar">
+    <a-card
+      class="stock-terminal-sidebar"
+      :body-style="{ padding: '14px 12px', flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden' }"
+    >
       <!-- 顶部搜索框与筛选 -->
       <div class="sidebar-search-box">
         <a-input
@@ -154,10 +157,13 @@
           @change="handlePageChange"
         />
       </div>
-    </div>
+    </a-card>
 
     <!-- 右侧主看板区 -->
-    <div class="stock-terminal-main">
+    <a-card
+      class="stock-terminal-main"
+      :body-style="{ padding: '18px 22px', flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden' }"
+    >
       <!-- 顶部标的概览 Header -->
       <div class="stock-main-header" v-if="selectedFund">
         <div class="header-left">
@@ -342,7 +348,7 @@
 
       <!-- 无选中基金时空状态 -->
       <a-empty v-else description="请从左侧选择基金查看详情" class="main-terminal-empty" />
-    </div>
+    </a-card>
 
     <!-- 加入自选模态框 -->
     <a-modal
@@ -770,13 +776,8 @@ onMounted(() => {
 .stock-terminal-sidebar {
   width: 300px;
   flex-shrink: 0;
-  background: #ffffff;
-  border-radius: 12px;
-  border: 1px solid #edf2f7;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   display: flex;
   flex-direction: column;
-  padding: 14px 12px;
   overflow: hidden;
 }
 
@@ -992,13 +993,8 @@ onMounted(() => {
 .stock-terminal-main {
   flex: 1;
   min-width: 0;
-  background: #ffffff;
-  border-radius: 12px;
-  border: 1px solid #edf2f7;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   display: flex;
   flex-direction: column;
-  padding: 18px 22px;
   overflow: hidden;
 }
 

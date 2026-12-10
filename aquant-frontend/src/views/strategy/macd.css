@@ -3,7 +3,6 @@
 .strategy-mode-bar__right { display: flex; align-items: center; gap: 12px; }
 .refresh-time-text { color: #64748b; font-size: 12px; }
 .strategy-meta-divider { width: 1px; height: 14px; background: #cbd5e1; }
-.table-card { overflow: hidden; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; }
 .table-toolbar { padding: 16px 16px 4px; }
 .strategy-search-form { display: flex; align-items: flex-start; gap: 0; }
 .strategy-search-form :deep(.ant-form-item) { margin-right: 16px; margin-bottom: 12px; }

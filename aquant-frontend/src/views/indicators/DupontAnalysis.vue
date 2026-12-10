@@ -5,7 +5,10 @@
       <!-- 顶部 4 维指标统计概览卡片 -->
       <div class="overview-cards-grid">
         <!-- 卡片 1: 高质量 ROE -->
-        <div class="overview-card overview-card--emerald">
+        <a-card
+          class="overview-card overview-card--emerald"
+          :body-style="{ padding: '16px 20px', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '16px' }"
+        >
           <div class="overview-card__icon-wrap">
             <RiseOutlined />
           </div>
@@ -17,10 +20,13 @@
             </div>
             <div class="overview-card__subtext">ROE ≥ 15%、评分 ≥ 80且杠杆可控</div>
           </div>
-        </div>
+        </a-card>
 
         <!-- 卡片 2: 行业 ROE 中位 -->
-        <div class="overview-card overview-card--indigo">
+        <a-card
+          class="overview-card overview-card--indigo"
+          :body-style="{ padding: '16px 20px', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '16px' }"
+        >
           <div class="overview-card__icon-wrap">
             <BarChartOutlined />
           </div>
@@ -31,10 +37,13 @@
             </div>
             <div class="overview-card__subtext">全市场简单中位数</div>
           </div>
-        </div>
+        </a-card>
 
         <!-- 卡片 3: 我的自选高质量 -->
-        <div class="overview-card overview-card--amber">
+        <a-card
+          class="overview-card overview-card--amber"
+          :body-style="{ padding: '16px 20px', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '16px' }"
+        >
           <div class="overview-card__icon-wrap">
             <StarFilled />
           </div>
@@ -46,10 +55,13 @@
             </div>
             <div class="overview-card__subtext">符合高质量ROE完整条件</div>
           </div>
-        </div>
+        </a-card>
 
         <!-- 卡片 4: 杠杆预警 -->
-        <div class="overview-card overview-card--rose">
+        <a-card
+          class="overview-card overview-card--rose"
+          :body-style="{ padding: '16px 20px', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '16px' }"
+        >
           <div class="overview-card__icon-wrap">
             <WarningOutlined />
           </div>
@@ -61,7 +73,7 @@
             </div>
             <div class="overview-card__subtext">权益乘数超过行业合理区间或负权益</div>
           </div>
-        </div>
+        </a-card>
       </div>
 
       <!-- 快捷胶囊标签（卡片外独立通栏） -->
@@ -74,7 +86,7 @@
       </div>
 
       <!-- 主数据表格卡片（整合搜索与过滤工具栏） -->
-      <div class="table-card">
+      <a-card :body-style="{ padding: 0 }">
         <!-- 卡片内顶部搜索工具栏 -->
         <div class="table-toolbar">
           <div class="filter-inputs-row">
@@ -221,7 +233,7 @@
             </template>
           </a-table>
         </div>
-      </div>
+      </a-card>
     </div>
 
     <!-- 右侧股票详细数据独立卡片（占据整列） -->
@@ -1067,18 +1079,9 @@ onMounted(() => {
   gap: 12px;
 }
 
-.overview-card {
-  background: #ffffff;
-  border-radius: 12px;
-  padding: 16px 20px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 2px 8px rgba(0, 0, 0, 0.03);
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 16px;
-  position: relative;
-  overflow: hidden;
+.overview-card :deep(.ant-card-body)::before,
+.overview-card :deep(.ant-card-body)::after {
+  display: none;
 }
 
 .overview-card__icon-wrap {
@@ -1163,16 +1166,6 @@ onMounted(() => {
 /* ==========================================================================
    3. 主表格卡片（包含内嵌工具栏）
    ========================================================================== */
-.table-card {
-  background: #ffffff;
-  border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
 .table-toolbar {
   padding: 16px 16px 14px 16px;
   background: #ffffff;

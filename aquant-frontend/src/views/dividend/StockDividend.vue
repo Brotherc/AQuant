@@ -5,7 +5,10 @@
       <!-- 4 维指标概览看板 -->
       <div class="overview-cards-grid">
         <!-- 卡片 1: 高分红机会 -->
-        <div class="overview-card overview-card--emerald">
+        <a-card
+          class="overview-card overview-card--emerald"
+          :body-style="{ padding: '16px 20px', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '16px' }"
+        >
           <div class="overview-card__icon-wrap">
             <TrophyOutlined />
           </div>
@@ -17,10 +20,13 @@
             </div>
             <div class="overview-card__subtext">最近完整年度股息率 ≥ 3%</div>
           </div>
-        </div>
+        </a-card>
 
         <!-- 卡片 2: 连续分红公司 -->
-        <div class="overview-card overview-card--indigo">
+        <a-card
+          class="overview-card overview-card--indigo"
+          :body-style="{ padding: '16px 20px', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '16px' }"
+        >
           <div class="overview-card__icon-wrap">
             <CalendarOutlined />
           </div>
@@ -32,10 +38,13 @@
             </div>
             <div class="overview-card__subtext">连续分红 ≥ 3年</div>
           </div>
-        </div>
+        </a-card>
 
         <!-- 卡片 3: 我的自选分红 -->
-        <div class="overview-card overview-card--amber">
+        <a-card
+          class="overview-card overview-card--amber"
+          :body-style="{ padding: '16px 20px', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '16px' }"
+        >
           <div class="overview-card__icon-wrap">
             <StarFilled />
           </div>
@@ -47,10 +56,13 @@
             </div>
             <div class="overview-card__subtext">自选股中符合条件</div>
           </div>
-        </div>
+        </a-card>
 
         <!-- 卡片 4: 近期重点观察 -->
-        <div class="overview-card overview-card--rose">
+        <a-card
+          class="overview-card overview-card--rose"
+          :body-style="{ padding: '16px 20px', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '16px' }"
+        >
           <div class="overview-card__icon-wrap">
             <FireOutlined />
           </div>
@@ -62,7 +74,7 @@
             </div>
             <div class="overview-card__subtext">近30天公告且股息率 ≥ 3.5%</div>
           </div>
-        </div>
+        </a-card>
       </div>
 
       <!-- 快捷胶囊标签（卡片外独立通栏） -->
@@ -75,7 +87,7 @@
       </div>
 
       <!-- 主数据表格卡片 -->
-      <div class="table-card">
+      <a-card :body-style="{ padding: 0 }">
         <!-- 筛选工具栏 -->
         <div class="table-toolbar">
           <div class="filter-inputs-row">
@@ -228,7 +240,7 @@
             </template>
           </a-table>
         </div>
-      </div>
+      </a-card>
     </div>
 
     <!-- 右侧整列详情独立卡片 (与左侧顶部对齐，占满整列，上方没有任何内容) -->
@@ -674,18 +686,9 @@ onMounted(() => {
   gap: 12px;
 }
 
-.overview-card {
-  background: #ffffff;
-  border-radius: 12px;
-  padding: 16px 20px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 2px 8px rgba(0, 0, 0, 0.03);
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 16px;
-  position: relative;
-  overflow: hidden;
+.overview-card :deep(.ant-card-body)::before,
+.overview-card :deep(.ant-card-body)::after {
+  display: none;
 }
 
 .overview-card__icon-wrap {
@@ -768,14 +771,6 @@ onMounted(() => {
 }
 
 /* 主数据表格卡片 */
-.table-card {
-  background: #ffffff;
-  border-radius: 10px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-  overflow: hidden;
-}
-
 .table-toolbar {
   padding: 16px 16px 14px 16px;
 }

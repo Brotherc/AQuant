@@ -5,7 +5,10 @@
       <!-- 顶部 4 维指标统计概览卡片 -->
       <div class="overview-cards-grid">
         <!-- 卡片 1: 低估机会 -->
-        <div class="overview-card overview-card--emerald">
+        <a-card
+          class="overview-card overview-card--emerald"
+          :body-style="{ padding: '16px 20px', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '16px' }"
+        >
           <div class="overview-card__icon-wrap">
             <RiseOutlined />
           </div>
@@ -17,10 +20,13 @@
             </div>
             <div class="overview-card__subtext">综合估值评分 ≥ 65</div>
           </div>
-        </div>
+        </a-card>
 
         <!-- 卡片 2: 市场 PE 中位数 -->
-        <div class="overview-card overview-card--indigo">
+        <a-card
+          class="overview-card overview-card--indigo"
+          :body-style="{ padding: '16px 20px', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '16px' }"
+        >
           <div class="overview-card__icon-wrap">
             <BarChartOutlined />
           </div>
@@ -31,10 +37,13 @@
             </div>
             <div class="overview-card__subtext">全市场 (剔除负值)</div>
           </div>
-        </div>
+        </a-card>
 
         <!-- 卡片 3: 我的自选低估 -->
-        <div class="overview-card overview-card--amber">
+        <a-card
+          class="overview-card overview-card--amber"
+          :body-style="{ padding: '16px 20px', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '16px' }"
+        >
           <div class="overview-card__icon-wrap">
             <StarFilled />
           </div>
@@ -46,10 +55,13 @@
             </div>
             <div class="overview-card__subtext">综合估值评分 ≥ 65</div>
           </div>
-        </div>
+        </a-card>
 
         <!-- 卡片 4: 今日估值异动 -->
-        <div class="overview-card overview-card--rose">
+        <a-card
+          class="overview-card overview-card--rose"
+          :body-style="{ padding: '16px 20px', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '16px' }"
+        >
           <div class="overview-card__icon-wrap">
             <ThunderboltOutlined />
           </div>
@@ -61,7 +73,7 @@
             </div>
             <div class="overview-card__subtext">较昨日变化超10%</div>
           </div>
-        </div>
+        </a-card>
       </div>
 
       <!-- 快捷分类标签（卡片外独立通栏） -->
@@ -74,7 +86,7 @@
       </div>
 
       <!-- 主数据表格卡片（整合搜索与过滤工具栏） -->
-      <div class="table-card">
+      <a-card :body-style="{ padding: 0 }">
         <!-- 卡片内顶部搜索工具栏 -->
         <div class="table-toolbar">
           <div class="filter-inputs-row">
@@ -248,7 +260,7 @@
             </template>
           </a-table>
         </div>
-      </div>
+      </a-card>
     </div>
 
     <!-- 右侧独立整列自适应详情面板 -->
@@ -1082,18 +1094,9 @@ onMounted(() => {
   gap: 12px;
 }
 
-.overview-card {
-  background: #ffffff;
-  border-radius: 12px;
-  padding: 16px 20px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 2px 8px rgba(0, 0, 0, 0.03);
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 16px;
-  position: relative;
-  overflow: hidden;
+.overview-card :deep(.ant-card-body)::before,
+.overview-card :deep(.ant-card-body)::after {
+  display: none;
 }
 
 .overview-card__icon-wrap {
@@ -1171,15 +1174,6 @@ onMounted(() => {
 .quick-tabs-bar {
   display: flex;
   align-items: center;
-}
-
-/* 主数据表格卡片 */
-.table-card {
-  background: #ffffff;
-  border-radius: 10px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-  overflow: hidden;
 }
 
 /* 顶部搜索与过滤工具栏 */

@@ -28,7 +28,7 @@
     </div>
 
     <!-- 主表格卡片（整合搜索工具栏与数据表格） -->
-    <div class="table-card">
+    <a-card :body-style="{ padding: 0 }">
       <!-- 搜索过滤工具栏 -->
       <div class="table-toolbar">
         <a-form
@@ -171,7 +171,7 @@
           </template>
         </a-table>
       </div>
-    </div>
+    </a-card>
     
     <!-- 策略说明抽屉 -->
     <a-drawer
@@ -513,14 +513,6 @@ onMounted(async () => {
 }
 
 /* 主数据表格卡片 */
-.table-card {
-  background: #ffffff;
-  border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-  overflow: hidden;
-}
-
 .table-toolbar {
   padding: 16px 16px 14px 16px;
 }

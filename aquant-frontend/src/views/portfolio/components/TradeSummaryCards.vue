@@ -3,43 +3,43 @@
     <a-row :gutter="[14, 14]">
       <!-- 1. 交易笔数 -->
       <a-col :xs="24" :sm="12" :md="8" :lg="5">
-        <div class="trade-metric-card">
+        <a-card hoverable class="trade-metric-card" :body-style="{ padding: '16px 18px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }">
           <div class="card-label">交易笔数</div>
           <div class="card-value">
             <span class="num-text">{{ totalCount }}</span>
             <span class="unit-text">笔</span>
           </div>
           <div class="card-sub-info">近 3 个月</div>
-        </div>
+        </a-card>
       </a-col>
 
       <!-- 2. 累计买入金额 -->
       <a-col :xs="24" :sm="12" :md="8" :lg="5">
-        <div class="trade-metric-card">
+        <a-card hoverable class="trade-metric-card" :body-style="{ padding: '16px 18px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }">
           <div class="card-label">累计买入金额</div>
           <div class="card-value">
             <span class="num-text">{{ formatMoney(buyAmount) }}</span>
             <span class="currency-text">CNY</span>
           </div>
           <div class="card-sub-info">总计 {{ buyCount }} 笔</div>
-        </div>
+        </a-card>
       </a-col>
 
       <!-- 3. 累计卖出金额 -->
       <a-col :xs="24" :sm="12" :md="8" :lg="5">
-        <div class="trade-metric-card">
+        <a-card hoverable class="trade-metric-card" :body-style="{ padding: '16px 18px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }">
           <div class="card-label">累计卖出金额</div>
           <div class="card-value">
             <span class="num-text">{{ formatMoney(sellAmount) }}</span>
             <span class="currency-text">CNY</span>
           </div>
           <div class="card-sub-info">总计 {{ sellCount }} 笔</div>
-        </div>
+        </a-card>
       </a-col>
 
       <!-- 4. 分红与税费 -->
       <a-col :xs="24" :sm="12" :md="8" :lg="4">
-        <div class="trade-metric-card">
+        <a-card hoverable class="trade-metric-card" :body-style="{ padding: '16px 18px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }">
           <div class="card-label">分红与税费</div>
           <div class="card-value" :class="dividendTaxClass">
             <span class="num-text">{{ formatSignedMoney(netDividendTax) }}</span>
@@ -48,18 +48,18 @@
           <div class="card-sub-info">
             分红 {{ formatMoney(dividendAmount) }} / 税费 {{ formatMoney(taxAmount) }}
           </div>
-        </div>
+        </a-card>
       </a-col>
 
       <!-- 5. 最近导入 / 同步 -->
       <a-col :xs="24" :sm="12" :md="8" :lg="5">
-        <div class="trade-metric-card">
+        <a-card hoverable class="trade-metric-card" :body-style="{ padding: '16px 18px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }">
           <div class="card-label">最近导入 / 同步</div>
           <div class="card-value time-val">
             {{ latestImportTime }}
           </div>
           <div class="card-sub-info">{{ latestSourceLabel }}</div>
-        </div>
+        </a-card>
       </a-col>
     </a-row>
   </div>
@@ -161,21 +161,9 @@ const latestImportTime = computed(() => {
 }
 
 .trade-metric-card {
-  background: #ffffff;
-  border-radius: 10px;
-  padding: 16px 18px;
-  border: 1px solid #f1f5f9;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
   min-height: 104px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  transition: all 0.2s ease;
-}
-
-.trade-metric-card:hover {
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
-  border-color: #e2e8f0;
 }
 
 .card-label {

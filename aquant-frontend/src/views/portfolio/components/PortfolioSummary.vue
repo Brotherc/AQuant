@@ -2,7 +2,7 @@
   <div class="portfolio-summary-cards">
     <div class="summary-grid">
       <!-- 1. 总资产 -->
-      <div class="summary-metric-card">
+      <a-card hoverable class="summary-metric-card" :body-style="{ padding: '14px 12px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }">
         <div class="card-label">总资产 ({{ summary?.baseCurrency || 'CNY' }})</div>
         <div class="card-value main-value">
           <a-spin :spinning="loading" size="small">
@@ -12,10 +12,10 @@
         <div class="card-sub-info">
           <span>市值 + 现金</span>
         </div>
-      </div>
+      </a-card>
 
       <!-- 2. 证券总市值 -->
-      <div class="summary-metric-card">
+      <a-card hoverable class="summary-metric-card" :body-style="{ padding: '14px 12px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }">
         <div class="card-label">证券总市值</div>
         <div class="card-value">
           <a-spin :spinning="loading" size="small">
@@ -25,10 +25,10 @@
         <div class="card-sub-info">
           <span>占比 {{ calcAssetRatio(summary?.marketValue, summary?.totalAsset) }}</span>
         </div>
-      </div>
+      </a-card>
 
       <!-- 3. 持仓成本 -->
-      <div class="summary-metric-card">
+      <a-card hoverable class="summary-metric-card" :body-style="{ padding: '14px 12px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }">
         <div class="card-label">持仓成本</div>
         <div class="card-value">
           <a-spin :spinning="loading" size="small">
@@ -38,10 +38,10 @@
         <div class="card-sub-info">
           <span>持仓标的 {{ summary?.positionCount ?? (summary?.positions?.length || 0) }} 只</span>
         </div>
-      </div>
+      </a-card>
 
       <!-- 4. 持仓浮动盈亏 -->
-      <div class="summary-metric-card">
+      <a-card hoverable class="summary-metric-card" :body-style="{ padding: '14px 12px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }">
         <div class="card-label">持仓浮动盈亏</div>
         <div class="card-value" :class="getProfitClass(summary?.unrealizedProfit)">
           <a-spin :spinning="loading" size="small">
@@ -51,10 +51,10 @@
         <div class="card-sub-info">
           <span>收益率 <span :class="getProfitClass(summary?.unrealizedProfitRate)">{{ formatSignedRate(summary?.unrealizedProfitRate) }}</span></span>
         </div>
-      </div>
+      </a-card>
 
       <!-- 5. 当日盈亏 -->
-      <div class="summary-metric-card">
+      <a-card hoverable class="summary-metric-card" :body-style="{ padding: '14px 12px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }">
         <div class="card-label">当日盈亏</div>
         <div class="card-value" :class="getProfitClass(summary?.dayIncome)">
           <a-spin :spinning="loading" size="small">
@@ -67,10 +67,10 @@
           </span>
           <span v-else>今日盈亏变动</span>
         </div>
-      </div>
+      </a-card>
 
       <!-- 6. 可用资金 -->
-      <div class="summary-metric-card">
+      <a-card hoverable class="summary-metric-card" :body-style="{ padding: '14px 12px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }">
         <div class="card-label">可用资金</div>
         <div class="card-value">
           <a-spin :spinning="loading" size="small">
@@ -80,10 +80,10 @@
         <div class="card-sub-info">
           <span>可用于买入</span>
         </div>
-      </div>
+      </a-card>
 
       <!-- 7. 可取资金 -->
-      <div class="summary-metric-card">
+      <a-card hoverable class="summary-metric-card" :body-style="{ padding: '14px 12px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }">
         <div class="card-label">可取资金</div>
         <div class="card-value">
           <a-spin :spinning="loading" size="small">
@@ -93,10 +93,10 @@
         <div class="card-sub-info">
           <span>可转出银行卡</span>
         </div>
-      </div>
+      </a-card>
 
       <!-- 8. 冻结资金 -->
-      <div class="summary-metric-card">
+      <a-card hoverable class="summary-metric-card" :body-style="{ padding: '14px 12px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }">
         <div class="card-label">冻结资金</div>
         <div class="card-value">
           <a-spin :spinning="loading" size="small">
@@ -106,7 +106,7 @@
         <div class="card-sub-info">
           <span>挂单 / 在途冻结</span>
         </div>
-      </div>
+      </a-card>
     </div>
   </div>
 </template>
@@ -168,21 +168,9 @@ const calcAssetRatio = (part?: number | null, total?: number | null): string => 
 }
 
 .summary-metric-card {
-  background: #ffffff;
-  border-radius: 10px;
-  padding: 14px 12px;
-  border: 1px solid #f1f5f9;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
   min-height: 94px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  transition: all 0.2s ease;
-}
-
-.summary-metric-card:hover {
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
-  border-color: #e2e8f0;
 }
 
 .card-label {

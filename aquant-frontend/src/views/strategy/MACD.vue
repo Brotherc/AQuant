@@ -22,7 +22,7 @@
       </div>
     </div>
 
-    <div class="table-card">
+    <a-card :body-style="{ padding: 0 }">
       <div class="table-toolbar">
         <a-form class="strategy-search-form" layout="inline" :model="queryParams" @finish="handleSearch">
           <a-form-item label="所属市场">
@@ -144,7 +144,7 @@
           </template>
         </a-table>
       </div>
-    </div>
+    </a-card>
 
     <a-drawer v-model:visible="infoVisible" title="MACD策略" placement="right" width="420">
       <div class="strategy-info">

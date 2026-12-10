@@ -19,7 +19,10 @@
       <a-spin :spinning="loading">
         <div class="workspace-layout">
           <!-- 左侧供应商列表 -->
-          <aside class="provider-panel">
+          <a-card
+            class="provider-panel"
+            :body-style="{ padding: '16px 14px', flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden' }"
+          >
             <div class="panel-heading">
               <a-segmented
                 :value="providerTab"
@@ -121,7 +124,7 @@
                 :image="simpleImage"
               />
             </div>
-          </aside>
+          </a-card>
 
           <!-- 右侧模型矩阵列表 -->
           <main class="model-panel" :class="{ 'is-welcome': !selectedProvider }">
@@ -829,10 +832,6 @@ onBeforeUnmount(() => {
   height: 100%;
   box-sizing: border-box;
   overflow: hidden;
-  padding: 16px 14px;
-  border-radius: 10px;
-  border: 1px solid #f1f5f9;
-  background: #f8fafc;
   display: flex;
   flex-direction: column;
   margin: 0;
@@ -862,21 +861,22 @@ onBeforeUnmount(() => {
 .provider-item {
   position: relative;
   border-radius: 8px;
-  border: 1px solid #f1f5f9;
-  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .provider-item:hover {
   border-color: #cbd5e1;
+  background: #f1f5f9;
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
   transform: translateY(-1px);
 }
 
 .provider-item.is-active {
   border-color: #0f172a;
-  background: #ffffff;
+  background: #f1f5f9;
   box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 

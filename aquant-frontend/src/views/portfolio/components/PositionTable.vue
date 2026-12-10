@@ -1,5 +1,5 @@
 <template>
-  <div class="position-table-card">
+  <a-card class="position-table-card" :body-style="{ padding: '16px 20px' }">
     <div class="table-header-row">
       <div class="header-left">
         <span class="table-title">持仓明细</span>
@@ -152,7 +152,7 @@
         </template>
       </template>
     </a-table>
-  </div>
+  </a-card>
 </template>
 
 <script lang="ts" setup>
@@ -339,11 +339,6 @@ const getProfitClass = (val?: number | null): string => {
 
 <style scoped>
 .position-table-card {
-  background: #ffffff;
-  border-radius: 10px;
-  padding: 16px 20px;
-  border: 1px solid #f1f5f9;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
   margin-bottom: 16px;
 }
 

@@ -1,5 +1,5 @@
 <template>
-  <div class="import-batch-card">
+  <a-card :body-style="{ padding: '18px 20px' }">
     <div class="card-header">
       <div class="card-title">最近导入批次</div>
       <a-button type="primary" @click="$emit('openImport')">
@@ -88,7 +88,7 @@
         </template>
       </template>
     </a-table>
-  </div>
+  </a-card>
 </template>
 
 <script lang="ts" setup>
@@ -149,14 +149,6 @@ const handleReverse = async (batchIdOrNo: number | string) => {
 </script>
 
 <style scoped>
-.import-batch-card {
-  background: #ffffff;
-  border-radius: 10px;
-  padding: 18px 20px;
-  border: 1px solid #f1f5f9;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
-}
-
 .card-header {
   display: flex;
   align-items: center;

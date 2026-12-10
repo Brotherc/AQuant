@@ -1,5 +1,5 @@
 <template>
-  <div class="trade-table-card">
+  <a-card :body-style="{ padding: '20px' }">
     <!-- 顶部工具栏 -->
     <div class="trade-toolbar-row">
       <div class="toolbar-left">
@@ -182,7 +182,7 @@
         </template>
       </template>
     </a-table>
-  </div>
+  </a-card>
 </template>
 
 <script lang="ts" setup>
@@ -417,14 +417,6 @@ const formatSource = (source?: string): string => {
 </script>
 
 <style scoped>
-.trade-table-card {
-  background: #ffffff;
-  border-radius: 10px;
-  padding: 20px;
-  border: 1px solid #f1f5f9;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
-}
-
 .trade-toolbar-row {
   display: flex;
   justify-content: space-between;

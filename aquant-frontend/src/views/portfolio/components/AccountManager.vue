@@ -1,7 +1,7 @@
 <template>
   <div class="account-manager-cards">
     <!-- 券商账户管理卡片 -->
-    <div class="mgmt-card account-mgmt-card">
+    <a-card :body-style="{ padding: '18px 20px' }">
       <div class="mgmt-header">
         <a-button type="primary" @click="openAccountModal()">
           <template #icon><PlusOutlined /></template>
@@ -63,7 +63,7 @@
           </template>
         </template>
       </a-table>
-    </div>
+    </a-card>
 
     <!-- 券商账户弹窗 -->
     <a-modal
@@ -432,14 +432,6 @@ const handleSaveCash = async () => {
 .account-manager-cards {
   display: flex;
   flex-direction: column;
-}
-
-.mgmt-card {
-  background: #ffffff;
-  border-radius: 10px;
-  padding: 18px 20px;
-  border: 1px solid #f1f5f9;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
 }
 
 .mgmt-header {
