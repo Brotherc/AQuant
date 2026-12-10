@@ -1057,8 +1057,11 @@
 }
 
 .ant-segmented .ant-segmented-item:hover:not(.ant-segmented-item-selected):not(.ant-segmented-item-disabled) {
-  color: #0f172a;
-  background: transparent;
+  color: #0f172a !important;
+}
+
+.ant-segmented .ant-segmented-item:hover:not(.ant-segmented-item-selected):not(.ant-segmented-item-disabled)::after {
+  background-color: transparent !important;
 }
 
 .ant-segmented .ant-segmented-item-selected,
