@@ -7,7 +7,7 @@
           <div class="strategy-sidebar__title">
             <span>策略列表</span>
           </div>
-          <span class="strategy-count-badge">{{ strategyList.length }} 个策略</span>
+          <a-tag :bordered="false" style="margin: 0; font-size: 11px;">{{ strategyList.length }} 个策略</a-tag>
         </div>
 
         <div class="strategy-menu-list">
@@ -187,15 +187,6 @@ onMounted(() => {
   font-size: 14px;
   font-weight: 600;
   color: #334155;
-}
-
-.strategy-count-badge {
-  font-size: 11px;
-  font-weight: 500;
-  color: #64748b;
-  background: #f1f5f9;
-  padding: 1px 7px;
-  border-radius: 6px;
 }
 
 .strategy-menu-list {

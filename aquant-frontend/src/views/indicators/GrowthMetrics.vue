@@ -217,7 +217,7 @@
 
               <!-- 所属行业 -->
               <template v-else-if="column.key === 'industry'">
-                <span class="industry-badge">{{ record.industry || '-' }}</span>
+                <a-tag :bordered="false" style="margin: 0;">{{ record.industry || '-' }}</a-tag>
               </template>
 
               <!-- 基本每股收益增长率 (TTM) -->
@@ -247,12 +247,13 @@
                   <span class="score-num" :class="getScoreColorClass(record.growthScore)">
                     {{ formatGrowthScore(record.growthScore) }}
                   </span>
-                  <span
-                    class="quality-badge"
-                    :class="getQualityBadgeClass(record.growthScore, record.growthLevel)"
+                  <a-tag
+                    :color="getQualityBadgeColor(record.growthScore, record.growthLevel)"
+                    :bordered="false"
+                    style="margin: 0; font-size: 11px; line-height: 18px; padding: 1px 6px;"
                   >
                     {{ record.growthLevel || getQualityLevelText(record.growthScore) }}
-                  </span>
+                  </a-tag>
                 </div>
               </template>
 
@@ -329,9 +330,13 @@
               <div class="quality-position-card">
                 <div class="quality-score-display">
                   <span class="quality-score-num">{{ formatGrowthScore(selectedStock.growthScore) }}</span>
-                  <span class="quality-score-tag" :class="getQualityBadgeClass(selectedStock.growthScore, selectedStock.growthLevel)">
+                  <a-tag
+                    :color="getQualityBadgeColor(selectedStock.growthScore, selectedStock.growthLevel)"
+                    :bordered="false"
+                    style="margin: 0;"
+                  >
                     {{ selectedStock.growthLevel || getQualityLevelText(selectedStock.growthScore) }}
-                  </span>
+                  </a-tag>
                 </div>
 
                 <!-- 4 档刻度指示条 -->
@@ -721,13 +726,13 @@ const getBarWidth = (val: any, maxScale: number) => {
   return Math.min(100, Math.round((num / maxScale) * 100));
 };
 
-const getQualityBadgeClass = (score: any, level?: string) => {
-  if (level === '数据不足' || score == null || score === '') return 'quality-badge--insufficient';
+const getQualityBadgeColor = (score: any, level?: string) => {
+  if (level === '数据不足' || score == null || score === '') return 'default';
   const s = Number(score);
-  if (level === '优秀' || s >= 80) return 'quality-badge--excellent';
-  if (level === '良好' || s >= 65) return 'quality-badge--good';
-  if (level === '中等' || s >= 50) return 'quality-badge--mid';
-  return 'quality-badge--poor';
+  if (level === '优秀' || s >= 80) return 'green';
+  if (level === '良好' || s >= 65) return 'blue';
+  if (level === '中等' || s >= 50) return 'orange';
+  return 'red';
 };
 
 const getQualityLevelText = (score: any) => {
@@ -1217,15 +1222,6 @@ onMounted(() => {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-.industry-badge {
-  display: inline-block;
-  padding: 2px 8px;
-  background: #f1f5f9;
-  color: #475569;
-  border-radius: 4px;
-  font-size: 12px;
-}
-
 /* 指标数值 */
 .metric-value {
   font-weight: 600;
@@ -1264,45 +1260,6 @@ onMounted(() => {
 
 .score-num--insufficient {
   color: #94a3b8;
-}
-
-.quality-badge {
-  display: inline-block;
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-size: 11px;
-  font-weight: 500;
-}
-
-.quality-badge--large {
-  padding: 3px 10px;
-  font-size: 12px;
-  border-radius: 6px;
-}
-
-.quality-badge--excellent {
-  background: #ecfdf5;
-  color: #059669;
-}
-
-.quality-badge--good {
-  background: #eff6ff;
-  color: #2563eb;
-}
-
-.quality-badge--mid {
-  background: #fffbeb;
-  color: #d97706;
-}
-
-.quality-badge--poor {
-  background: #fef2f2;
-  color: #dc2626;
-}
-
-.quality-badge--insufficient {
-  background: #f1f5f9;
-  color: #64748b;
 }
 
 .conclusion-text {
@@ -1505,13 +1462,6 @@ onMounted(() => {
   color: #0f172a;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-}
-
-.quality-score-tag {
-  padding: 2px 8px;
-  border-radius: 12px;
-  font-size: 11px;
-  font-weight: 600;
 }
 
 /* 4 档刻度指示条 */

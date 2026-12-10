@@ -1289,84 +1289,88 @@
 }
 
 /* ========================================
-   Tag 标签组件 - Apple Style
+   Tag 标签组件 - 浅灰蓝 Slate 与金融语义色系
    ======================================== */
 
 .ant-tag {
-  border-radius: var(--radius-sm) !important;
-  font-size: var(--font-size-xs) !important;
-  padding: 2px 8px !important;
-  border-width: 1px !important;
-  border-style: solid !important;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 20px;
+  padding: 1px 8px;
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #475569;
+  font-weight: 500;
 }
 
-/* 交易信号标签 - 边框样式 */
-.signal-tag-buy {
-  background: transparent !important;
-  border-color: #EF4444 !important;
-  color: #EF4444 !important;
-}
-
-.signal-tag-sell {
-  background: transparent !important;
-  border-color: #10B981 !important;
-  color: #10B981 !important;
-}
-
-.signal-tag-hold {
-  background: transparent !important;
-  border-color: #6B7280 !important;
-  color: #6B7280 !important;
-}
-
-.signal-tag-default {
-  background: rgba(120, 146, 181, 0.06) !important;
-  border-color: var(--color-border) !important;
-  color: var(--color-text-secondary) !important;
-}
-
-/* 自定义颜色标签 - 边框样式 */
-.ant-tag[style*="#EF4444"] {
-  background: transparent !important;
-  border-color: #EF4444 !important;
-  color: #EF4444 !important;
-}
-
-.ant-tag[style*="#10B981"] {
-  background: transparent !important;
-  border-color: #10B981 !important;
-  color: #10B981 !important;
-}
-
-.ant-tag[style*="#6B7280"] {
-  background: transparent !important;
-  border-color: #6B7280 !important;
-  color: #6B7280 !important;
-}
-
-/* 预设颜色标签 */
-.ant-tag-success {
-  background: rgba(16, 185, 129, 0.1) !important;
-  border-color: #10B981 !important;
-  color: #10B981 !important;
-}
-
-.ant-tag-warning {
-  background: rgba(245, 158, 11, 0.1) !important;
-  border-color: #F59E0B !important;
-  color: #F59E0B !important;
-}
-
-.ant-tag-error {
-  background: rgba(239, 68, 68, 0.1) !important;
-  border-color: #EF4444 !important;
-  color: #EF4444 !important;
+.ant-tag.ant-tag-borderless {
+  border-color: transparent !important;
 }
 
 .ant-tag-default {
-  background: rgba(120, 146, 181, 0.06) !important;
-  border-color: var(--color-border) !important;
-  color: var(--color-text-secondary) !important;
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #475569;
+}
+
+.ant-tag-default.ant-tag-borderless {
+  background: #f1f5f9;
+}
+
+.ant-tag-success,
+.ant-tag-green {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #16a34a;
+}
+
+.ant-tag-warning,
+.ant-tag-orange,
+.ant-tag-gold {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #d97706;
+}
+
+.ant-tag-error,
+.ant-tag-red {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+
+.ant-tag-processing,
+.ant-tag-blue {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #2563eb;
+}
+
+.ant-tag-purple,
+.ant-tag-geekblue {
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+  color: #6d28d9;
+}
+
+/* 交易信号标签（无边框柔和风格） */
+.signal-tag-buy {
+  background: #fee2e2;
+  border-color: transparent;
+  color: #dc2626;
+}
+
+.signal-tag-sell {
+  background: #dcfce7;
+  border-color: transparent;
+  color: #16a34a;
+}
+
+.signal-tag-hold,
+.signal-tag-default {
+  background: #f1f5f9;
+  border-color: transparent;
+  color: #64748b;
 }
 
 /* 日期范围中段使用浅色，避免黑色主题强调色遮住日期。 */

@@ -31,7 +31,7 @@
 
         <!-- 导入类型 -->
         <template v-else-if="column.dataIndex === 'sourceType'">
-          <span class="type-pill">文件导入</span>
+          <a-tag>文件导入</a-tag>
         </template>
 
         <!-- 文件名 -->
@@ -172,15 +172,6 @@ const handleReverse = async (batchIdOrNo: number | string) => {
 .account-name-text {
   font-size: 13px;
   color: #1e293b;
-}
-
-.type-pill {
-  font-size: 11px;
-  background: #f8fafc;
-  color: #475569;
-  padding: 2px 8px;
-  border-radius: 4px;
-  border: 1px solid #e2e8f0;
 }
 
 .file-name-text {

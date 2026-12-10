@@ -5,7 +5,7 @@
       <div class="stock-main-info">
         <h2 class="stock-title">
           {{ stock.stockName }}
-          <a-tag class="stock-code-tag">{{ stock.stockCode }}</a-tag>
+          <a-tag>{{ stock.stockCode }}</a-tag>
         </h2>
         <div class="price-row" :class="getPriceColor(displayChangePercent)">
           <span class="latest-price">{{ displayPrice.toFixed(2) }}</span>
@@ -2538,19 +2538,6 @@ onUnmounted(() => {
   gap: 10px;
   margin: 0;
   color: var(--color-text-primary);
-}
-
-.stock-code-tag {
-  margin-inline-end: 0;
-  padding: 2px 10px;
-  border-radius: var(--radius-md);
-  background: rgba(76, 127, 184, 0.08);
-  border-color: rgba(76, 127, 184, 0.18);
-  color: var(--color-accent);
-  font-size: 12px;
-  font-weight: var(--font-weight-semibold);
-  font-family: var(--font-family-mono);
-  line-height: 20px;
 }
 
 .price-row {

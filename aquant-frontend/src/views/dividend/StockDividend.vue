@@ -251,12 +251,13 @@
           <div class="detail-drawer__stock-title">
             <span class="stock-title__name">{{ selectedStock.stockName }}</span>
             <span class="stock-title__code">{{ selectedStock.stockCode }}</span>
-            <span
-              class="quality-badge"
-              :class="getQualityBadgeClass(selectedStock.dividendScore, selectedStock.dividendLevel)"
+            <a-tag
+              :color="getQualityBadgeColor(selectedStock.dividendScore, selectedStock.dividendLevel)"
+              :bordered="false"
+              style="margin: 0;"
             >
               {{ selectedStock.dividendLevel || '数据不足' }}
-            </span>
+            </a-tag>
           </div>
           <CloseOutlined class="detail-drawer__close-btn" @click="selectedStock = null" title="关闭详情" />
         </div>
@@ -300,7 +301,7 @@
                     <td>{{ item.recordDate || '-' }}</td>
                     <td>{{ item.exDividendDate || '-' }}</td>
                     <td>
-                      <span class="plan-status-badge">{{ item.planStatus || '实施分配' }}</span>
+                      <a-tag :bordered="false" style="margin: 0;">{{ item.planStatus || '实施分配' }}</a-tag>
                     </td>
                   </tr>
                 </tbody>
@@ -486,13 +487,13 @@ const getScoreColorClass = (score: any) => {
   return 'score-num--low';
 };
 
-const getQualityBadgeClass = (score: any, level?: string) => {
-  if (score == null || score === '' || level === '数据不足') return 'quality-badge--insufficient';
+const getQualityBadgeColor = (score: any, level?: string) => {
+  if (score == null || score === '' || level === '数据不足') return 'default';
   const s = Number(score);
-  if (level === '优质分红' || s >= 80) return 'quality-badge--excellent';
-  if (level === '稳健分红' || s >= 65) return 'quality-badge--good';
-  if (level === '分红观察' || s >= 50) return 'quality-badge--mid';
-  return 'quality-badge--poor';
+  if (level === '优质分红' || s >= 80) return 'green';
+  if (level === '稳健分红' || s >= 65) return 'blue';
+  if (level === '分红观察' || s >= 50) return 'orange';
+  return 'red';
 };
 
 // 交互与数据请求
@@ -844,39 +845,6 @@ onMounted(() => {
   color: #94a3b8;
 }
 
-.quality-badge {
-  display: inline-block;
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-size: 11px;
-  font-weight: 500;
-}
-
-.quality-badge--excellent {
-  background: #ecfdf5;
-  color: #059669;
-}
-
-.quality-badge--good {
-  background: #eff6ff;
-  color: #2563eb;
-}
-
-.quality-badge--mid {
-  background: #fffbeb;
-  color: #d97706;
-}
-
-.quality-badge--poor {
-  background: #fef2f2;
-  color: #dc2626;
-}
-
-.quality-badge--insufficient {
-  background: #f1f5f9;
-  color: #64748b;
-}
-
 .conclusion-text {
   color: #64748b;
   font-size: 12px;
@@ -1022,15 +990,6 @@ onMounted(() => {
 .dividend-history-table th:first-child,
 .dividend-history-table td:first-child {
   text-align: left;
-}
-
-.plan-status-badge {
-  display: inline-block;
-  padding: 1px 4px;
-  background: #f1f5f9;
-  color: #475569;
-  border-radius: 4px;
-  font-size: 10px;
 }
 
 /* 底部操作固定条 */

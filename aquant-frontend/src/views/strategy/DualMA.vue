@@ -124,10 +124,10 @@
         >
           <template #bodyCell="{ column, text, record }">
             <template v-if="column.key === 'code'">
-              <a-tag :bordered="false" class="stock-code-tag">{{ text }}</a-tag>
+              <a-tag :bordered="false">{{ text }}</a-tag>
             </template>
             <template v-if="column.key === 'signal'">
-              <a-tag :bordered="false" :class="['signal-tag', getSignalLabel(text).class]">
+              <a-tag :bordered="false" :class="getSignalLabel(text).class">
                 {{ getSignalLabel(text).text }}
               </a-tag>
             </template>
@@ -148,8 +148,7 @@
               <a-tag
                 v-if="text"
                 :bordered="false"
-                class="reliability-tag"
-                :class="`reliability-tag--${getReliabilityClass(text)}`"
+                :color="getReliabilityColor(text)"
               >
                 {{ text }}
               </a-tag>
@@ -349,10 +348,9 @@ const getSignalLabel = (signal: string) => {
   return map[signal] || { text: signal, class: 'signal-tag-default' };
 };
 
-const getReliabilityClass = (val: string) => {
-  if (val === '高') return 'high';
-  if (val === '中') return 'mid';
-  if (val?.startsWith('低')) return 'low';
+const getReliabilityColor = (val: string) => {
+  if (val === '高') return 'red';
+  if (val === '中') return 'orange';
   return 'default';
 };
 
@@ -538,72 +536,6 @@ onMounted(async () => {
 .strategy-search-form-submit :deep(.ant-form-item-control-input-content) {
   display: flex;
   justify-content: flex-end;
-}
-
-.stock-code-tag {
-  background: #f1f5f9 !important;
-  border: none !important;
-  color: #475569;
-  font-weight: 500;
-  font-size: 12px;
-  padding: 2px 8px;
-  border-radius: 4px;
-}
-
-.signal-tag {
-  border: none !important;
-  font-weight: 500;
-  font-size: 12px;
-  padding: 2px 8px;
-  border-radius: 4px;
-}
-
-.signal-tag-buy {
-  background-color: #fee2e2 !important;
-  color: #dc2626 !important;
-}
-
-.signal-tag-sell {
-  background-color: #dcfce7 !important;
-  color: #16a34a !important;
-}
-
-.signal-tag-hold {
-  background-color: #f1f5f9 !important;
-  color: #64748b !important;
-}
-
-.signal-tag-default {
-  background-color: #f1f5f9 !important;
-  color: #64748b !important;
-}
-
-.reliability-tag {
-  border: none !important;
-  font-weight: 500;
-  font-size: 12px;
-  padding: 2px 8px;
-  border-radius: 4px;
-}
-
-.reliability-tag--high {
-  background-color: #fee2e2 !important;
-  color: #dc2626 !important;
-}
-
-.reliability-tag--mid {
-  background-color: #fef3c7 !important;
-  color: #d97706 !important;
-}
-
-.reliability-tag--low {
-  background-color: #f1f5f9 !important;
-  color: #64748b !important;
-}
-
-.reliability-tag--default {
-  background-color: #f1f5f9 !important;
-  color: #94a3b8 !important;
 }
 
 .strategy-info h3 {

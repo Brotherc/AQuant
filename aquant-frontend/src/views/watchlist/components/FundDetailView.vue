@@ -5,7 +5,7 @@
       <div class="fund-main-info">
         <h2 class="fund-title">
           {{ stock.stockName }}
-          <a-tag class="fund-code-tag">{{ stock.stockCode }}</a-tag>
+          <a-tag>{{ stock.stockCode }}</a-tag>
           <a-tag v-if="stock.fundType" color="blue">{{ stock.fundType }}</a-tag>
         </h2>
         <div class="price-row" :class="getPriceColor(stock.changePercent)">
@@ -154,13 +154,6 @@ onMounted(() => {
   display: flex;
   align-items: center;
   gap: 8px;
-}
-
-.fund-code-tag {
-  font-family: var(--font-family-mono);
-  font-size: 13px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--color-border);
 }
 
 .price-row {

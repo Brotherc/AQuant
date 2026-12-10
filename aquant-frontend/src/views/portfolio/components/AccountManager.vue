@@ -21,9 +21,9 @@
       >
         <template #bodyCell="{ column, record }">
           <template v-if="column.dataIndex === 'accountType'">
-            <span class="account-type-tag">
+            <a-tag>
               {{ ACCOUNT_TYPE_LABELS[record.accountType as AccountType] || '证券账户' }}
-            </span>
+            </a-tag>
           </template>
 
           <template v-else-if="column.dataIndex === 'brokerCode'">
@@ -465,15 +465,6 @@ const handleSaveCash = async () => {
   font-family: 'DIN Alternate', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 12px;
   color: #64748b;
-}
-
-.account-type-tag {
-  font-size: 11px;
-  background: #f8fafc;
-  color: #475569;
-  padding: 2px 8px;
-  border-radius: 4px;
-  border: 1px solid #e2e8f0;
 }
 
 .text-muted {

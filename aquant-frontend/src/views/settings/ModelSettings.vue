@@ -207,7 +207,7 @@
                 <template #bodyCell="{ column, record }">
                   <!-- 模型标识 -->
                   <template v-if="column.key === 'modelName'">
-                    <span class="model-code-tag">{{ record.model_name }}</span>
+                    <a-tag class="model-code-tag">{{ record.model_name }}</a-tag>
                   </template>
 
                   <!-- 连通性测试状态 -->
@@ -1139,8 +1139,7 @@ onBeforeUnmount(() => {
 
 .model-code-tag {
   font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
-  font-size: 11px;
-  color: #64748b;
+  margin: 0;
 }
 
 .model-table-text {

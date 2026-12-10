@@ -215,7 +215,7 @@
 
               <!-- 所属行业 -->
               <template v-else-if="column.dataIndex === 'industry'">
-                <span class="industry-badge">{{ record.industry || '-' }}</span>
+                <a-tag :bordered="false" style="margin: 0;">{{ record.industry || '-' }}</a-tag>
               </template>
 
               <!-- PE (TTM) -->
@@ -244,12 +244,13 @@
                   <span class="score-num" :class="getScoreColorClass(record.valuationScore)">
                     {{ formatValuationScore(record.valuationScore) }}
                   </span>
-                  <span
-                    class="quality-badge"
-                    :class="getValuationBadgeClass(record.valuationScore, record.valuationLevel)"
+                  <a-tag
+                    :color="getValuationBadgeColor(record.valuationScore, record.valuationLevel)"
+                    :bordered="false"
+                    style="margin: 0; font-size: 11px; line-height: 18px; padding: 1px 6px;"
                   >
                     {{ record.valuationLevel || getValuationLevelText(record.valuationScore) }}
-                  </span>
+                  </a-tag>
                 </div>
               </template>
 
@@ -316,9 +317,13 @@
               <div class="quality-position-card">
                 <div class="quality-score-display">
                   <span class="quality-score-num">{{ formatValuationScore(selectedStock.valuationScore) }}</span>
-                  <span class="quality-score-tag" :class="getValuationBadgeClass(selectedStock.valuationScore, selectedStock.valuationLevel)">
+                  <a-tag
+                    :color="getValuationBadgeColor(selectedStock.valuationScore, selectedStock.valuationLevel)"
+                    :bordered="false"
+                    style="margin: 0;"
+                  >
                     {{ selectedStock.valuationLevel || getValuationLevelText(selectedStock.valuationScore) }}
-                  </span>
+                  </a-tag>
                 </div>
 
                 <!-- 5 档刻度指示条 -->
@@ -694,13 +699,13 @@ const getValuationLevelText = (score: any) => {
   return '高估';
 };
 
-const getValuationBadgeClass = (score: any, level?: string) => {
-  if (score == null || score === '' || level === '数据不足' || level === '不适用') return 'quality-badge--insufficient';
+const getValuationBadgeColor = (score: any, level?: string) => {
+  if (score == null || score === '' || level === '数据不足' || level === '不适用') return 'default';
   const s = Number(score || 0);
-  if (level === '低估' || level === '偏低估' || s >= 65) return 'quality-badge--excellent';
-  if (level === '合理' || s >= 45) return 'quality-badge--good';
-  if (level === '偏高估' || s >= 30) return 'quality-badge--mid';
-  return 'quality-badge--poor';
+  if (level === '低估' || level === '偏低估' || s >= 65) return 'green';
+  if (level === '合理' || s >= 45) return 'blue';
+  if (level === '偏高估' || s >= 30) return 'orange';
+  return 'red';
 };
 
 const getScoreColorClass = (score: any) => {
@@ -1217,15 +1222,6 @@ onMounted(() => {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-.industry-badge {
-  display: inline-block;
-  padding: 2px 8px;
-  background: #f1f5f9;
-  color: #475569;
-  border-radius: 4px;
-  font-size: 12px;
-}
-
 .metric-cell {
   display: flex;
   flex-direction: column;
@@ -1281,39 +1277,6 @@ onMounted(() => {
 
 .score-num--insufficient {
   color: #94a3b8;
-}
-
-.quality-badge {
-  display: inline-block;
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-size: 11px;
-  font-weight: 500;
-}
-
-.quality-badge--excellent {
-  background: #ecfdf5;
-  color: #059669;
-}
-
-.quality-badge--good {
-  background: #eff6ff;
-  color: #2563eb;
-}
-
-.quality-badge--mid {
-  background: #fffbeb;
-  color: #d97706;
-}
-
-.quality-badge--poor {
-  background: #fef2f2;
-  color: #dc2626;
-}
-
-.quality-badge--insufficient {
-  color: #64748b;
-  background: #f1f5f9;
 }
 
 .conclusion-text {
@@ -1516,13 +1479,6 @@ onMounted(() => {
   color: #0f172a;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-}
-
-.quality-score-tag {
-  padding: 2px 8px;
-  border-radius: 12px;
-  font-size: 11px;
-  font-weight: 600;
 }
 
 /* 5 档刻度指示条 */

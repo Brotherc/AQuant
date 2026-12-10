@@ -105,10 +105,10 @@
         >
           <template #bodyCell="{ column, text, record }">
             <template v-if="column.key === 'code'">
-              <a-tag :bordered="false" class="stock-code-tag">{{ text }}</a-tag>
+              <a-tag :bordered="false">{{ text }}</a-tag>
             </template>
             <template v-else-if="column.key === 'signal'">
-              <a-tag :bordered="false" :class="['signal-tag', getSignalLabel(text).class]">
+              <a-tag :bordered="false" :class="getSignalLabel(text).class">
                 {{ getSignalLabel(text).text }}
               </a-tag>
             </template>
@@ -130,7 +130,7 @@
               </span>
             </template>
             <template v-else-if="column.key === 'reliability'">
-              <a-tag v-if="text" :bordered="false" :class="['reliability-tag', `is-${getReliabilityClass(text)}`]">
+              <a-tag v-if="text" :bordered="false" :color="getReliabilityColor(text)">
                 {{ text }}
               </a-tag>
               <span v-else>-</span>
@@ -370,7 +370,7 @@ const getSignalLabel = (signal: string) => ({
   HOLD: { text: '无', class: 'signal-tag-hold' },
 }[signal] || { text: signal, class: 'signal-tag-hold' });
 
-const getReliabilityClass = (value: string) => value === '高' ? 'high' : value === '中' ? 'mid' : value.startsWith('低') ? 'low' : 'default';
+const getReliabilityColor = (value: string) => value === '高' ? 'red' : value === '中' ? 'orange' : 'default';
 const getValueClass = (value?: number) => value != null && value > 0 ? 'value-up' : value != null && value < 0 ? 'value-down' : '';
 const getPositionClass = (value?: number) => value != null && value > 0 ? 'value-up' : value != null && value < 0 ? 'value-down' : '';
 const formatPosition = (value?: number) => value == null ? '-' : value > 0 ? `加仓 ${value} 格` : value < 0 ? `减仓 ${Math.abs(value)} 格` : '基准仓位';

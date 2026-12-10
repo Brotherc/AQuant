@@ -105,7 +105,7 @@
         <div class="header-left">
           <div class="stock-title-row">
             <span class="main-stock-name">{{ selectedBoard.sectorName }}</span>
-            <span class="board-badge" v-if="selectedBoard.tradeDate">{{ selectedBoard.tradeDate }}</span>
+            <a-tag :bordered="false" v-if="selectedBoard.tradeDate">{{ selectedBoard.tradeDate }}</a-tag>
           </div>
           <div class="stock-price-row" :class="getPriceColorClass(selectedBoard.changePercent)">
             <span class="main-latest-price" v-if="selectedBoard.averagePrice != null">
@@ -778,14 +778,6 @@ watch(() => route.query.industry, industry => {
   font-size: 22px;
   font-weight: 700;
   color: #0f172a;
-}
-
-.board-badge {
-  font-size: 11px;
-  color: #64748b;
-  background: #f1f5f9;
-  padding: 2px 8px;
-  border-radius: 4px;
 }
 
 .stock-price-row {

@@ -9,7 +9,7 @@
 
     <Teleport to="#page-header-extra" v-if="isMounted">
       <div class="page-header-extra-actions">
-        <span class="source-badge">{{ source === 'EM' ? '东方财富' : '同花顺' }}</span>
+        <a-tag :bordered="false">{{ source === 'EM' ? '东方财富' : '同花顺' }}</a-tag>
         <span v-if="lastRefreshTime" class="refresh-time-text">更新于 {{ lastRefreshTime }}</span>
         <a-button
           :loading="refreshLoading"
@@ -28,7 +28,7 @@
           <div class="header-left">
             <div class="stock-title-row">
               <span class="main-stock-name">{{ selectedBoard.sectorName }}</span>
-              <span v-if="selectedBoard.tradeDate" class="board-badge">{{ selectedBoard.tradeDate }}</span>
+              <a-tag v-if="selectedBoard.tradeDate" :bordered="false">{{ selectedBoard.tradeDate }}</a-tag>
             </div>
             <div class="stock-price-row" :class="getPriceColorClass(selectedBoard.changePercent)">
               <span v-if="selectedBoard.averagePrice != null" class="main-latest-price">
@@ -483,14 +483,6 @@ watch(industryName, async () => {
   font-size: 12px;
 }
 
-.source-badge {
-  padding: 2px 8px;
-  color: #475569;
-  background: #f1f5f9;
-  border-radius: 4px;
-  font-size: 12px;
-}
-
 .detail-source-notice {
   margin-bottom: 12px;
 }
@@ -542,14 +534,6 @@ watch(industryName, async () => {
   color: #0f172a;
   font-size: 22px;
   font-weight: 700;
-}
-
-.board-badge {
-  padding: 2px 8px;
-  color: #64748b;
-  background: #f1f5f9;
-  border-radius: 4px;
-  font-size: 11px;
 }
 
 .main-latest-price {

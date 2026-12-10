@@ -124,18 +124,18 @@
             <div class="stock-name" :title="fund.fundName">{{ fund.fundName }}</div>
             <div class="fund-sub-row">
               <span class="stock-code">{{ fund.fundCode }}</span>
-              <span class="fund-type-tag" v-if="fund.fundType">{{ fund.fundType }}</span>
+              <a-tag color="blue" :bordered="false" class="fund-type-tag" v-if="fund.fundType">{{ fund.fundType }}</a-tag>
             </div>
           </div>
 
           <!-- 右侧限额状态 -->
           <div class="fund-status-col">
-            <span
+            <a-tag
+              :color="getLimitStatusColor(fund)"
               class="fund-limit-badge"
-              :class="getLimitStatusClass(fund)"
             >
               {{ getLimitStatusText(fund) }}
-            </span>
+            </a-tag>
           </div>
         </div>
       </div>
@@ -170,7 +170,7 @@
           <div class="stock-title-row">
             <span class="main-stock-name">{{ selectedFund.fundName }}</span>
             <span class="main-stock-code">{{ selectedFund.fundCode }}</span>
-            <a-tag color="blue" class="main-fund-type-tag">{{ selectedFund.fundType }}</a-tag>
+            <a-tag color="blue">{{ selectedFund.fundType }}</a-tag>
           </div>
           <div class="fund-quick-metrics">
             <span class="metric-item">
@@ -551,6 +551,13 @@ const formatOfficialLimit = (
 };
 
 // 状态样式与文本
+const getLimitStatusColor = (fund: FundInfoVO) => {
+  if (fund.officialPurchaseStatus === 'SUSPENDED') return 'red';
+  if (fund.officialPurchaseStatus === 'LIMITED') return 'orange';
+  if (fund.officialPurchaseStatus === 'OPEN') return 'green';
+  return 'default';
+};
+
 const getLimitStatusClass = (fund: FundInfoVO) => {
   if (fund.officialPurchaseStatus === 'SUSPENDED') return 'limit-badge-danger';
   if (fund.officialPurchaseStatus === 'LIMITED') return 'limit-badge-warn';
@@ -925,11 +932,11 @@ onMounted(() => {
 }
 
 .fund-type-tag {
-  font-size: 10px;
-  color: #3b82f6;
-  background: #eff6ff;
-  padding: 0 4px;
-  border-radius: 3px;
+  font-size: 10px !important;
+  line-height: 16px !important;
+  padding: 0 4px !important;
+  margin: 0 !important;
+  border-radius: 3px !important;
 }
 
 .fund-status-col {
@@ -937,10 +944,10 @@ onMounted(() => {
 }
 
 .fund-limit-badge {
-  font-size: 11px;
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-weight: 500;
+  font-size: 11px !important;
+  line-height: 18px !important;
+  padding: 1px 6px !important;
+  margin: 0 !important;
 }
 
 .limit-badge-warn {
@@ -1040,11 +1047,6 @@ onMounted(() => {
   color: #64748b;
   font-family: var(--font-family-mono, monospace);
   font-weight: 500;
-}
-
-.main-fund-type-tag {
-  border-radius: 4px;
-  margin-left: 2px;
 }
 
 .fund-quick-metrics {

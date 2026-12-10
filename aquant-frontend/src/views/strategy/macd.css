@@ -13,52 +13,8 @@
 .field-signal, .field-years { width: 95px; }
 .field-reliability { width: 110px; }
 .field-watchlist { width: 125px; }
-.stock-code-tag { color: #334155; background: #f1f5f9; font-variant-numeric: tabular-nums; }
-.signal-tag {
-  padding: 2px 8px;
-  border: none !important;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: 500;
-}
-.signal-tag-buy {
-  color: #dc2626 !important;
-  background-color: #fee2e2 !important;
-}
-.signal-tag-sell {
-  color: #16a34a !important;
-  background-color: #dcfce7 !important;
-}
-.signal-tag-hold,
-.signal-tag-default {
-  color: #64748b !important;
-  background-color: #f1f5f9 !important;
-}
 .value-up { color: #ef4444; }
 .value-down { color: #10b981; }
-.reliability-tag {
-  padding: 2px 8px;
-  border: none !important;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: 500;
-}
-.reliability-tag.is-high {
-  color: #dc2626 !important;
-  background-color: #fee2e2 !important;
-}
-.reliability-tag.is-mid {
-  color: #d97706 !important;
-  background-color: #fef3c7 !important;
-}
-.reliability-tag.is-low {
-  color: #64748b !important;
-  background-color: #f1f5f9 !important;
-}
-.reliability-tag.is-default {
-  color: #94a3b8 !important;
-  background-color: #f1f5f9 !important;
-}
 .strategy-info { color: #475569; line-height: 1.75; }
 .strategy-info h3 { margin: 18px 0 8px; color: #1e293b; font-size: 15px; }
 .strategy-info h3:first-child { margin-top: 0; }

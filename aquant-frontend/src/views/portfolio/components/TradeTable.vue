@@ -94,9 +94,9 @@
 
         <!-- 交易类型 -->
         <template v-else-if="column.dataIndex === 'tradeType'">
-          <span class="custom-type-tag" :class="getTypeTagClass(record.tradeType)">
+          <a-tag :color="getTypeTagColor(record.tradeType)" :bordered="false">
             {{ getTradeTypeLabel(record.tradeType) }}
-          </span>
+          </a-tag>
         </template>
 
         <!-- 标的信息 -->
@@ -149,7 +149,7 @@
 
         <!-- 状态 -->
         <template v-else-if="column.dataIndex === 'status'">
-          <span class="status-tag status-normal">正常</span>
+          <a-tag color="green" :bordered="false">正常</a-tag>
         </template>
 
         <!-- 来源 -->
@@ -359,23 +359,22 @@ const getTradeTypeLabel = (type?: TradeType | string): string => {
   return TRADE_TYPE_LABELS[type as TradeType] || type;
 };
 
-const getTypeTagClass = (type?: TradeType | string): string => {
+const getTypeTagColor = (type?: TradeType | string): string => {
   switch (type) {
     case 'BUY':
     case 'SUBSCRIBE':
-      return 'type-tag-buy';
+      return 'red';
     case 'SELL':
     case 'REDEEM':
-      return 'type-tag-sell';
-    case 'TAX':
-    case 'FEE':
-      return 'type-tag-tax';
+      return 'green';
     case 'DIVIDEND_CASH':
     case 'DIVIDEND_SHARE':
     case 'INTEREST':
-      return 'type-tag-dividend';
+      return 'orange';
+    case 'TAX':
+    case 'FEE':
     default:
-      return 'type-tag-default';
+      return 'default';
   }
 };
 
@@ -480,38 +479,6 @@ const formatSource = (source?: string): string => {
   color: #1e293b;
 }
 
-.custom-type-tag {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-weight: 500;
-}
-
-.type-tag-buy {
-  background: #fef2f2;
-  color: #ef4444;
-}
-
-.type-tag-sell {
-  background: #f0fdf4;
-  color: #16a34a;
-}
-
-.type-tag-tax {
-  background: #f1f5f9;
-  color: #64748b;
-}
-
-.type-tag-dividend {
-  background: #fffbeb;
-  color: #d97706;
-}
-
-.type-tag-default {
-  background: #f8fafc;
-  color: #475569;
-}
-
 .stock-info-cell {
   display: flex;
   flex-direction: column;
@@ -553,14 +520,6 @@ const formatSource = (source?: string): string => {
   color: #64748b;
   text-decoration: underline;
   cursor: help;
-}
-
-.status-tag {
-  font-size: 11px;
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: #f0fdf4;
-  color: #16a34a;
 }
 
 .source-label {
