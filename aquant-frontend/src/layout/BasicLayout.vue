@@ -194,11 +194,14 @@
       />
       <a-form layout="vertical">
         <a-form-item label="在线时长" required>
-          <a-radio-group v-model:value="jywgForm.durationMinutes">
-            <a-radio-button :value="15">15 分钟</a-radio-button>
-            <a-radio-button :value="30">30 分钟</a-radio-button>
-            <a-radio-button :value="180">3 小时</a-radio-button>
-          </a-radio-group>
+          <a-segmented
+            v-model:value="jywgForm.durationMinutes"
+            :options="[
+              { label: '15 分钟', value: 15 },
+              { label: '30 分钟', value: 30 },
+              { label: '3 小时', value: 180 },
+            ]"
+          />
         </a-form-item>
         <a-form-item label="完整 Cookie 请求头字符串" required>
           <a-textarea
