@@ -93,7 +93,11 @@ description: AQuant 前端样式与交互统一规范，覆盖表格、操作列
 - **统一使用 `<a-tag>`**：行业标签、状态标签、交易类型、数据来源、模型/代码编号等标签统一使用 `<a-tag>`，需要无边框柔和底色时直接传 `:bordered="false"`（支持 `.ant-tag-borderless`），不再手写 `.industry-badge`、`.status-tag`、`.type-pill`、`.account-type-tag`、`.board-badge`、`.source-badge`、`.plan-status-badge` 等自定义 `<span>` 标签。
 - **配色统一**：`antd-apple.css` 已统一 `.ant-tag` 为 `6px` 圆角、`12px` 字号与 Slate 中性色（`#f8fafc` 底 / `#e2e8f0` 边 / `#475569` 字，无边框态 `#f1f5f9` 底），并对齐 `green`/`success`、`orange`/`warning`、`red`/`error`、`blue`/`processing`、`purple` 预设色及交易信号标签 `.signal-tag-buy/sell/hold`。
 
-## 8. 交付自检清单
+## 8. 标签页（`<a-tabs>`）规范
+- **使用场景与样式**：承载多个独立子面板（如不同数据表、明细页签）切换时统一使用 `<a-tabs>`，`antd-apple.css` 已统一其 Slate 配色（底部分割线 `#f1f5f9`、未选中 `#64748b`、悬停/选中 `#0f172a`、指示条 `#0f172a`）；页面局部仅允许按需调整 flex 高度撑满，禁止局部覆写颜色。
+- **与 `<a-segmented>` 区分**：轻量视图/时间周期/模式切换（如日K/周K、近1月/近1年）统一使用 `<a-segmented size="small">`，禁止手写 `.range-tabs`、`.period-tabs`。
+
+## 9. 交付自检清单
 
 1. 表格是否已设置正确的 `size`（主表 `middle` / 子表 `small`）且未多余加 `bordered`？
 2. 表格操作列是否统一使用 `<a-space :size="8">` + `<a-button size="small" class="table-op-btn">`（危险操作加 `danger`）？

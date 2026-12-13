@@ -1456,3 +1456,30 @@
   color: #cbd5e1 !important;
   cursor: not-allowed !important;
 }
+
+/* ========================================
+   Tabs 标签页组件 - 浅灰蓝 Slate 风格
+   ======================================== */
+
+.ant-tabs .ant-tabs-nav::before {
+  border-bottom-color: #f1f5f9;
+}
+
+.ant-tabs .ant-tabs-tab {
+  color: #64748b;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.ant-tabs .ant-tabs-tab:hover {
+  color: #0f172a;
+}
+
+.ant-tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.ant-tabs .ant-tabs-ink-bar {
+  background: #0f172a;
+}

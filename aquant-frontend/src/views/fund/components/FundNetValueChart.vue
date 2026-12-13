@@ -2,38 +2,19 @@
   <div class="fund-chart-wrapper">
     <!-- 顶部工具栏：时间区间 + MA 均线开关与图例 -->
     <div class="chart-toolbar">
-      <div class="range-tabs">
-        <span
-          class="range-tab-item"
-          :class="{ active: timeRange === '1M' }"
-          @click="changeRange('1M')"
-        >近1月</span>
-        <span
-          class="range-tab-item"
-          :class="{ active: timeRange === '3M' }"
-          @click="changeRange('3M')"
-        >近3月</span>
-        <span
-          class="range-tab-item"
-          :class="{ active: timeRange === '6M' }"
-          @click="changeRange('6M')"
-        >近6月</span>
-        <span
-          class="range-tab-item"
-          :class="{ active: timeRange === '1Y' }"
-          @click="changeRange('1Y')"
-        >近1年</span>
-        <span
-          class="range-tab-item"
-          :class="{ active: timeRange === '3Y' }"
-          @click="changeRange('3Y')"
-        >近3年</span>
-        <span
-          class="range-tab-item"
-          :class="{ active: timeRange === 'ALL' }"
-          @click="changeRange('ALL')"
-        >全部</span>
-      </div>
+      <a-segmented
+        :value="timeRange"
+        size="small"
+        :options="[
+          { label: '近1月', value: '1M' },
+          { label: '近3月', value: '3M' },
+          { label: '近6月', value: '6M' },
+          { label: '近1年', value: '1Y' },
+          { label: '近3年', value: '3Y' },
+          { label: '全部', value: 'ALL' },
+        ]"
+        @change="(val: string | number) => changeRange(val as '1M' | '3M' | '6M' | '1Y' | '3Y' | 'ALL')"
+      />
 
       <!-- 实时均线数值展示 -->
       <div class="ma-legend-bar" v-if="enableMA && currentMA">
@@ -383,41 +364,6 @@ onUnmounted(() => {
   flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 8px;
-}
-
-.range-tabs {
-  display: inline-flex;
-  align-items: center;
-  background: #f1f5f9;
-  border-radius: 6px;
-  padding: 2px;
-  border: 1px solid #edf2f7;
-}
-
-.range-tab-item {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 10px;
-  height: 24px;
-  line-height: 24px;
-  font-size: 12px;
-  color: #64748b;
-  border-radius: 4px;
-  cursor: pointer;
-  user-select: none;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.range-tab-item:hover {
-  color: #0f172a;
-}
-
-.range-tab-item.active {
-  background: #ffffff;
-  color: #0f172a;
-  font-weight: 700;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
 .ma-legend-bar {

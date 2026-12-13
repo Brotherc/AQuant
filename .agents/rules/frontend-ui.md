@@ -31,5 +31,8 @@ globs: aquant-frontend/**
 6. **标签与状态徽标规范**
    - 行业、状态、交易类型、来源、代码编号等标签统一使用 AntD 原生 `<a-tag>`（无边框场景加 `:bordered="false"`），配色由 `antd-apple.css` 统一对齐系统 Slate 中性色及柔和语义色（`default` / `green` / `orange` / `red` / `blue` / `purple`）；禁止在页面内重复手写 `.industry-badge`、`.status-tag`、`.type-pill` 等自定义 `<span>` 标签样式。
 
-7. **构建校验**
+7. **标签页（`<a-tabs>`）规范**
+   - 多面板内容切换（如子表格/明细页签）统一使用 `<a-tabs>`，样式复用 `antd-apple.css` 全局 Slate 配色（未选中 `#64748b`、悬停与激活 `#0f172a`、指示条 `#0f172a`、底部分割线 `#f1f5f9`）；禁止在页面局部覆写标签页颜色，也禁止用 `.range-tabs`、`.period-tabs` 等手写标签条替代周期分段切换（周期切换统一用 `<a-segmented>`）。
+
+8. **构建校验**
    - 每次修改前端代码后，必须运行 `npm --prefix aquant-frontend run build`（`vue-tsc -b && vite build`）确认无类型或构建错误。

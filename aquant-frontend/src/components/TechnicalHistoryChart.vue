@@ -1,17 +1,12 @@
 <template>
   <div v-if="instrumentCode" class="technical-history-chart" :aria-label="chartLabel">
     <div class="chart-toolbar">
-      <div class="period-tabs">
-        <span
-          v-for="period in periods"
-          :key="period.value"
-          class="period-tab-item"
-          :class="{ active: frequency === period.value }"
-          @click="changeFrequency(period.value)"
-        >
-          {{ period.label }}
-        </span>
-      </div>
+      <a-segmented
+        :value="frequency"
+        size="small"
+        :options="periods"
+        @change="(val: string | number) => changeFrequency(val as Frequency)"
+      />
 
       <div class="toolbar-right">
         <div v-if="currentMA" class="ma-legend-bar">
@@ -817,42 +812,6 @@ onUnmounted(() => {
   flex-wrap: wrap;
   gap: 10px 18px;
   min-width: 0;
-}
-
-.period-tabs {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-  background: #f1f5f9;
-  border-radius: 6px;
-  padding: 2px;
-  border: 1px solid #edf2f7;
-}
-
-.period-tab-item {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 10px;
-  height: 24px;
-  line-height: 24px;
-  font-size: 12px;
-  color: #64748b;
-  border-radius: 4px;
-  cursor: pointer;
-  user-select: none;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.period-tab-item:hover {
-  color: #0f172a;
-}
-
-.period-tab-item.active {
-  background: #ffffff;
-  color: #0f172a;
-  font-weight: 700;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
 .ma-legend-bar,
