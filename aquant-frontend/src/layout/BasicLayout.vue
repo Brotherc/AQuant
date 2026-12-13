@@ -144,6 +144,7 @@
     <a-modal
       v-model:open="cookieModalVisible"
       title="东财会话 Cookie"
+      width="680px"
       centered
       @ok="handleUpdateCookie"
       :confirm-loading="cookieSaving"
@@ -178,6 +179,7 @@
     <a-modal
       v-model:open="jywgModalVisible"
       title="交易 Cookie（东财证券网页交易）"
+      width="680px"
       centered
       @ok="handleUpdateJywgCookie"
       :confirm-loading="jywgSaving"
@@ -218,7 +220,10 @@
         </a-form-item>
       </a-form>
       <div class="cookie-help">
-        <p>获取方式：① 浏览器打开 jywg.eastmoneysec.com 并登录（滑块/验证码先完成）；② F12 → Network → 任意 jywg 查询请求 → 复制请求头完整 Cookie 和 URL 里的 validatekey 参数；③ 选择在线时长保存，立即生效。</p>
+        <p>获取方式：</p>
+        <p>① 浏览器打开 jywg.eastmoneysec.com 并登录（滑块/验证码先完成）。</p>
+        <p>② F12 → Network → 任意 jywg 查询请求 → 复制请求头完整 Cookie 和 URL 里的 validatekey 参数。</p>
+        <p>③ 选择在线时长保存，立即生效。</p>
         <p>到期后上游会话同步过期，持仓同步会提示重新获取；倒计时结束前更新即可。</p>
         <p>注意：交易 Cookie 与「东财 Cookie」（行情中心）是两个独立凭证，互不通用，需分别维护。</p>
       </div>
@@ -911,16 +916,17 @@ onUnmounted(() => {
 
 .cookie-help {
   margin-top: 4px;
-  padding: 10px 12px;
-  border-radius: var(--radius-md);
-  background: var(--color-bg-surface);
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
 }
 
 .cookie-help p {
   margin: 0 0 6px;
   font-size: 12px;
   line-height: 1.6;
-  color: var(--color-text-secondary);
+  color: #64748b;
 }
 
 .cookie-help p:last-child {
