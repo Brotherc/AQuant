@@ -243,7 +243,7 @@
     </a-modal>
 
     <a-drawer
-      v-model:visible="navDrawerVisible"
+      v-model:open="navDrawerVisible"
       placement="right"
       title="导航菜单"
       width="320"

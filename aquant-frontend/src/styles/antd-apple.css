@@ -880,7 +880,7 @@
 }
 
 /* ========================================
-   Drawer 抽屉组件 - Apple Style
+   Drawer 抽屉组件 - 浅灰蓝 Slate 风格
    ======================================== */
 
 .ant-drawer-mask {
@@ -894,34 +894,35 @@
 }
 
 .ant-drawer-content {
-  background: var(--color-bg-primary) !important;
+  background: #ffffff !important;
 }
 
 .ant-drawer-header {
-  background: var(--color-bg-secondary) !important;
-  border-bottom: 1px solid var(--color-divider) !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #f1f5f9 !important;
   padding: 16px 24px;
 }
 
 .ant-drawer-title {
-  color: var(--color-text-primary) !important;
-  font-weight: var(--font-weight-semibold);
+  color: #0f172a !important;
+  font-weight: 600;
   font-size: var(--font-size-lg);
 }
 
 .ant-drawer-body {
-  background: var(--color-bg-primary) !important;
-  color: var(--color-text-primary) !important;
+  background: #ffffff !important;
+  color: #0f172a !important;
   padding: 24px;
 }
 
 .ant-drawer-close {
-  color: var(--color-text-secondary) !important;
+  color: #64748b !important;
+  border-radius: 6px;
 }
 
 .ant-drawer-close:hover {
-  color: var(--color-text-primary) !important;
-  background: var(--color-bg-surface) !important;
+  color: #0f172a !important;
+  background: #f1f5f9 !important;
 }
 
 /* ========================================

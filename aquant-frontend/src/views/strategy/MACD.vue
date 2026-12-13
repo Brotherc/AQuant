@@ -146,7 +146,7 @@
       </div>
     </a-card>
 
-    <a-drawer v-model:visible="infoVisible" title="MACD策略" placement="right" width="420">
+    <a-drawer v-model:open="infoVisible" title="MACD策略" placement="right" width="440">
       <div class="strategy-info">
         <h3>计算方式</h3>
         <p><code>DIF = 快线EMA - 慢线EMA</code>，<code>DEA = DIF的信号线EMA</code>，MACD柱按 <code>2 × (DIF - DEA)</code> 计算。</p>
@@ -169,7 +169,7 @@
     </a-drawer>
 
     <a-drawer
-      v-model:visible="chartVisible"
+      v-model:open="chartVisible"
       :title="`个股历史行情 - ${currentStockName} (${currentStockCode})`"
       width="1200"
       destroy-on-close

@@ -97,7 +97,12 @@ description: AQuant 前端样式与交互统一规范，覆盖表格、操作列
 - **使用场景与样式**：承载多个独立子面板（如不同数据表、明细页签）切换时统一使用 `<a-tabs>`，`antd-apple.css` 已统一其 Slate 配色（底部分割线 `#f1f5f9`、未选中 `#64748b`、悬停/选中 `#0f172a`、指示条 `#0f172a`）；页面局部仅允许按需调整 flex 高度撑满，禁止局部覆写颜色。
 - **与 `<a-segmented>` 区分**：轻量视图/时间周期/模式切换（如日K/周K、近1月/近1年）统一使用 `<a-segmented size="small">`，禁止手写 `.range-tabs`、`.period-tabs`。
 
-## 9. 交付自检清单
+## 9. 抽屉（`<a-drawer>`）规范
+- **统一属性与宽度**：统一使用 `v-model:open` 控制显隐（禁止使用已废弃的 `v-model:visible`）；右侧说明类抽屉统一 `width="440"`，K 线行情等大型展示抽屉统一 `width="1200"` 并配 `destroy-on-close`。
+- **全局 Slate 样式**：`antd-apple.css` 已将 `.ant-drawer-content`、`.ant-drawer-header` 与 `.ant-drawer-body` 统一为 `#ffffff` 纯白底色、`1px solid #f1f5f9` 顶部分割线及 Slate 标题/关闭按钮，禁止在页面内局部覆写 `.ant-drawer-*` 颜色。
+- **并排详情分栏区分**：基本面指标与分红页右侧的 `.detail-drawer-panel` 属于无遮罩并排分栏详情卡片，保留其 `<CloseOutlined />` 关闭按钮与分栏联动结构即可。
+
+## 10. 交付自检清单
 
 1. 表格是否已设置正确的 `size`（主表 `middle` / 子表 `small`）且未多余加 `bordered`？
 2. 表格操作列是否统一使用 `<a-space :size="8">` + `<a-button size="small" class="table-op-btn">`（危险操作加 `danger`）？

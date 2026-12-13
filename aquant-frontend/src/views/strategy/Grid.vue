@@ -153,7 +153,7 @@
       </div>
     </a-card>
 
-    <a-drawer v-model:visible="infoVisible" title="网格交易策略" placement="right" width="440">
+    <a-drawer v-model:open="infoVisible" title="网格交易策略" placement="right" width="440">
       <div class="strategy-info">
         <h3>计算方式</h3>
         <p>策略从参考价开始，价格每下跌一个网格触发一次买入，每上涨一个网格触发一次卖出。成交后以对应网格价作为新的参考价。</p>
@@ -176,7 +176,7 @@
     </a-drawer>
 
     <a-drawer
-      v-model:visible="chartVisible"
+      v-model:open="chartVisible"
       :title="`个股历史行情 - ${currentStockName} (${currentStockCode})`"
       width="1200"
       destroy-on-close

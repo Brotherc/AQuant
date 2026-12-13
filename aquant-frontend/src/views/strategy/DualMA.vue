@@ -177,8 +177,8 @@
       title="双均线策略 (Dual Moving Average)"
       placement="right"
       :closable="true"
-      v-model:visible="infoVisible"
-      width="400"
+      v-model:open="infoVisible"
+      width="440"
     >
       <div class="strategy-info">
         <h3>基本原理</h3>
@@ -215,7 +215,7 @@
     <a-drawer
       :title="`个股历史行情 - ${currentStockName} (${currentStockCode})`"
       width="1200"
-      v-model:visible="chartVisible"
+      v-model:open="chartVisible"
       destroy-on-close
     >
       <StockHistoryChart
