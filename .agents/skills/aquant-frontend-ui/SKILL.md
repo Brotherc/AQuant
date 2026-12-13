@@ -102,7 +102,10 @@ description: AQuant 前端样式与交互统一规范，覆盖表格、操作列
 - **全局 Slate 样式**：`antd-apple.css` 已将 `.ant-drawer-content`、`.ant-drawer-header` 与 `.ant-drawer-body` 统一为 `#ffffff` 纯白底色、`1px solid #f1f5f9` 顶部分割线及 Slate 标题/关闭按钮，禁止在页面内局部覆写 `.ant-drawer-*` 颜色。
 - **并排详情分栏区分**：基本面指标与分红页右侧的 `.detail-drawer-panel` 属于无遮罩并排分栏详情卡片，保留其 `<CloseOutlined />` 关闭按钮与分栏联动结构即可。
 
-## 10. 交付自检清单
+## 10. 提示与反馈组件规范（Tooltip / Popover / Popconfirm / Alert / Empty）
+- **统一复用全局 Slate 样式**：`antd-apple.css` 已统一 `<a-tooltip>`（`#0f172a` 底、`6px` 圆角、`12px` 字号）、`<a-popover>` / `<a-popconfirm>`（纯白 `#ffffff` 底、`#e2e8f0` 边、`8px` 圆角、按钮右对齐）、`<a-alert>`（`8px` 圆角，对齐 `#f8fafc` / `#f0fdf4` / `#fffbeb` / `#fef2f2` 柔和实体色板）和 `<a-empty>`（`#94a3b8` 描述文字），页面内不再局部覆写 `.ant-tooltip-*`、`.ant-popover-*`、`.ant-popconfirm-*`、`.ant-alert-*` 或 `.ant-empty-*`。
+
+## 11. 交付自检清单
 
 1. 表格是否已设置正确的 `size`（主表 `middle` / 子表 `small`）且未多余加 `bordered`？
 2. 表格操作列是否统一使用 `<a-space :size="8">` + `<a-button size="small" class="table-op-btn">`（危险操作加 `danger`）？

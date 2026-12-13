@@ -445,36 +445,47 @@
 }
 
 /* ========================================
-   Popconfirm 气泡确认框 - Apple Style
+   Tooltip / Popover / Popconfirm - 浅灰蓝 Slate 风格
    ======================================== */
 
+.ant-tooltip .ant-tooltip-inner {
+  background: #0f172a;
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.ant-tooltip .ant-tooltip-arrow::before {
+  background: #0f172a;
+}
+
 .ant-popover-inner {
-  background: var(--color-bg-secondary) !important;
-  border: 1px solid var(--color-border) !important;
-  box-shadow: var(--shadow-lg) !important;
-  border-radius: var(--radius-lg) !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08) !important;
+  border-radius: 8px !important;
 }
 
 .ant-popover-inner-content {
-  color: var(--color-text-primary) !important;
+  color: #0f172a !important;
 }
 
 .ant-popover-message {
-  color: var(--color-text-primary) !important;
+  color: #0f172a !important;
 }
 
 .ant-popover-message-title {
-  color: var(--color-text-primary) !important;
+  color: #0f172a !important;
   font-size: var(--font-size-base) !important;
   font-weight: var(--font-weight-medium) !important;
 }
 
 .ant-popconfirm-message > .ant-popconfirm-message-text {
-  color: var(--color-text-primary) !important;
+  color: #0f172a !important;
 }
 
 .ant-popconfirm-message-title {
-  color: var(--color-text-primary) !important;
+  color: #0f172a !important;
 }
 
 .ant-popconfirm-buttons {
@@ -491,7 +502,7 @@
 
 /* Popconfirm 图标颜色 */
 .ant-popconfirm .anticon-exclamation-circle {
-  color: #F59E0B !important;
+  color: #f59e0b !important;
 }
 
 /* Popconfirm 按钮样式 */
@@ -1125,102 +1136,106 @@
 }
 
 /* ========================================
-   Empty 空状态 - Apple Style
+   Empty 空状态 - Slate 风格
    ======================================== */
 
 .ant-empty-description {
-  color: var(--color-text-tertiary) !important;
-  font-size: var(--font-size-sm);
+  color: #94a3b8 !important;
+  font-size: 13px;
 }
 
 .ant-empty-image svg {
-  opacity: 0.3 !important;
+  opacity: 0.35 !important;
 }
 
 .ant-empty-normal {
-  color: var(--color-text-tertiary) !important;
+  color: #94a3b8 !important;
 }
 
 /* ========================================
-   Alert 提示框组件 - Apple Style
+   Alert 提示框组件 - 浅灰蓝 Slate 与柔和语义色
    ======================================== */
 
 .ant-alert {
-  border-radius: var(--radius-md) !important;
-  border: 1px solid var(--color-border) !important;
+  border-radius: 8px !important;
+  border-width: 1px !important;
+  border-style: solid !important;
 }
 
-/* Info 类型 - 浅色主题 */
+/* Info 类型 - 浅灰蓝主题 */
 .ant-alert-info {
-  background: rgba(0, 0, 0, 0.08) !important;
-  border-color: rgba(0, 0, 0, 0.18) !important;
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
 }
 
 .ant-alert-info .ant-alert-icon {
-  color: var(--color-text-secondary) !important;
+  color: #64748b !important;
 }
 
 .ant-alert-info .ant-alert-message {
-  color: var(--color-text-primary) !important;
-  font-weight: var(--font-weight-medium);
+  color: #0f172a !important;
+  font-weight: 500;
 }
 
 .ant-alert-info .ant-alert-description {
-  color: var(--color-text-secondary) !important;
+  color: #475569 !important;
 }
 
 /* Success 类型 */
 .ant-alert-success {
-  background: rgba(16, 185, 129, 0.1) !important;
-  border-color: rgba(16, 185, 129, 0.3) !important;
+  background: #f0fdf4 !important;
+  border-color: #bbf7d0 !important;
 }
 
 .ant-alert-success .ant-alert-icon {
-  color: #10B981 !important;
+  color: #16a34a !important;
 }
 
 .ant-alert-success .ant-alert-message {
-  color: var(--color-text-primary) !important;
+  color: #0f172a !important;
+  font-weight: 500;
 }
 
 .ant-alert-success .ant-alert-description {
-  color: var(--color-text-secondary) !important;
+  color: #475569 !important;
 }
 
 /* Warning 类型 */
 .ant-alert-warning {
-  background: rgba(245, 158, 11, 0.1) !important;
-  border-color: rgba(245, 158, 11, 0.3) !important;
+  background: #fffbeb !important;
+  border-color: #fde68a !important;
 }
 
 .ant-alert-warning .ant-alert-icon {
-  color: #F59E0B !important;
+  color: #d97706 !important;
 }
 
 .ant-alert-warning .ant-alert-message {
-  color: var(--color-text-primary) !important;
+  color: #0f172a !important;
+  font-weight: 500;
 }
 
 .ant-alert-warning .ant-alert-description {
-  color: var(--color-text-secondary) !important;
+  color: #475569 !important;
 }
 
 /* Error 类型 */
 .ant-alert-error {
-  background: rgba(239, 68, 68, 0.1) !important;
-  border-color: rgba(239, 68, 68, 0.3) !important;
+  background: #fef2f2 !important;
+  border-color: #fecaca !important;
 }
 
 .ant-alert-error .ant-alert-icon {
-  color: #EF4444 !important;
+  color: #dc2626 !important;
 }
 
 .ant-alert-error .ant-alert-message {
-  color: var(--color-text-primary) !important;
+  color: #0f172a !important;
+  font-weight: 500;
 }
 
 .ant-alert-error .ant-alert-description {
-  color: var(--color-text-secondary) !important;
+  color: #475569 !important;
 }
 
 /* ========================================
