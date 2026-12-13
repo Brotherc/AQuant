@@ -10,26 +10,31 @@
           <a-tag :bordered="false" style="margin: 0; font-size: 11px;">{{ strategyList.length }} 个策略</a-tag>
         </div>
 
-        <div class="strategy-menu-list">
-          <div
-            v-for="item in strategyList"
-            :key="item.key"
-            class="strategy-menu-item"
-            :class="{ 'is-active': activeStrategyKey === item.key }"
-            @click="handleSelectStrategy(item.key)"
-          >
-            <div class="strategy-menu-item__icon-wrap">
-              <component :is="item.icon" />
-            </div>
-            <div class="strategy-menu-item__main">
-              <div class="strategy-menu-item__top">
-                <span class="strategy-menu-item__name">{{ item.name }}</span>
-                <span class="strategy-menu-item__tag">{{ item.tag }}</span>
+        <a-list
+          :data-source="strategyList"
+          :split="false"
+          size="small"
+          class="strategy-menu-list"
+        >
+          <template #renderItem="{ item }">
+            <a-list-item
+              class="strategy-menu-item"
+              :class="{ 'is-active': activeStrategyKey === item.key }"
+              @click="handleSelectStrategy(item.key)"
+            >
+              <div class="strategy-menu-item__icon-wrap">
+                <component :is="item.icon" />
               </div>
-              <div class="strategy-menu-item__desc">{{ item.desc }}</div>
-            </div>
-          </div>
-        </div>
+              <div class="strategy-menu-item__main">
+                <div class="strategy-menu-item__top">
+                  <span class="strategy-menu-item__name">{{ item.name }}</span>
+                  <span class="strategy-menu-item__tag">{{ item.tag }}</span>
+                </div>
+                <div class="strategy-menu-item__desc">{{ item.desc }}</div>
+              </div>
+            </a-list-item>
+          </template>
+        </a-list>
       </aside>
 
       <!-- 右侧对应策略的数据与工作台 -->
@@ -189,7 +194,7 @@ onMounted(() => {
   color: #334155;
 }
 
-.strategy-menu-list {
+.strategy-menu-list :deep(.ant-list-items) {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -198,25 +203,24 @@ onMounted(() => {
 .strategy-menu-item {
   display: flex;
   align-items: flex-start;
+  justify-content: flex-start;
   gap: 10px;
-  padding: 10px 12px;
+  padding: 10px 12px !important;
   border-radius: 8px;
-  border: 1px solid transparent;
-  background: #f8fafc;
+  border: 1px solid transparent !important;
+  background: transparent;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
 }
 
 .strategy-menu-item:hover {
-  background: #f1f5f9;
-  border-color: #e2e8f0;
+  background: #f8fafc;
 }
 
 .strategy-menu-item.is-active {
-  background: #ffffff;
-  border-color: #0f172a;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
 }
 
 .strategy-menu-item__icon-wrap {

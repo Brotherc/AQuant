@@ -105,7 +105,11 @@ description: AQuant 前端样式与交互统一规范，覆盖表格、操作列
 ## 10. 提示与反馈组件规范（Tooltip / Popover / Popconfirm / Alert / Empty）
 - **统一复用全局 Slate 样式**：`antd-apple.css` 已统一 `<a-tooltip>`（`#0f172a` 底、`6px` 圆角、`12px` 字号）、`<a-popover>` / `<a-popconfirm>`（纯白 `#ffffff` 底、`#e2e8f0` 边、`8px` 圆角、按钮右对齐）、`<a-alert>`（`8px` 圆角，对齐 `#f8fafc` / `#f0fdf4` / `#fffbeb` / `#fef2f2` 柔和实体色板）和 `<a-empty>`（`#94a3b8` 描述文字），页面内不再局部覆写 `.ant-tooltip-*`、`.ant-popover-*`、`.ant-popconfirm-*`、`.ant-alert-*` 或 `.ant-empty-*`。
 
-## 11. 交付自检清单
+## 11. 列表（`<a-list>`）规范
+- **适用场景与配置**：图文信息列表（如文章列表）、带操作项的设置/分组管理列表及左侧索引/导航列表（股票、板块、基金、策略中心、模型配置）统一使用 `<a-list>`（设置列表配 `bordered size="small"`，无分割线侧栏列表配 `:split="false" size="small"`），配色复用 `antd-apple.css` 全局 Slate 风格（外框 `#e2e8f0`、底部分割线 `#f1f5f9`、标题 `#0f172a`、描述 `#64748b`）。
+- **侧栏选中态规范**：可点击选中的左侧列表统一采用柔和终端风（常态透明底与透明边框、悬停 `#f8fafc`、选中 `#f1f5f9` 底 + `#cbd5e1` 浅灰蓝边框），行情/板块/基金页面直接复用全局公共类 `.sidebar-stock-list` 与 `.sidebar-stock-item`（选中加 `.sidebar-stock-item--active`），不再在页面内重复编写。
+
+## 12. 交付自检清单
 
 1. 表格是否已设置正确的 `size`（主表 `middle` / 子表 `small`）且未多余加 `bordered`？
 2. 表格操作列是否统一使用 `<a-space :size="8">` + `<a-button size="small" class="table-op-btn">`（危险操作加 `danger`）？

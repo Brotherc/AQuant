@@ -45,78 +45,85 @@
               </a-button>
             </div>
 
-            <div v-if="displayedProviders.length" class="provider-list" @scroll="closeProviderOverlays">
-              <article
-                v-for="provider in displayedProviders"
-                :key="provider.id"
-                class="provider-item"
-                :class="{ 'is-active': provider.id === selectedProviderId }"
-                @click="selectProvider(provider.id)"
-              >
-                <div class="provider-card-inner">
-                  <!-- 顶部信息：图标、名称与操作。 -->
-                  <div class="provider-header">
-                    <div class="provider-brand">
-                      <div class="brand-avatar">
-                        <provider-logo :type="provider.provider_type" :size="20" />
+            <a-list
+              v-if="displayedProviders.length"
+              :data-source="displayedProviders"
+              :split="false"
+              size="small"
+              class="provider-list"
+              @scroll="closeProviderOverlays"
+            >
+              <template #renderItem="{ item: provider }">
+                <a-list-item
+                  class="provider-item"
+                  :class="{ 'is-active': provider.id === selectedProviderId }"
+                  @click="selectProvider(provider.id)"
+                >
+                  <div class="provider-card-inner">
+                    <!-- 顶部信息：图标、名称与操作。 -->
+                    <div class="provider-header">
+                      <div class="provider-brand">
+                        <div class="brand-avatar">
+                          <provider-logo :type="provider.provider_type" :size="20" />
+                        </div>
+                        <div class="brand-info">
+                          <div class="brand-name" :title="provider.name">{{ provider.name }}</div>
+                        </div>
                       </div>
-                      <div class="brand-info">
-                        <div class="brand-name" :title="provider.name">{{ provider.name }}</div>
-                      </div>
-                    </div>
 
-                    <div class="provider-header-right">
-                      <span v-if="provider.model_count > 0" class="provider-model-count">
-                        {{ provider.model_count }}
-                      </span>
-                      <div class="provider-actions" @click.stop>
-                        <a-dropdown
-                          :trigger="['click']"
-                          :open="openedProviderMenuId === provider.id"
-                          placement="bottomRight"
-                          @open-change="handleProviderMenuOpenChange(provider.id, $event)"
-                        >
-                          <more-outlined class="more-btn" aria-label="更多操作" />
-                          <template #overlay>
-                            <a-menu class="custom-dropdown-menu">
-                              <a-menu-item
-                                v-if="provider.builtin"
-                                @click="openApiKeyModal(provider)"
-                              >
-                                {{ provider.has_api_key ? '修改密钥' : '配置密钥' }}
-                              </a-menu-item>
-                              <template v-else>
-                                <a-menu-item @click="openCustomProviderModal(provider)">
-                                  编辑
+                      <div class="provider-header-right">
+                        <span v-if="provider.model_count > 0" class="provider-model-count">
+                          {{ provider.model_count }}
+                        </span>
+                        <div class="provider-actions" @click.stop>
+                          <a-dropdown
+                            :trigger="['click']"
+                            :open="openedProviderMenuId === provider.id"
+                            placement="bottomRight"
+                            @open-change="handleProviderMenuOpenChange(provider.id, $event)"
+                          >
+                            <more-outlined class="more-btn" aria-label="更多操作" />
+                            <template #overlay>
+                              <a-menu class="custom-dropdown-menu">
+                                <a-menu-item
+                                  v-if="provider.builtin"
+                                  @click="openApiKeyModal(provider)"
+                                >
+                                  {{ provider.has_api_key ? '修改密钥' : '配置密钥' }}
                                 </a-menu-item>
-                                <a-menu-divider />
-                                <a-menu-item danger @click.stop>
-                                  <div class="provider-delete-menu-item" @click.stop>
-                                    <a-popconfirm
-                                      :title="provider.model_count
-                                        ? `确定删除该供应商及其下的 ${provider.model_count} 个模型？`
-                                        : '确定删除该供应商？'"
-                                      ok-text="确认删除"
-                                      cancel-text="取消"
-                                      :open="deleteConfirmProviderId === provider.id"
-                                      placement="rightTop"
-                                      @open-change="handleProviderDeleteConfirmOpenChange(provider.id, $event)"
-                                      @confirm="removeProvider(provider)"
-                                    >
-                                      <div class="provider-delete-trigger">删除</div>
-                                    </a-popconfirm>
-                                  </div>
-                                </a-menu-item>
-                              </template>
-                            </a-menu>
-                          </template>
-                        </a-dropdown>
+                                <template v-else>
+                                  <a-menu-item @click="openCustomProviderModal(provider)">
+                                    编辑
+                                  </a-menu-item>
+                                  <a-menu-divider />
+                                  <a-menu-item danger @click.stop>
+                                    <div class="provider-delete-menu-item" @click.stop>
+                                      <a-popconfirm
+                                        :title="provider.model_count
+                                          ? `确定删除该供应商及其下的 ${provider.model_count} 个模型？`
+                                          : '确定删除该供应商？'"
+                                        ok-text="确认删除"
+                                        cancel-text="取消"
+                                        :open="deleteConfirmProviderId === provider.id"
+                                        placement="rightTop"
+                                        @open-change="handleProviderDeleteConfirmOpenChange(provider.id, $event)"
+                                        @confirm="removeProvider(provider)"
+                                      >
+                                        <div class="provider-delete-trigger">删除</div>
+                                      </a-popconfirm>
+                                    </div>
+                                  </a-menu-item>
+                                </template>
+                              </a-menu>
+                            </template>
+                          </a-dropdown>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              </article>
-            </div>
+                </a-list-item>
+              </template>
+            </a-list>
 
             <div v-else class="provider-empty">
               <a-empty
@@ -849,38 +856,39 @@ onBeforeUnmount(() => {
 .provider-list {
   flex: 1;
   min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 2px 2px 0;
   scrollbar-width: thin;
 }
 
+.provider-list :deep(.ant-list-items) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 .provider-item {
   position: relative;
+  padding: 0 !important;
   border-radius: 8px;
-  border: 1px solid #e2e8f0;
-  background: #f8fafc;
+  border: 1px solid transparent !important;
+  background: transparent;
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .provider-item:hover {
-  border-color: #cbd5e1;
-  background: #f1f5f9;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-  transform: translateY(-1px);
+  background: #f8fafc;
 }
 
 .provider-item.is-active {
-  border-color: #0f172a;
-  background: #f1f5f9;
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  border-color: #cbd5e1 !important;
+  background: #f1f5f9 !important;
 }
 
 .provider-card-inner {
+  width: 100%;
   padding: 10px 12px;
 }
 

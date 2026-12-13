@@ -355,11 +355,11 @@ onUnmounted(() => {
 
 .article-list :deep(.ant-list-item) {
   padding: 16px 24px;
-  transition: background-color 0.3s;
+  transition: background-color 0.2s ease;
 }
 
 .article-list :deep(.ant-list-item:hover) {
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: #f8fafc;
 }
 
 .clickable-meta {
@@ -372,11 +372,6 @@ onUnmounted(() => {
   color: var(--color-text-primary);
   word-break: break-word;
   overflow-wrap: break-word;
-}
-
-:deep(.ant-list-item-meta-description) {
-  color: #8c8c8c;
-  font-size: 14px;
 }
 
 .article-summary {
@@ -398,12 +393,12 @@ onUnmounted(() => {
 }
 
 :deep(.ant-list-item-action a) {
-  color: var(--color-text-secondary);
-  transition: color var(--transition-fast);
+  color: #64748b;
+  transition: color 0.2s ease;
 }
 
 :deep(.ant-list-item-action a:hover) {
-  color: var(--color-text-primary);
+  color: #0f172a;
 }
 
 .load-more-trigger {

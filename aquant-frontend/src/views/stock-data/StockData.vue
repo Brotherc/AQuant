@@ -37,31 +37,37 @@
       </div>
 
       <!-- 股票列表 -->
-      <div class="sidebar-stock-list" v-if="filteredStockList.length > 0">
-        <div
-          v-for="(stock, index) in filteredStockList"
-          :key="stock.code"
-          class="sidebar-stock-item"
-          :class="{ 'sidebar-stock-item--active': selectedStock?.code === stock.code }"
-          @click="selectStock(stock)"
-        >
-          <!-- 序号 -->
-          <span class="stock-rank" :class="{ 'stock-rank--top': index < 3 }">
-            {{ (pagination.current - 1) * pagination.pageSize + index + 1 }}
-          </span>
+      <a-list
+        v-if="filteredStockList.length > 0"
+        :data-source="filteredStockList"
+        :split="false"
+        size="small"
+        class="sidebar-stock-list"
+      >
+        <template #renderItem="{ item: stock, index }">
+          <a-list-item
+            class="sidebar-stock-item"
+            :class="{ 'sidebar-stock-item--active': selectedStock?.code === stock.code }"
+            @click="selectStock(stock)"
+          >
+            <!-- 序号 -->
+            <span class="stock-rank" :class="{ 'stock-rank--top': index < 3 }">
+              {{ (pagination.current - 1) * pagination.pageSize + index + 1 }}
+            </span>
 
-          <!-- 股票信息 -->
-          <div class="stock-meta">
-            <div class="stock-name" :title="stock.name">{{ stock.name }}</div>
-            <div class="stock-code">{{ stock.code }}</div>
-          </div>
+            <!-- 股票信息 -->
+            <div class="stock-meta">
+              <div class="stock-name" :title="stock.name">{{ stock.name }}</div>
+              <div class="stock-code">{{ stock.code }}</div>
+            </div>
 
-          <!-- 涨跌幅 -->
-          <div class="stock-change" :class="getPriceColorClass(stock.changePercent)">
-            {{ stock.changePercent > 0 ? '+' : '' }}{{ stock.changePercent != null ? stock.changePercent.toFixed(2) + '%' : '-' }}
-          </div>
-        </div>
-      </div>
+            <!-- 涨跌幅 -->
+            <div class="stock-change" :class="getPriceColorClass(stock.changePercent)">
+              {{ stock.changePercent > 0 ? '+' : '' }}{{ stock.changePercent != null ? stock.changePercent.toFixed(2) + '%' : '-' }}
+            </div>
+          </a-list-item>
+        </template>
+      </a-list>
 
       <!-- 空状态或加载状态 -->
       <div v-else-if="loading" class="sidebar-loading">
@@ -514,44 +520,6 @@ onMounted(() => {
 .sidebar-search-input:focus-within {
   background: #ffffff;
   border-color: #3b82f6;
-}
-
-.sidebar-stock-list {
-  flex: 1;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding-right: 2px;
-}
-
-/* 自定义纤细滚动条 */
-.sidebar-stock-list::-webkit-scrollbar {
-  width: 4px;
-}
-.sidebar-stock-list::-webkit-scrollbar-thumb {
-  background: #e2e8f0;
-  border-radius: 4px;
-}
-
-.sidebar-stock-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 10px;
-  border-radius: 8px;
-  cursor: pointer;
-  border: 1px solid transparent;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.sidebar-stock-item:hover {
-  background: #f8fafc;
-}
-
-.sidebar-stock-item--active {
-  background: #f1f5f9 !important;
-  border-color: #cbd5e1 !important;
 }
 
 .stock-rank {

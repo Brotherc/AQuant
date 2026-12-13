@@ -106,39 +106,45 @@
       </div>
 
       <!-- 基金列表 -->
-      <div class="sidebar-stock-list" v-if="dataList.length > 0">
-        <div
-          v-for="(fund, index) in dataList"
-          :key="fund.fundCode"
-          class="sidebar-stock-item"
-          :class="{ 'sidebar-stock-item--active': selectedFund?.fundCode === fund.fundCode }"
-          @click="selectFund(fund)"
-        >
-          <!-- 序号 -->
-          <span class="stock-rank" :class="{ 'stock-rank--top': index < 3 }">
-            {{ (pagination.current - 1) * pagination.pageSize + index + 1 }}
-          </span>
+      <a-list
+        v-if="dataList.length > 0"
+        :data-source="dataList"
+        :split="false"
+        size="small"
+        class="sidebar-stock-list"
+      >
+        <template #renderItem="{ item: fund, index }">
+          <a-list-item
+            class="sidebar-stock-item"
+            :class="{ 'sidebar-stock-item--active': selectedFund?.fundCode === fund.fundCode }"
+            @click="selectFund(fund)"
+          >
+            <!-- 序号 -->
+            <span class="stock-rank" :class="{ 'stock-rank--top': index < 3 }">
+              {{ (pagination.current - 1) * pagination.pageSize + index + 1 }}
+            </span>
 
-          <!-- 基金信息 -->
-          <div class="stock-meta">
-            <div class="stock-name" :title="fund.fundName">{{ fund.fundName }}</div>
-            <div class="fund-sub-row">
-              <span class="stock-code">{{ fund.fundCode }}</span>
-              <a-tag color="blue" :bordered="false" class="fund-type-tag" v-if="fund.fundType">{{ fund.fundType }}</a-tag>
+            <!-- 基金信息 -->
+            <div class="stock-meta">
+              <div class="stock-name" :title="fund.fundName">{{ fund.fundName }}</div>
+              <div class="fund-sub-row">
+                <span class="stock-code">{{ fund.fundCode }}</span>
+                <a-tag color="blue" :bordered="false" class="fund-type-tag" v-if="fund.fundType">{{ fund.fundType }}</a-tag>
+              </div>
             </div>
-          </div>
 
-          <!-- 右侧限额状态 -->
-          <div class="fund-status-col">
-            <a-tag
-              :color="getLimitStatusColor(fund)"
-              class="fund-limit-badge"
-            >
-              {{ getLimitStatusText(fund) }}
-            </a-tag>
-          </div>
-        </div>
-      </div>
+            <!-- 右侧限额状态 -->
+            <div class="fund-status-col">
+              <a-tag
+                :color="getLimitStatusColor(fund)"
+                class="fund-limit-badge"
+              >
+                {{ getLimitStatusText(fund) }}
+              </a-tag>
+            </div>
+          </a-list-item>
+        </template>
+      </a-list>
 
       <!-- 空状态或加载状态 -->
       <div v-else-if="loading" class="sidebar-loading">
@@ -849,44 +855,6 @@ onMounted(() => {
   font-size: 13px;
   color: #0f172a;
   user-select: none;
-}
-
-.sidebar-stock-list {
-  flex: 1;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding-right: 2px;
-}
-
-/* 细滚动条 */
-.sidebar-stock-list::-webkit-scrollbar {
-  width: 4px;
-}
-.sidebar-stock-list::-webkit-scrollbar-thumb {
-  background: #e2e8f0;
-  border-radius: 4px;
-}
-
-.sidebar-stock-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 10px;
-  border-radius: 8px;
-  cursor: pointer;
-  border: 1px solid transparent;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.sidebar-stock-item:hover {
-  background: #f8fafc;
-}
-
-.sidebar-stock-item--active {
-  background: #f1f5f9 !important;
-  border-color: #cbd5e1 !important;
 }
 
 .stock-rank {

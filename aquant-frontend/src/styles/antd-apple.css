@@ -1110,29 +1110,73 @@
 }
 
 /* ========================================
-   List 列表组件 - Apple Style
+   List 列表组件 - 浅灰蓝 Slate 风格
    ======================================== */
 
 .ant-list {
-  color: var(--color-text-primary) !important;
+  color: #0f172a !important;
 }
 
 .ant-list-bordered {
-  border-color: var(--color-border) !important;
+  border-color: #e2e8f0 !important;
+  border-radius: 8px !important;
 }
 
 .ant-list-item {
-  border-bottom-color: var(--color-divider) !important;
-  padding: 16px 0;
+  border-bottom-color: #f1f5f9 !important;
+  color: #0f172a;
 }
 
 .ant-list-item-meta-title {
-  color: var(--color-text-primary) !important;
-  font-weight: var(--font-weight-medium);
+  color: #0f172a !important;
+  font-weight: 500;
 }
 
 .ant-list-item-meta-description {
-  color: var(--color-text-secondary) !important;
+  color: #64748b !important;
+}
+
+/* 终端左侧标的列表公共样式（StockData / BoardData / Fund 共用） */
+.sidebar-stock-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.sidebar-stock-list .ant-list-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-stock-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-stock-list::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 4px;
+}
+
+.sidebar-stock-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 10px !important;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-stock-item:hover {
+  background: #f8fafc;
+}
+
+.sidebar-stock-item--active {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
 }
 
 /* ========================================

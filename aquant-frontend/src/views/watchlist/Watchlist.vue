@@ -468,62 +468,65 @@
         <div class="manage-groups-header-tip">
           支持重命名、调整排序及删除分组
         </div>
-        <div class="manage-groups-list">
-          <div
-            v-for="(group, idx) in groups"
-            :key="group.id"
-            class="manage-group-item"
-          >
-            <!-- 分组名称及编辑 -->
-            <div class="manage-group-name-col">
-              <template v-if="editingGroupId === group.id">
-                <a-input
-                  v-model:value="editingGroupName"
-                  size="small"
-                  @pressEnter="saveEditingGroup(group.id)"
-                  @blur="saveEditingGroup(group.id)"
-                  style="width: 170px;"
-                />
-              </template>
-              <template v-else>
-                <span class="manage-group-name" :title="group.name">{{ group.name }}</span>
-                <span class="manage-group-count">({{ group.count ?? (groupStocks[group.id]?.length || 0) }})</span>
-                <edit-outlined class="manage-edit-icon" @click="startEditingGroup(group)" title="重命名" />
-              </template>
-            </div>
+        <a-list
+          bordered
+          size="small"
+          :data-source="groups"
+          class="manage-groups-list"
+        >
+          <template #renderItem="{ item: group, index: idx }">
+            <a-list-item class="manage-group-item">
+              <!-- 分组名称及编辑 -->
+              <div class="manage-group-name-col">
+                <template v-if="editingGroupId === group.id">
+                  <a-input
+                    v-model:value="editingGroupName"
+                    size="small"
+                    @pressEnter="saveEditingGroup(group.id)"
+                    @blur="saveEditingGroup(group.id)"
+                    style="width: 170px;"
+                  />
+                </template>
+                <template v-else>
+                  <span class="manage-group-name" :title="group.name">{{ group.name }}</span>
+                  <span class="manage-group-count">({{ group.count ?? (groupStocks[group.id]?.length || 0) }})</span>
+                  <edit-outlined class="manage-edit-icon" @click="startEditingGroup(group)" title="重命名" />
+                </template>
+              </div>
 
-            <!-- 操作按钮：上移、下移、删除 -->
-            <div class="manage-group-actions">
-              <a-button
-                type="text"
-                size="small"
-                :disabled="idx === 0"
-                @click="handleMoveGroup(group.id, 'UP')"
-                title="上移"
-              >
-                <arrow-up-outlined />
-              </a-button>
-              <a-button
-                type="text"
-                size="small"
-                :disabled="idx === groups.length - 1"
-                @click="handleMoveGroup(group.id, 'DOWN')"
-                title="下移"
-              >
-                <arrow-down-outlined />
-              </a-button>
-              <a-button
-                type="text"
-                danger
-                size="small"
-                title="删除"
-                @click="onDeleteGroup(group.id)"
-              >
-                <delete-outlined />
-              </a-button>
-            </div>
-          </div>
-        </div>
+              <!-- 操作按钮：上移、下移、删除 -->
+              <div class="manage-group-actions">
+                <a-button
+                  type="text"
+                  size="small"
+                  :disabled="idx === 0"
+                  @click="handleMoveGroup(group.id, 'UP')"
+                  title="上移"
+                >
+                  <arrow-up-outlined />
+                </a-button>
+                <a-button
+                  type="text"
+                  size="small"
+                  :disabled="idx === groups.length - 1"
+                  @click="handleMoveGroup(group.id, 'DOWN')"
+                  title="下移"
+                >
+                  <arrow-down-outlined />
+                </a-button>
+                <a-button
+                  type="text"
+                  danger
+                  size="small"
+                  title="删除"
+                  @click="onDeleteGroup(group.id)"
+                >
+                  <delete-outlined />
+                </a-button>
+              </div>
+            </a-list-item>
+          </template>
+        </a-list>
 
         <div class="manage-groups-footer-add">
           <a-button type="dashed" block @click="showAddGroupModal">
@@ -1804,21 +1807,13 @@ watch(() => groups.value.length, async () => {
   max-height: 360px;
   overflow-y: auto;
   margin-bottom: 16px;
-  border: 1px solid #f1f5f9;
-  border-radius: 8px;
 }
 
 .manage-group-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 14px;
-  border-bottom: 1px solid #f1f5f9;
   transition: background 0.15s ease;
-}
-
-.manage-group-item:last-child {
-  border-bottom: none;
 }
 
 .manage-group-item:hover {
