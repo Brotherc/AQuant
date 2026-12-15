@@ -40,7 +40,6 @@
           v-model:value="searchKeyword"
           placeholder="搜索板块名称"
           allow-clear
-          class="sidebar-search-input"
           @update:value="handleSearchInput"
           @pressEnter="handleSearch"
         >
@@ -613,17 +612,6 @@ watch(() => route.query.industry, industry => {
 
 .sidebar-search-box {
   margin-bottom: 10px;
-}
-
-.sidebar-search-input {
-  border-radius: 8px;
-  background: #f8fafc;
-  border-color: #e2e8f0;
-}
-
-.sidebar-search-input:focus-within {
-  background: #ffffff;
-  border-color: #3b82f6;
 }
 
 .stock-rank {

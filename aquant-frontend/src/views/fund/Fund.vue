@@ -29,7 +29,6 @@
           v-model:value="queryParams.keyword"
           placeholder="搜索基金代码 / 简称 / 拼音"
           allow-clear
-          class="sidebar-search-input"
           @pressEnter="onSearch"
           @change="onSearch"
         >
@@ -801,17 +800,6 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   gap: 8px;
-}
-
-.sidebar-search-input {
-  border-radius: 8px;
-  background: #f8fafc;
-  border-color: #e2e8f0;
-}
-
-.sidebar-search-input:focus-within {
-  background: #ffffff;
-  border-color: #3b82f6;
 }
 
 .sidebar-filter-row {

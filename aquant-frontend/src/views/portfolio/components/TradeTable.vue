@@ -56,8 +56,8 @@
           @press-enter="handleSearch"
           @change="handleSearch"
         >
-          <template #suffix>
-            <search-outlined style="color: #94a3b8;" />
+          <template #prefix>
+            <search-outlined />
           </template>
         </a-input>
 
@@ -452,8 +452,6 @@ const formatSource = (source?: string): string => {
 
 .toolbar-search-input {
   width: 220px;
-  border-radius: 6px;
-  border-color: #e2e8f0;
 }
 
 @media (max-width: 640px) {

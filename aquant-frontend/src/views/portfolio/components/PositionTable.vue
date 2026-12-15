@@ -12,8 +12,8 @@
           allow-clear
           class="custom-search-input"
         >
-          <template #suffix>
-            <search-outlined style="color: #94a3b8;" />
+          <template #prefix>
+            <search-outlined />
           </template>
         </a-input>
       </div>
@@ -369,8 +369,6 @@ const getProfitClass = (val?: number | null): string => {
 
 .custom-search-input {
   width: 220px;
-  border-radius: 6px;
-  border-color: #e2e8f0;
 }
 
 .stock-info-cell {

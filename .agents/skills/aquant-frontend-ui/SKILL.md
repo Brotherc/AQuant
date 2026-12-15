@@ -82,7 +82,7 @@ description: AQuant 前端样式与交互统一规范，覆盖表格、操作列
 
 ## 5. 表单与输入控件规范
 - **尺寸与结构**：`<a-input>`、`<a-input-number>`、`<a-select>`、`<a-date-picker>` / `<a-range-picker>` 沿用 Ant Design Vue 原生尺寸（`small` / 默认 `middle` / `large`）、内边距与前缀/后缀间距，不在全局或页面中强行锁死 `height: 32px !important`。
-- **配色统一**：`src/styles/antd-apple.css` 统一对齐输入框/数字框/选择器/日期选择器的常态（`#ffffff` 底 / `#e2e8f0` 边）、悬停态（`#f8fafc` 底 / `#cbd5e1` 边）及聚焦态（`#94a3b8` 边 + 柔和聚焦环），下拉菜单保持 `#f8fafc` 悬停与 `#f1f5f9` 选中。禁止在页面组件中局部重写 `.ant-input*`、`.ant-select*`、`.ant-input-number*` 或 `.ant-picker*` 外观。
+- **配色与图标统一**：`src/styles/antd-apple.css` 统一对齐输入框/数字框/选择器/日期选择器的常态（`#ffffff` 底 / `#e2e8f0` 边）、悬停态（`#f8fafc` 底 / `#cbd5e1` 边）、聚焦态（`#94a3b8` 边 + 柔和聚焦环）及前缀/后缀装饰图标色（`#94a3b8`），下拉菜单保持 `#f8fafc` 悬停与 `#f1f5f9` 选中。搜索框放大镜图标统一放在左侧 `#prefix`（不放在 `#suffix`，避免与右侧 `allow-clear` 清空按钮冲突）。禁止在页面组件中局部重写 `.ant-input*`、`.ant-select*`、`.ant-input-number*` 或 `.ant-picker*` 外观。
 
 ## 6. 卡片容器与分段切换规范
 - **卡片容器（`<a-card>`）**：全局 `src/styles/antd-apple.css` 已将 `.ant-card` 统一为轻量扁平 Slate 风格（白底、`1px solid #f1f5f9` 边框、`10px` 圆角、轻微阴影、`overflow: hidden`，`hoverable` 时加深阴影与边框 `#cbd5e1`）。主表格外框卡片统一使用 `<a-card :body-style="{ padding: 0 }">`，数据/图表卡片同样优先使用 `<a-card>`，不再手写重复的 `.table-card` 等局部卡片外框；若 `:body-style` 设为 `display: flex` 且带 `gap`，需在局部清除 `.ant-card-body::before/after` 避免左侧产生多余间距。
