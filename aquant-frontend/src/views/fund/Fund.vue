@@ -241,7 +241,8 @@
                     :loading="purchaseLimitLoading"
                     :pagination="false"
                     :row-key="purchaseLimitRowKey"
-                    size="small"
+                    :scroll="{ x: 'max-content' }"
+                    size="middle"
                     class="tab-inner-table"
                   >
                     <template #bodyCell="{ column, record }">
@@ -260,15 +261,17 @@
                         </span>
                       </template>
                       <template v-else-if="column.key === 'announcement'">
-                        <a
+                        <a-button
                           v-if="record.announcementUrl"
+                          size="small"
+                          class="table-op-btn"
                           :href="record.announcementUrl"
                           target="_blank"
                           rel="noopener noreferrer"
                           :title="record.announcementTitle"
                         >
                           查看公告
-                        </a>
+                        </a-button>
                         <span v-else>-</span>
                       </template>
                     </template>
@@ -284,7 +287,7 @@
                     :loading="holdingLoading"
                     :pagination="false"
                     row-key="id"
-                    size="small"
+                    size="middle"
                     class="tab-inner-table"
                   >
                     <template #bodyCell="{ column, record }">
@@ -512,7 +515,7 @@ const purchaseLimitColumns = [
   { title: '销售渠道', key: 'salesChannel', width: 110 },
   { title: '业务类型', key: 'businessType', width: 90 },
   { title: '限额状态', key: 'limit', width: 130 },
-  { title: '公告链接', key: 'announcement', width: 100 }
+  { title: '公告链接', key: 'announcement', width: 100, align: 'center' as const, fixed: 'right' as const }
 ];
 
 const holdingColumns = [

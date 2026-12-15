@@ -19,7 +19,7 @@
       :loading="loading"
       :pagination="pagination"
       row-key="id"
-      size="small"
+      size="middle"
       :scroll="{ x: 'max-content' }"
       @change="handleTableChange"
     >

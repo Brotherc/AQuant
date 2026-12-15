@@ -56,7 +56,7 @@
             :loading="holdingLoading"
             :pagination="false"
             row-key="id"
-            size="small"
+            size="middle"
             class="table-flex-fill"
             :scroll="{ y: 390 }"
           >
