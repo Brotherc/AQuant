@@ -69,8 +69,9 @@ description: AQuant 前端样式与交互统一规范，覆盖表格、操作列
 - 高度自适应内容且限制上限：`:body-style="{ maxHeight: '85vh', overflowY: 'auto' }"`。
 - 仅在必要时展示标题与错误提示条，避免堆砌冗余摘要卡片。
 
-### 3.3 导入引导交互
+### 3.3 导入引导与拖拽上传交互
 参考 `aquant-frontend/src/views/portfolio/components/ImportUploadSection.vue`：
+- 文件拖拽上传统一使用 Ant Design Vue 原生 `<a-upload-dragger>`（配合 `:show-upload-list="false"` 与 `:before-upload` 返回 `false` 接管文件处理），样式复用 `antd-apple.css` 全局 Slate 虚线上传框规范（`#f8fafc` 底 / `#e2e8f0` 虚线边，悬停或拖入时 `#f1f5f9` 底 / `#94a3b8` 边），禁止手写 `div` + 隐藏 `<input type="file">`。
 - 当系统已直接支持某券商的原始导出文件（如 `CMS`、`EM`/`EASTMONEY`）时，隐藏「下载模板」按钮并引导用户直接上传原始文件，减少手动整理出错率。
 
 ### 3.4 浮层与菜单定位

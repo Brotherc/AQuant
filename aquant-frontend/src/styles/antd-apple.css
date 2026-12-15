@@ -1507,3 +1507,45 @@
 .ant-tabs .ant-tabs-ink-bar {
   background: #0f172a;
 }
+
+/* ========================================
+   Upload Dragger 拖拽上传组件 - 浅灰蓝 Slate 风格
+   ======================================== */
+
+.ant-upload-wrapper .ant-upload-drag {
+  background: #f8fafc !important;
+  border: 1.5px dashed #e2e8f0 !important;
+  border-radius: 10px !important;
+  transition: all 0.2s ease !important;
+}
+
+.ant-upload-wrapper .ant-upload-drag:not(.ant-upload-disabled):hover,
+.ant-upload-wrapper .ant-upload-drag-hover:not(.ant-upload-disabled) {
+  background: #f1f5f9 !important;
+  border-color: #94a3b8 !important;
+}
+
+.ant-upload-wrapper .ant-upload-drag .ant-upload-btn {
+  padding: 24px 20px !important;
+}
+
+.ant-upload-wrapper .ant-upload-drag p.ant-upload-drag-icon {
+  margin-bottom: 10px !important;
+}
+
+.ant-upload-wrapper .ant-upload-drag p.ant-upload-drag-icon .anticon {
+  color: #64748b !important;
+  font-size: 36px !important;
+}
+
+.ant-upload-wrapper .ant-upload-drag p.ant-upload-text {
+  color: #0f172a !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  margin-bottom: 4px !important;
+}
+
+.ant-upload-wrapper .ant-upload-drag p.ant-upload-hint {
+  color: #94a3b8 !important;
+  font-size: 12px !important;
+}

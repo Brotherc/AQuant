@@ -57,25 +57,22 @@
     </div>
 
     <!-- 拖拽上传区域 -->
-    <div class="upload-dropzone-box" @click="triggerUpload">
-      <div class="cloud-icon-wrap">
-        <svg viewBox="0 0 1024 1024" width="36" height="36" fill="#64748b">
-          <path d="M544 640l-96-96h64V384h64v160h64z" />
-          <path d="M811.4 366.7C765.6 245.9 648.9 160 512 160c-157.9 0-289.4 113.8-316.9 265.1C107.5 450.4 40 531.7 40 628.6 40 739.7 130.3 830 241.4 830h527.2c134.4 0 243.4-109 243.4-243.4 0-109.9-73.4-203.4-173.6-231.9H811.4zM768.6 766H241.4C165.6 766 104 704.4 104 628.6c0-68.5 50.1-125.7 116.3-135.2l26.1-3.7 5.7-25.7C275.1 361.3 384.6 288 512 288c116.8 0 218 61.8 247.6 158.4l9.5 30.9 31.9 6.2C859.9 494.9 904 547.4 904 606.6c0 88-71.4 159.4-159.4 159.4z" />
-        </svg>
-      </div>
-
-      <div class="drop-text-main">将文件拖拽到此处，或点击上传</div>
-      <div class="drop-text-sub">支持 CSV、XLS、XLSX 格式，单文件不超过 5 MB，最多 5000 条记录</div>
+    <a-upload-dragger
+      class="import-upload-dragger"
+      accept=".csv,.xls,.xlsx"
+      :multiple="false"
+      :show-upload-list="false"
+      :before-upload="handleBeforeUpload"
+    >
+      <p class="ant-upload-drag-icon">
+        <cloud-upload-outlined />
+      </p>
+      <p class="ant-upload-text">将文件拖拽到此处，或点击上传</p>
+      <p class="ant-upload-hint">支持 CSV、XLS、XLSX 格式，单文件不超过 5 MB，最多 5000 条记录</p>
 
       <div class="dropzone-actions">
-        <a-button type="primary" @click.stop="triggerUpload">
-          <template #icon>
-            <svg viewBox="0 0 1024 1024" width="14" height="14" fill="currentColor">
-              <path d="M544 128H288c-35.3 0-64 28.7-64 64v640c0 35.3 28.7 64 64 64h448c35.3 0 64-28.7 64-64V384L544 128zm192 704H288V192h224v224h224v416z" />
-              <path d="M512 704l-96-96h64V480h64v128h64z" />
-            </svg>
-          </template>
+        <a-button type="primary">
+          <template #icon><upload-outlined /></template>
           导入交易文件
         </a-button>
 
@@ -83,40 +80,27 @@
           v-if="!supportsBrokerOriginalFile"
           @click.stop="$emit('downloadTemplate')"
         >
-          <template #icon>
-            <svg viewBox="0 0 1024 1024" width="14" height="14" fill="currentColor">
-              <path d="M505.7 661a8 8 0 0 0 12.6 0l112-141.7c4.1-5.2.4-12.9-6.3-12.9h-74.1V168c0-4.4-3.6-8-8-8h-60c-4.4 0-8 3.6-8 8v338.3H400c-6.7 0-10.4 7.7-6.3 12.9l112 141.8zM878 626h-60c-4.4 0-8 3.6-8 8v154H214V634c0-4.4-3.6-8-8-8h-60c-4.4 0-8 3.6-8 8v198c0 17.7 14.3 32 32 32h684c17.7 0 32-14.3 32-32V634c0-4.4-3.6-8-8-8z" />
-            </svg>
-          </template>
+          <template #icon><download-outlined /></template>
           下载模板
         </a-button>
       </div>
-    </div>
-
-    <!-- 隐藏的文件上传 input -->
-    <input
-      ref="fileInputRef"
-      type="file"
-      accept=".csv,.xls,.xlsx"
-      style="display: none;"
-      @change="handleFileChange"
-    />
+    </a-upload-dragger>
 
     <!-- 底部说明提示 -->
-    <div class="bottom-hint-row">
-      <div class="info-icon">
-        <svg viewBox="0 0 1024 1024" width="14" height="14" fill="#64748b">
-          <path d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z" />
-          <path d="M464 336a48 48 0 1 0 96 0 48 48 0 1 0-96 0zm72 176h-48c-4.4 0-8 3.6-8 8v272c0 4.4 3.6 8 8 8h48c4.4 0 8-3.6 8-8V520c0-4.4-3.6-8-8-8z" />
-        </svg>
-      </div>
-      <span class="hint-text">{{ currentHintText }}</span>
-    </div>
+    <a-alert
+      type="info"
+      show-icon
+      :message="currentHintText"
+    >
+      <template #icon><info-circle-outlined /></template>
+    </a-alert>
   </div>
 </template>
 
 <script lang="ts" setup>
 import { ref, computed, watch } from 'vue';
+import { CloudUploadOutlined, UploadOutlined, DownloadOutlined, InfoCircleOutlined } from '@ant-design/icons-vue';
+import type { UploadProps } from 'ant-design-vue';
 import type { BrokerAccountVO } from '@/types/portfolio';
 
 const props = defineProps<{
@@ -167,19 +151,9 @@ const currentHintText = computed(() => {
   return '当前账户暂不支持原始券商交割单，请下载 AQuant 标准模板并按规范整理后上传。';
 });
 
-const fileInputRef = ref<HTMLInputElement | null>(null);
-
-const triggerUpload = () => {
-  fileInputRef.value?.click();
-};
-
-const handleFileChange = (e: Event) => {
-  const target = e.target as HTMLInputElement;
-  if (target.files && target.files.length > 0 && target.files[0]) {
-    const file = target.files[0];
-    emit('fileSelected', file, targetAccountId.value);
-    target.value = '';
-  }
+const handleBeforeUpload: UploadProps['beforeUpload'] = (file) => {
+  emit('fileSelected', file as File, targetAccountId.value);
+  return false;
 };
 </script>
 
@@ -292,79 +266,16 @@ const handleFileChange = (e: Event) => {
   white-space: nowrap;
 }
 
-.step-text-wrap {
-  display: flex;
-  flex-direction: column;
-}
-
-.step-main-text {
-  font-size: 13px;
-  font-weight: 600;
-  color: #0f172a;
-}
-
-.step-sub-text {
-  font-size: 11px;
-  color: #94a3b8;
-}
-
-.step-arrow-line {
-  color: #cbd5e1;
-  font-size: 14px;
-}
-
-.upload-dropzone-box {
-  border: 1.5px dashed #e2e8f0;
-  border-radius: 10px;
-  padding: 32px 20px;
-  text-align: center;
-  background: #f8fafc;
-  cursor: pointer;
-  transition: all 0.2s ease;
+.import-upload-dragger {
+  display: block;
   margin-bottom: 14px;
 }
 
-.upload-dropzone-box:hover {
-  border-color: #cbd5e1;
-  background: #f1f5f9;
-}
-
-.cloud-icon-wrap {
-  margin-bottom: 8px;
-}
-
-.drop-text-main {
-  font-size: 14px;
-  font-weight: 600;
-  color: #1e293b;
-}
-
-.drop-text-sub {
-  font-size: 12px;
-  color: #94a3b8;
-  margin-top: 4px;
-  margin-bottom: 18px;
-}
-
 .dropzone-actions {
+  margin-top: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-}
-
-.bottom-hint-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: #f8fafc;
-  padding: 8px 12px;
-  border-radius: 6px;
-  border: 1px solid #f1f5f9;
-}
-
-.hint-text {
-  font-size: 12px;
-  color: #64748b;
 }
 </style>

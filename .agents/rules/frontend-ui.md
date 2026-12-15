@@ -22,7 +22,7 @@ globs: aquant-frontend/**
    - 表格之外的主操作、次操作、文字/链接按钮统一使用 `<a-button>`（主操作加 `type="primary"`），外观与交互沿用 AntD 原生默认风格，颜色由 `App.vue` 主题 Token（`colorPrimary: '#000000'`）自动派生；禁止再手写黑底原生 `<button>`（如 `.btn-black-create`）或在全局/局部覆写 `.ant-btn-primary` / `.ant-btn-default`。
 
 4. **表单与输入控件规范**
-   - `<a-input>`、`<a-input-number>`、`<a-select>`、`<a-date-picker>` / `<a-range-picker>` 沿用 AntD 原生 `small` / `middle` / `large` 尺寸体系，颜色与悬停/聚焦态由 `antd-apple.css` 全局统一对齐系统 Slate 色系（常态 `#ffffff` 底 / `#e2e8f0` 边，悬停 `#f8fafc` 底 / `#cbd5e1` 边，聚焦 `#94a3b8` 边）；搜索框的放大镜图标统一放在左侧 `#prefix`（避免与右侧 `allow-clear` 清空按钮拥挤），图标颜色由 `antd-apple.css` 全局统一为 `#94a3b8`；禁止在全局锁死高度或在页面 `<style>` 中局部覆写 `.ant-input` / `.ant-select` / `.ant-input-number` / `.ant-picker` 外观。
+   - `<a-input>`、`<a-input-number>`、`<a-select>`、`<a-date-picker>` / `<a-range-picker>` 沿用 AntD 原生 `small` / `middle` / `large` 尺寸体系，颜色与悬停/聚焦态由 `antd-apple.css` 全局统一对齐系统 Slate 色系（常态 `#ffffff` 底 / `#e2e8f0` 边，悬停 `#f8fafc` 底 / `#cbd5e1` 边，聚焦 `#94a3b8` 边）；搜索框的放大镜图标统一放在左侧 `#prefix`（避免与右侧 `allow-clear` 清空按钮拥挤），图标颜色由 `antd-apple.css` 全局统一为 `#94a3b8`；文件拖拽上传统一使用 `<a-upload-dragger>`（复用全局 Slate 虚线框样式，禁止手写 `div` + 隐藏 `<input type="file">`）；禁止在全局锁死高度或在页面 `<style>` 中局部覆写 `.ant-input` / `.ant-select` / `.ant-input-number` / `.ant-picker` 外观。
 
 5. **卡片与分段切换规范**
    - `<a-card>` 复用 `antd-apple.css` 全局轻量扁平 Slate 样式（`#ffffff` 背景、`1px solid #f1f5f9` 边框、`10px` 圆角、极轻阴影、`overflow: hidden`）；列表页主表格外框、数据概览与图表外框卡片统一使用 `<a-card>`（主表格卡片配 `:body-style="{ padding: 0 }"`），禁止在页面内重复手写 `.table-card` 或覆写 `.ant-card`。
