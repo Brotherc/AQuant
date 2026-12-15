@@ -583,7 +583,7 @@
           </a-button>
         </div>
         
-        <a-list :data-source="notiList" bordered>
+        <a-list :data-source="notiList" bordered size="small">
           <template #renderItem="{ item, index }">
             <a-list-item>
               <div style="width: 100%; padding: 8px 0;">
@@ -686,10 +686,10 @@
                   </a-col>
                   
                   <a-col :span="3" style="text-align: right;">
-                    <a-space :size="0">
-                      <a-button type="link" @click="handleSaveNoti(item)" style="padding: 0 4px;">保存</a-button>
-                      <a-popconfirm title="删除？" @confirm="handleDeleteNoti(item, index)">
-                        <a-button type="link" danger style="padding: 0 4px;">删除</a-button>
+                    <a-space :size="4">
+                      <a-button type="text" size="small" @click="handleSaveNoti(item)">保存</a-button>
+                      <a-popconfirm title="确定要删除该通知规则吗？" ok-type="danger" @confirm="handleDeleteNoti(item, index)">
+                        <a-button type="text" size="small" danger>删除</a-button>
                       </a-popconfirm>
                     </a-space>
                   </a-col>

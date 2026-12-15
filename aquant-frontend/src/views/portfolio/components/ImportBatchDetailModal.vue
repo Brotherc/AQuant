@@ -9,9 +9,13 @@
     destroy-on-close
     @cancel="emit('update:visible', false)"
   >
-    <div v-if="batch?.errorMessage" class="batch-error-banner">
-      {{ batch.errorMessage }}
-    </div>
+    <a-alert
+      v-if="batch?.errorMessage"
+      type="error"
+      show-icon
+      :message="batch.errorMessage"
+      class="batch-error-alert"
+    />
 
     <a-table
       :columns="columns"
@@ -196,14 +200,8 @@ const tradeTypeColor = (type?: string) => {
 </script>
 
 <style scoped>
-.batch-error-banner {
-  padding: 8px 12px;
+.batch-error-alert {
   margin-bottom: 12px;
-  font-size: 13px;
-  color: #b91c1c;
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  border-radius: 6px;
 }
 
 .symbol-cell {

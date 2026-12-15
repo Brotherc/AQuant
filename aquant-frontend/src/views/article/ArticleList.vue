@@ -66,14 +66,13 @@
                   公开
                 </a-select-option>
               </a-select>
-              <a @click="handleEdit(item)">编辑</a>
+              <a-button type="text" size="small" @click="handleEdit(item)">编辑</a-button>
               <a-popconfirm
                 title="确定要删除这篇文章吗？"
-                ok-text="确定"
-                cancel-text="取消"
+                ok-type="danger"
                 @confirm="handleDelete(item.id)"
               >
-                <a>删除</a>
+                <a-button type="text" size="small" danger>删除</a-button>
               </a-popconfirm>
             </template>
           </a-list-item>

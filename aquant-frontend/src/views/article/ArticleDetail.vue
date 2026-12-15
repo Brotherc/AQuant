@@ -48,8 +48,7 @@
             </a-button>
             <a-popconfirm
               title="确定要删除这篇文章吗？"
-              ok-text="确定"
-              cancel-text="取消"
+              ok-type="danger"
               @confirm="handleDelete"
             >
               <a-button danger>
