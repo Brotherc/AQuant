@@ -21,7 +21,10 @@
       </div>
     </Teleport>
 
-    <div class="industry-detail-surface">
+    <a-card
+      class="industry-detail-surface"
+      :body-style="{ padding: '20px 24px', flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden' }"
+    >
       <a-alert v-if="sourceNotice" :message="sourceNotice" type="warning" show-icon class="detail-source-notice" />
       <template v-if="selectedBoard">
         <div class="stock-main-header">
@@ -208,7 +211,7 @@
 
       <div v-else-if="loading" class="detail-loading"><a-spin /></div>
       <a-empty v-else :description="emptyDescription" class="detail-empty" />
-    </div>
+    </a-card>
 
     <a-modal
       v-model:open="stockDetailVisible"
@@ -493,13 +496,8 @@ watch(industryName, async () => {
   width: 100%;
   height: calc(100vh - 100px);
   min-height: 640px;
-  padding: 20px 24px;
   overflow: hidden;
   box-sizing: border-box;
-  background: #ffffff;
-  border: 1px solid #edf2f7;
-  border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 .stock-main-header {
@@ -789,7 +787,10 @@ watch(industryName, async () => {
   .industry-detail-surface {
     height: auto;
     min-height: 640px;
-    padding: 16px;
+  }
+
+  .industry-detail-surface :deep(.ant-card-body) {
+    padding: 16px !important;
   }
 
   .stock-main-header,

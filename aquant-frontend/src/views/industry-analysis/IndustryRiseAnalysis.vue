@@ -35,7 +35,7 @@
       </div>
     </Teleport>
 
-    <div class="analysis-surface">
+    <a-card class="analysis-surface" :body-style="{ padding: '20px 22px 12px' }">
       <div class="surface-header">
         <div>
           <h1>行业涨幅排名热力图</h1>
@@ -62,7 +62,7 @@
         </div>
         <div v-if="loading" class="loading-state"><a-spin /></div>
       </div>
-    </div>
+    </a-card>
   </section>
 </template>
 
@@ -387,12 +387,7 @@ onBeforeUnmount(() => {
 
 .analysis-surface {
   min-height: calc(100vh - 185px);
-  padding: 20px 22px 12px;
   overflow: hidden;
-  background: #ffffff;
-  border: 1px solid #edf2f7;
-  border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
 }
 
 .surface-header {
@@ -486,8 +481,8 @@ onBeforeUnmount(() => {
     width: 100px;
   }
 
-  .analysis-surface {
-    padding: 16px 12px 8px;
+  .analysis-surface :deep(.ant-card-body) {
+    padding: 16px 12px 8px !important;
   }
 
   .surface-header {
