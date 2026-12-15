@@ -1549,3 +1549,76 @@
   color: #94a3b8 !important;
   font-size: 12px !important;
 }
+
+/* ========================================
+   Steps 步骤条组件 - 浅灰蓝 Slate 风格
+   ======================================== */
+
+/* 当前进行步 */
+.ant-steps .ant-steps-item-process .ant-steps-item-icon {
+  background-color: #0f172a !important;
+  border-color: #0f172a !important;
+}
+
+.ant-steps .ant-steps-item-process .ant-steps-item-icon > .ant-steps-icon {
+  color: #ffffff !important;
+}
+
+.ant-steps .ant-steps-item-process > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-title {
+  color: #0f172a !important;
+  font-weight: 600;
+}
+
+.ant-steps .ant-steps-item-process > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-description {
+  color: #64748b !important;
+}
+
+/* 已完成步 */
+.ant-steps .ant-steps-item-finish .ant-steps-item-icon {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+}
+
+.ant-steps .ant-steps-item-finish .ant-steps-item-icon > .ant-steps-icon {
+  color: #0f172a !important;
+}
+
+.ant-steps .ant-steps-item-finish > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-title {
+  color: #0f172a !important;
+  font-weight: 600;
+}
+
+.ant-steps .ant-steps-item-finish > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-description {
+  color: #64748b !important;
+}
+
+.ant-steps .ant-steps-item-finish > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-title::after,
+.ant-steps .ant-steps-item-finish > .ant-steps-item-container > .ant-steps-item-tail::after {
+  background-color: #cbd5e1 !important;
+}
+
+/* 待处理步与未完成连接线 */
+.ant-steps .ant-steps-item-wait .ant-steps-item-icon {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+.ant-steps .ant-steps-item-wait .ant-steps-item-icon > .ant-steps-icon {
+  color: #94a3b8 !important;
+}
+
+.ant-steps .ant-steps-item-wait > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-title {
+  color: #64748b !important;
+  font-weight: 500;
+}
+
+.ant-steps .ant-steps-item-wait > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-description {
+  color: #94a3b8 !important;
+}
+
+.ant-steps .ant-steps-item-process > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-title::after,
+.ant-steps .ant-steps-item-process > .ant-steps-item-container > .ant-steps-item-tail::after,
+.ant-steps .ant-steps-item-wait > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-title::after,
+.ant-steps .ant-steps-item-wait > .ant-steps-item-container > .ant-steps-item-tail::after {
+  background-color: #e2e8f0 !important;
+}

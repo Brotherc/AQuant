@@ -1,38 +1,13 @@
 <template>
   <div class="import-upload-card">
     <!-- 3步流程步骤 (垂直排列) -->
-    <div class="import-steps-vertical">
-      <div class="v-step-item">
-        <div class="v-step-left">
-          <span class="v-step-num is-active">1</span>
-          <span class="v-step-line"></span>
-        </div>
-        <div class="v-step-content">
-          <div class="v-step-title">选择目标账户</div>
-          <div class="v-step-desc">确认要导入数据的券商资金账户</div>
-        </div>
-      </div>
-
-      <div class="v-step-item">
-        <div class="v-step-left">
-          <span class="v-step-num">2</span>
-          <span class="v-step-line"></span>
-        </div>
-        <div class="v-step-content">
-          <div class="v-step-title">上传文件</div>
-          <div class="v-step-desc">拖拽或点击上传流水文件 (CSV/XLS/XLSX)</div>
-        </div>
-      </div>
-
-      <div class="v-step-item">
-        <div class="v-step-left">
-          <span class="v-step-num">3</span>
-        </div>
-        <div class="v-step-content">
-          <div class="v-step-title">完成导入</div>
-          <div class="v-step-desc">系统自动解析校验并同步更新持仓与现金</div>
-        </div>
-      </div>
+    <div class="import-steps-box">
+      <a-steps
+        direction="vertical"
+        size="small"
+        :current="targetAccountId ? 1 : 0"
+        :items="importSteps"
+      />
     </div>
 
     <!-- 目标账户配置栏 -->
@@ -113,6 +88,12 @@ const emit = defineEmits<{
   (e: 'downloadTemplate'): void;
 }>();
 
+const importSteps = [
+  { title: '选择目标账户', description: '确认要导入数据的券商资金账户' },
+  { title: '上传文件', description: '拖拽或点击上传流水文件 (CSV/XLS/XLSX)' },
+  { title: '完成导入', description: '系统自动解析校验并同步更新持仓与现金' }
+];
+
 const targetAccountId = ref<number | undefined>(props.selectedAccountId);
 
 watch(
@@ -163,84 +144,12 @@ const handleBeforeUpload: UploadProps['beforeUpload'] = (file) => {
   padding: 4px 0 0;
 }
 
-.import-steps-vertical {
+.import-steps-box {
   background: #f8fafc;
   border-radius: 8px;
-  padding: 14px 16px;
+  padding: 14px 16px 4px;
   margin-bottom: 16px;
   border: 1px solid #f1f5f9;
-  display: flex;
-  flex-direction: column;
-}
-
-.v-step-item {
-  display: flex;
-  gap: 12px;
-  position: relative;
-}
-
-.v-step-left {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  position: relative;
-  width: 22px;
-  flex-shrink: 0;
-}
-
-.v-step-num {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #e2e8f0;
-  color: #64748b;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  font-weight: 700;
-  flex-shrink: 0;
-  z-index: 2;
-}
-
-.v-step-num.is-active {
-  background: #0f172a;
-  color: #ffffff;
-}
-
-.v-step-line {
-  position: absolute;
-  top: 22px;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 2px;
-  background: #e2e8f0;
-  z-index: 1;
-}
-
-.v-step-content {
-  padding-bottom: 14px;
-  display: flex;
-  flex-direction: column;
-}
-
-.v-step-item:last-child .v-step-content {
-  padding-bottom: 0;
-}
-
-.v-step-title {
-  font-size: 13px;
-  font-weight: 600;
-  color: #0f172a;
-  line-height: 22px; /* 与 22px 的圆圈高度垂直居中对齐 */
-}
-
-.v-step-desc {
-  font-size: 11px;
-  color: #94a3b8;
-  margin-top: 2px;
-  line-height: 1.4;
 }
 
 .import-config-row {
