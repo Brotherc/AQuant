@@ -362,30 +362,29 @@
     <!-- 加入自选模态框 -->
     <a-modal
       v-model:open="watchlistVisible"
-      title="加入自选分组"
+      title="加入自选"
+      centered
+      destroy-on-close
       @ok="handleConfirmAdd"
       :confirm-loading="addLoading"
-      destroy-on-close
-      centered
-      width="420px"
     >
-      <div style="margin-bottom: 14px; font-size: 14px; color: #1e293b;">
-        将 {{ selectedFund?.fundName }} ({{ selectedFund?.fundCode }}) 加入分组：
-      </div>
-      <a-select
-        v-model:value="targetGroupId"
-        placeholder="选择自选分组"
-        style="width: 100%"
-        :loading="watchlistGroupsLoading"
-      >
-        <a-select-option
-          v-for="group in watchlistGroups"
-          :key="group.id"
-          :value="group.id"
-        >
-          {{ group.name }}
-        </a-select-option>
-      </a-select>
+      <a-form layout="vertical">
+        <a-form-item label="选择分组">
+          <a-select
+            v-model:value="targetGroupId"
+            placeholder="请选择自选分组"
+            :loading="watchlistGroupsLoading"
+          >
+            <a-select-option
+              v-for="group in watchlistGroups"
+              :key="group.id"
+              :value="group.id"
+            >
+              {{ group.name }}
+            </a-select-option>
+          </a-select>
+        </a-form-item>
+      </a-form>
     </a-modal>
   </div>
 </template>

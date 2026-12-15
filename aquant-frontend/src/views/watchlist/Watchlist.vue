@@ -539,11 +539,11 @@
     <a-modal
       v-model:open="detailVisible"
       :title="currentAssetType === 'FUND' ? '基金详情' : '股票详情'"
-      :width="currentAssetType === 'FUND' ? '1400px' : '1400px'"
+      width="min(1400px, 92vw)"
+      :body-style="{ maxHeight: '85vh', overflowY: 'auto' }"
       :footer="null"
       centered
       destroy-on-close
-      class="detail-modal"
     >
       <FundDetailView v-if="selectedStock && currentAssetType === 'FUND'" :stock="selectedStock" />
       <StockDetailView v-else-if="selectedStock" :stock="selectedStock" />
@@ -566,7 +566,8 @@
     <a-modal
       v-model:open="notiModalVisible"
       :title="`${currentNotiAssetType === 'FUND' ? '基金通知设置' : '股票通知设置'} - ${currentStockName}(${currentStockCode})`"
-      width="1200px"
+      width="min(1200px, 92vw)"
+      :body-style="{ maxHeight: '85vh', overflowY: 'auto' }"
       centered
       :footer="null"
       destroy-on-close
@@ -2524,28 +2525,4 @@ watch(() => groups.value.length, async () => {
   color: var(--color-text-secondary);
   font-size: 12px;
 }
-</style>
-
-<style>
-/* 详情弹窗防溢出与自适应布局 */
-.detail-modal {
-  max-width: calc(100vw - 40px);
-}
-
-.detail-modal .ant-modal-content {
-  max-height: calc(100vh - 40px);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.detail-modal .ant-modal-header {
-  flex-shrink: 0;
-}
-
-.detail-modal .ant-modal-body {
-  overflow-y: auto;
-  max-height: calc(100vh - 100px);
-}
-
 </style>

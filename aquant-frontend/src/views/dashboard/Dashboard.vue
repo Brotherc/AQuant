@@ -386,7 +386,8 @@
     <a-modal
       v-model:open="indexModalVisible"
       :title="selectedIndexCard ? `【${selectedIndexCard.name} (${selectedIndexCard.code})】行情K线图` : '大盘指数K线图'"
-      width="1280px"
+      width="min(1280px, 92vw)"
+      :body-style="{ maxHeight: '85vh', overflowY: 'auto' }"
       :footer="null"
       centered
       destroy-on-close

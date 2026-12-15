@@ -213,11 +213,11 @@
     <a-modal
       v-model:open="stockDetailVisible"
       title="股票详情"
-      width="1400px"
+      width="min(1400px, 92vw)"
+      :body-style="{ maxHeight: '85vh', overflowY: 'auto' }"
       :footer="null"
       centered
       destroy-on-close
-      class="stock-detail-modal"
     >
       <StockDetailView v-if="selectedStock" :stock="selectedStock" />
     </a-modal>
