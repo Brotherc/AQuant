@@ -39,8 +39,9 @@ globs: aquant-frontend/**
 8. **提示与反馈组件规范（Tooltip / Popover / Popconfirm / Alert / Empty）**
    - 所有浮层提示、气泡确认、提示条和空状态统一复用 `antd-apple.css` 全局 Slate 样式：`<a-tooltip>` 使用 `#0f172a` 深色气泡与 `6px` 圆角；`<a-popover>` / `<a-popconfirm>` 使用纯白 `#ffffff` 底、`#e2e8f0` 边、`8px` 圆角及右对齐按钮；`<a-alert>` 统一 `8px` 圆角与柔和实体底色（`info` `#f8fafc`/`#e2e8f0`、`success` `#f0fdf4`/`#bbf7d0`、`warning` `#fffbeb`/`#fde68a`、`error` `#fef2f2`/`#fecaca`）；`<a-empty>` 描述统一 `#94a3b8`。禁止在页面局部覆写这些反馈组件配色。
 
-9. **列表（`<a-list>`）规范**
+9. **列表（`<a-list>`）与分割线（`<a-divider>`）规范**
    - 图文列表（如文章列表）、设置/分组管理列表（如自选分组与通知设置列表）及左侧索引/导航列表（股票、板块、基金、策略中心、模型配置）统一使用 `<a-list>`（设置与侧栏列表配 `size="small"`，带外框列表加 `bordered`，无分割线侧栏列表配 `:split="false"`），样式复用 `antd-apple.css` 全局 Slate 配色（外框 `#e2e8f0`、分割线 `#f1f5f9`、标题 `#0f172a`、描述 `#64748b`）；可点击选中的左侧列表统一采用柔和终端风（常态透明无边框、悬停 `#f8fafc`、选中 `#f1f5f9` 底 + `#cbd5e1` 边），行情/板块/基金直接复用全局 `.sidebar-stock-list` / `.sidebar-stock-item`，禁止在页面内重复编写同类样式。
+   - 模块间独立横向或竖向分割线统一使用 `<a-divider>` / `<a-divider type="vertical" />`（复用全局 Slate `#e2e8f0` 边线；处于 flex 紧凑布局时在局部按需覆写 `margin` / `height` 避免撑大间距），禁止再手写空 `<div class="...-divider">` 或 `<span class="...-divider">`。
 
 10. **构建校验**
    - 每次修改前端代码后，必须运行 `npm --prefix aquant-frontend run build`（`vue-tsc -b && vite build`）确认无类型或构建错误。

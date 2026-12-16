@@ -759,15 +759,15 @@
 }
 
 /* ========================================
-   Divider 分割线组件 - Apple Style
+   Divider 分割线组件 - 浅灰蓝 Slate 风格
    ======================================== */
 
 .ant-divider {
-  border-color: var(--color-divider) !important;
+  border-color: #e2e8f0 !important;
 }
 
 .ant-divider-inner-text {
-  color: var(--color-text-secondary) !important;
+  color: #64748b !important;
 }
 
 /* ========================================

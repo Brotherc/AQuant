@@ -14,7 +14,7 @@
         <span v-if="analysisMode === 'backtest' && backtestLastTime" class="refresh-time-text">
           更新于 {{ formatDateTime(backtestLastTime) }}
         </span>
-        <span v-if="analysisMode === 'backtest' && backtestLastTime" class="strategy-meta-divider" />
+        <a-divider v-if="analysisMode === 'backtest' && backtestLastTime" type="vertical" class="strategy-meta-divider" />
         <a-button type="text" size="small" @click="infoVisible = true">
           <template #icon><info-circle-outlined /></template>
           了解MACD策略

@@ -66,7 +66,7 @@
           </div>
 
           <!-- 中间竖向分割线 -->
-          <div class="sentiment-vertical-divider"></div>
+          <a-divider type="vertical" class="sentiment-vertical-divider" />
 
           <!-- 情绪文字与数据统计 -->
           <div class="sentiment-details-box">
@@ -127,7 +127,7 @@
           </div>
 
           <!-- 中间竖向分割线 -->
-          <div class="turnover-vertical-divider"></div>
+          <a-divider type="vertical" class="turnover-vertical-divider" />
 
           <!-- 近5日成交额迷你柱状图 -->
           <div class="mini-turnover-chart-col">
@@ -331,7 +331,7 @@
             </div>
 
             <!-- 中间竖向分割线 -->
-            <div class="flow-vertical-divider"></div>
+            <a-divider type="vertical" class="flow-vertical-divider" />
 
             <!-- 弱势板块 TOP5 -->
             <div class="sector-rank-col">
@@ -932,11 +932,12 @@ onUnmounted(() => {
 }
 
 .sentiment-vertical-divider {
-  width: 1px;
-  background: #edf2f7;
   height: 105px;
+  margin: 0;
+  top: 0;
   align-self: center;
   flex-shrink: 0;
+  border-color: #f1f5f9 !important;
 }
 
 /* 情绪仪表盘 (彩虹弧形转盘) */
@@ -1119,11 +1120,12 @@ onUnmounted(() => {
 }
 
 .turnover-vertical-divider {
-  width: 1px;
-  background: #edf2f7;
   height: 80px;
+  margin: 0;
+  top: 0;
   align-self: center;
   flex-shrink: 0;
+  border-color: #f1f5f9 !important;
 }
 
 .turnover-summary-col {
@@ -1572,11 +1574,12 @@ onUnmounted(() => {
 }
 
 .flow-vertical-divider {
-  width: 1px;
-  background: #edf2f7;
+  height: auto;
   margin: 4px 0;
-  flex-shrink: 0;
+  top: 0;
   align-self: stretch;
+  flex-shrink: 0;
+  border-color: #f1f5f9 !important;
 }
 
 .sector-rank-col {

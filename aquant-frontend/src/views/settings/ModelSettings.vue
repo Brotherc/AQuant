@@ -146,7 +146,7 @@
                     {{ selectedProvider.base_url || '未配置' }}
                   </code>
                 </div>
-                <span class="connection-divider" aria-hidden="true"></span>
+                <a-divider type="vertical" class="connection-divider" />
                 <div class="connection-meta">
                   <span class="connection-label">API 密钥</span>
                   <a-badge :status="selectedProvider.has_api_key ? 'success' : 'default'" />
@@ -1075,10 +1075,10 @@ onBeforeUnmount(() => {
 }
 
 .connection-divider {
-  width: 1px;
   height: 16px;
+  margin: 0;
+  top: 0;
   flex-shrink: 0;
-  background: #e2e8f0;
 }
 
 .add-model-btn-wrap {

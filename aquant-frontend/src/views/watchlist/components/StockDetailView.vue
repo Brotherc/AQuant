@@ -204,7 +204,7 @@
               <span class="ob-price" :class="ask.price >= orderBook.prevClose ? 'text-up' : 'text-down'">{{ ask.price.toFixed(2) }}</span>
               <span class="ob-vol">{{ ask.volume }}</span>
             </div>
-            <div class="ob-divider"></div>
+            <a-divider class="ob-divider" />
             <div v-for="(bid, i) in orderBook.bids" :key="'bid' + i" class="ob-level ob-bid">
               <span class="ob-tag">买{{ i + 1 }}</span>
               <span class="ob-price" :class="bid.price >= orderBook.prevClose ? 'text-up' : 'text-down'">{{ bid.price.toFixed(2) }}</span>
@@ -2885,8 +2885,6 @@ onUnmounted(() => {
 }
 
 .ob-divider {
-  height: 1px;
-  background: var(--color-divider);
   margin: 6px 0;
 }
 

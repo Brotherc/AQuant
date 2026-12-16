@@ -18,7 +18,7 @@
           更新于 {{ formatDateTime(backtestLastTime) }}
         </span>
 
-        <span v-if="analysisMode === 'backtest' && backtestLastTime" class="strategy-meta-divider" />
+        <a-divider v-if="analysisMode === 'backtest' && backtestLastTime" type="vertical" class="strategy-meta-divider" />
 
         <a-button type="text" size="small" @click="infoVisible = true">
           <template #icon><info-circle-outlined /></template>
@@ -505,9 +505,10 @@ onMounted(async () => {
 }
 
 .strategy-meta-divider {
-  width: 1px;
   height: 14px;
-  background-color: #cbd5e1;
+  margin: 0;
+  top: 0;
+  border-color: #cbd5e1 !important;
 }
 
 /* 主数据表格卡片 */

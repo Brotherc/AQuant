@@ -37,7 +37,7 @@
         </button>
       </div>
 
-      <div class="toolbar-divider"></div>
+      <a-divider type="vertical" class="toolbar-divider" />
 
       <div class="toolbar-group">
         <button
@@ -66,7 +66,7 @@
         </button>
       </div>
 
-      <div class="toolbar-divider"></div>
+      <a-divider type="vertical" class="toolbar-divider" />
 
       <div class="toolbar-group">
         <button
@@ -103,7 +103,7 @@
         </button>
       </div>
 
-      <div class="toolbar-divider"></div>
+      <a-divider type="vertical" class="toolbar-divider" />
 
       <div class="toolbar-group">
         <button
@@ -123,7 +123,7 @@
         </button>
       </div>
 
-      <div class="toolbar-divider"></div>
+      <a-divider type="vertical" class="toolbar-divider" />
 
       <div class="toolbar-group">
         <button
@@ -287,9 +287,10 @@ onBeforeUnmount(() => {
 }
 
 .toolbar-divider {
-  width: 1px;
-  background: var(--color-divider);
+  height: auto;
+  align-self: stretch;
   margin: 0 4px;
+  top: 0;
 }
 
 .toolbar-button {
