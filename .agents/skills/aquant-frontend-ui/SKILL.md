@@ -90,8 +90,9 @@ description: AQuant 前端样式与交互统一规范，覆盖表格、操作列
 - **卡片容器（`<a-card>`）**：全局 `src/styles/antd-apple.css` 已将 `.ant-card` 统一为轻量扁平 Slate 风格（白底、`1px solid #f1f5f9` 边框、`10px` 圆角、轻微阴影、`overflow: hidden`，`hoverable` 时加深阴影与边框 `#cbd5e1`）。主表格外框卡片统一使用 `<a-card :body-style="{ padding: 0 }">`，数据/图表卡片同样优先使用 `<a-card>`，不再手写重复的 `.table-card` 等局部卡片外框；若 `:body-style` 设为 `display: flex` 且带 `gap`，需在局部清除 `.ant-card-body::before/after` 避免左侧产生多余间距。
 - **分段切换（`<a-segmented>`）**：所有视图切换、图表周期切换（如日K/周K/1月/1年）、模式切换（实时信号/历史回测）及分类切换，统一使用 Ant Design Vue 原生 `<a-segmented>`（图表/顶栏等紧凑区域使用 `size="small"`），全局 `antd-apple.css` 已统一配置为柔和圆角（外框 `8px` / 滑块 `6px`）与 Slate 配色（`#f1f5f9` 底槽 + `#ffffff` 滑块 + `#0f172a` 选中文字），禁止再手写 `.card-segmented-pill`、`.strategy-mode-tabs`、`.provider-tabs` 或用 `<a-radio-button>` 局部模拟胶囊样式。
 
-## 7. 标签（`<a-tag>`）与状态徽标规范
-- **统一使用 `<a-tag>`**：行业标签、状态标签、交易类型、数据来源、模型/代码编号等标签统一使用 `<a-tag>`，需要无边框柔和底色时直接传 `:bordered="false"`（支持 `.ant-tag-borderless`），不再手写 `.industry-badge`、`.status-tag`、`.type-pill`、`.account-type-tag`、`.board-badge`、`.source-badge`、`.plan-status-badge` 等自定义 `<span>` 标签。
+## 7. 标签（`<a-tag>`）与状态徽标（`<a-badge>`）规范
+- **统一使用 `<a-tag>`**：行业标签、状态标签、交易类型、数据来源、模型/代码编号、策略分类等标签统一使用 `<a-tag>`，需要无边框柔和底色时直接传 `:bordered="false"`（支持 `.ant-tag-borderless`），不再手写 `.industry-badge`、`.status-tag`、`.type-pill`、`.account-type-tag`、`.board-badge`、`.source-badge`、`.plan-status-badge`、`.meta-tag`、`.div-badge` 等自定义 `<span>` 标签。
+- **统一使用 `<a-badge>`**：独立数字计数徽标与状态圆点（如模型数量、API 密钥配置状态、导入批次状态点）统一使用 `<a-badge>`（`count` 或 `status="success|warning|error|default"` + `:text`），复用 `antd-apple.css` 全局 Slate 中性计数底色（`#f1f5f9` 底 / `#64748b` 字）及语义圆点配色，不再手写 `.status-dot`、`.connection-status-dot`。
 - **配色统一**：`antd-apple.css` 已统一 `.ant-tag` 为 `6px` 圆角、`12px` 字号与 Slate 中性色（`#f8fafc` 底 / `#e2e8f0` 边 / `#475569` 字，无边框态 `#f1f5f9` 底），并对齐 `green`/`success`、`orange`/`warning`、`red`/`error`、`blue`/`processing`、`purple` 预设色及交易信号标签 `.signal-tag-buy/sell/hold`。
 
 ## 8. 标签页（`<a-tabs>`）规范

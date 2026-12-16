@@ -72,9 +72,11 @@
                       </div>
 
                       <div class="provider-header-right">
-                        <span v-if="provider.model_count > 0" class="provider-model-count">
-                          {{ provider.model_count }}
-                        </span>
+                        <a-badge
+                          v-if="provider.model_count > 0"
+                          :count="provider.model_count"
+                          class="provider-model-count"
+                        />
                         <div class="provider-actions" @click.stop>
                           <a-dropdown
                             :trigger="['click']"
@@ -147,11 +149,7 @@
                 <span class="connection-divider" aria-hidden="true"></span>
                 <div class="connection-meta">
                   <span class="connection-label">API 密钥</span>
-                  <span
-                    class="connection-status-dot"
-                    :class="{ 'is-configured': selectedProvider.has_api_key }"
-                    aria-hidden="true"
-                  ></span>
+                  <a-badge :status="selectedProvider.has_api_key ? 'success' : 'default'" />
                   <code class="connection-value connection-key">
                     {{ selectedProvider.has_api_key ? (selectedProvider.api_key_hint || '已配置') : '未配置' }}
                   </code>
@@ -941,20 +939,11 @@ onBeforeUnmount(() => {
 }
 
 .provider-model-count {
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
-  border-radius: 9px;
-  background: #f1f5f9;
-  color: #64748b;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 18px;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
 }
 
-.provider-item.is-active .provider-model-count {
+.provider-item.is-active .provider-model-count :deep(.ant-badge-count) {
   background: #e2e8f0;
   color: #334155;
 }
@@ -1090,18 +1079,6 @@ onBeforeUnmount(() => {
   height: 16px;
   flex-shrink: 0;
   background: #e2e8f0;
-}
-
-.connection-status-dot {
-  width: 6px;
-  height: 6px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: #cbd5e1;
-}
-
-.connection-status-dot.is-configured {
-  background: #10b981;
 }
 
 .add-model-btn-wrap {

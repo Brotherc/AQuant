@@ -239,7 +239,7 @@
                   <div class="div-info-col">
                     <span class="div-plan-name">{{ div.planStatus }}</span>
                     <div class="div-badges">
-                      <span class="div-badge unified">{{ formatDividendText(div) }}</span>
+                      <a-tag :bordered="false" style="margin: 0;">{{ formatDividendText(div) }}</a-tag>
                     </div>
                   </div>
                 </div>
@@ -2811,25 +2811,6 @@ onUnmounted(() => {
   display: flex;
   gap: 6px;
   flex-shrink: 0;
-}
-
-.div-badge {
-  font-size: 13px;
-  padding: 0 6px;
-  border-radius: 4px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.div-badge.unified { 
-  background: rgba(76, 127, 184, 0.08); 
-  color: var(--color-text-primary); 
-  border: 1px solid rgba(76, 127, 184, 0.18); 
-  padding: 4px 12px;
-  border-radius: 8px;
-  font-weight: 600;
-  letter-spacing: 0.2px;
-  font-family: 'DIN Alternate', sans-serif;
 }
 
 .report-date {

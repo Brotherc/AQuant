@@ -46,13 +46,10 @@
 
         <!-- 状态 -->
         <template v-else-if="column.dataIndex === 'status'">
-          <div class="status-dot-wrap">
-            <span
-              class="status-dot"
-              :class="isSuccess(record.status) ? 'dot-green' : 'dot-red'"
-            ></span>
-            <span class="status-text">{{ isSuccess(record.status) ? '导入成功' : '导入失败' }}</span>
-          </div>
+          <a-badge
+            :status="isSuccess(record.status) ? 'success' : 'error'"
+            :text="isSuccess(record.status) ? '导入成功' : '导入失败'"
+          />
         </template>
 
         <!-- 错误说明 -->
@@ -182,31 +179,6 @@ const handleReverse = async (batchIdOrNo: number | string) => {
 .num-font {
   font-family: 'DIN Alternate', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 13px;
-}
-
-.status-dot-wrap {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-}
-
-.dot-green {
-  background: #10b981;
-}
-
-.dot-red {
-  background: #ef4444;
-}
-
-.status-text {
-  font-size: 12px;
-  color: #1e293b;
 }
 
 .error-msg-text {

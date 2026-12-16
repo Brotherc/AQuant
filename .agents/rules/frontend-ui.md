@@ -29,7 +29,8 @@ globs: aquant-frontend/**
    - 视图模式切换、图表时间/周期切换、分组分类切换等分段切换场景统一使用 AntD 原生 `<a-segmented>`（紧凑区域配 `size="small"`），禁止再手写 `.card-segmented-pill`、`.strategy-mode-tabs` 或用 `<a-radio-group>` 局部魔改胶囊样式；横向向导横幅或弹窗内多步引导流程统一使用原生 `<a-steps>`（复用 `antd-apple.css` 全局 Slate 步骤条配色），禁止手写圆圈序号与连接线。
 
 6. **标签与状态徽标规范**
-   - 行业、状态、交易类型、来源、代码编号等标签统一使用 AntD 原生 `<a-tag>`（无边框场景加 `:bordered="false"`），配色由 `antd-apple.css` 统一对齐系统 Slate 中性色及柔和语义色（`default` / `green` / `orange` / `red` / `blue` / `purple`）；禁止在页面内重复手写 `.industry-badge`、`.status-tag`、`.type-pill` 等自定义 `<span>` 标签样式。
+   - 行业、状态、交易类型、来源、代码编号、策略分类等标签统一使用 AntD 原生 `<a-tag>`（无边框场景加 `:bordered="false"`），配色由 `antd-apple.css` 统一对齐系统 Slate 中性色及柔和语义色（`default` / `green` / `orange` / `red` / `blue` / `purple`）；禁止在页面内重复手写 `.industry-badge`、`.status-tag`、`.type-pill`、`.meta-tag` 等自定义 `<span>` 标签样式。
+   - 独立数字计数徽标与状态圆点（含带状态文案的点）统一使用 `<a-badge>`（`count` / `status="success|warning|error|default"` + `:text`），样式复用 `antd-apple.css` 全局 Slate 徽标规范，禁止手写 `.status-dot`、`.connection-status-dot` 等圆点样式。
 
 7. **标签页（`<a-tabs>`）与抽屉（`<a-drawer>`）规范**
    - 多面板内容切换（如子表格/明细页签）统一使用 `<a-tabs>`，样式复用 `antd-apple.css` 全局 Slate 配色（未选中 `#64748b`、悬停与激活 `#0f172a`、指示条 `#0f172a`、底部分割线 `#f1f5f9`）；禁止在页面局部覆写标签页颜色，也禁止用 `.range-tabs`、`.period-tabs` 等手写标签条替代周期分段切换（周期切换统一用 `<a-segmented>`）。

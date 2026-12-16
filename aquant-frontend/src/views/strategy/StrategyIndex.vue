@@ -28,7 +28,7 @@
               <div class="strategy-menu-item__main">
                 <div class="strategy-menu-item__top">
                   <span class="strategy-menu-item__name">{{ item.name }}</span>
-                  <span class="strategy-menu-item__tag">{{ item.tag }}</span>
+                  <a-tag class="strategy-menu-item__tag">{{ item.tag }}</a-tag>
                 </div>
                 <div class="strategy-menu-item__desc">{{ item.desc }}</div>
               </div>
@@ -270,14 +270,13 @@ onMounted(() => {
 }
 
 .strategy-menu-item__tag {
+  margin: 0;
   font-size: 10.5px;
   font-weight: 400;
+  line-height: 18px;
   padding: 0 5px;
   border-radius: 4px;
   white-space: nowrap;
-  background: #f1f5f9;
-  color: #64748b;
-  border: 1px solid #e2e8f0;
 }
 
 .strategy-menu-item.is-active .strategy-menu-item__tag {

@@ -1326,6 +1326,10 @@
   font-weight: 500;
 }
 
+.ant-tag:where(.ant-tag-borderless) {
+  background: #f1f5f9;
+}
+
 .ant-tag.ant-tag-borderless {
   border-color: transparent !important;
 }
@@ -1621,4 +1625,51 @@
 .ant-steps .ant-steps-item-wait > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-title::after,
 .ant-steps .ant-steps-item-wait > .ant-steps-item-container > .ant-steps-item-tail::after {
   background-color: #e2e8f0 !important;
+}
+
+/* ========================================
+   Badge 徽标与状态点组件 - 浅灰蓝 Slate 风格
+   ======================================== */
+
+.ant-badge.ant-badge-not-a-wrapper .ant-badge-count {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 6px;
+  line-height: 18px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #64748b;
+  background: #f1f5f9;
+  box-shadow: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.ant-badge .ant-badge-status-dot {
+  width: 6px;
+  height: 6px;
+}
+
+.ant-badge .ant-badge-status-default {
+  background-color: #cbd5e1;
+}
+
+.ant-badge .ant-badge-status-success {
+  background-color: #10b981;
+}
+
+.ant-badge .ant-badge-status-warning {
+  background-color: #f59e0b;
+}
+
+.ant-badge .ant-badge-status-error {
+  background-color: #ef4444;
+}
+
+.ant-badge .ant-badge-status-text {
+  font-size: 12px;
+  color: #1e293b;
+}
+
+.ant-badge .ant-badge-status-text:empty {
+  display: none;
 }
