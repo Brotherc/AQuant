@@ -3,29 +3,41 @@
     <a-row :gutter="[16, 16]">
       <a-col v-for="site in financeSites" :key="site.url" :xs="24" :sm="12" :xl="8">
         <a
-          class="finance-site-card"
+          class="finance-site-link"
           :href="site.url"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <div class="finance-site-card__icon">
-            <img
-              v-if="!brokenSiteIcons[site.url]"
-              :src="site.iconUrl"
-              :alt="`${site.name} logo`"
-              class="finance-site-card__icon-image"
-              @error="handleIconError(site.url)"
-            />
-            <GlobalOutlined v-else />
-          </div>
-          <div class="finance-site-card__content">
-            <div class="finance-site-card__title">
-              {{ site.name }}
-              <ExportOutlined class="finance-site-card__jump" />
+          <a-card
+            hoverable
+            class="finance-site-card"
+            :body-style="{
+              padding: '18px',
+              display: 'flex',
+              alignItems: 'flex-start',
+              gap: '14px',
+              height: '100%'
+            }"
+          >
+            <div class="finance-site-card__icon">
+              <img
+                v-if="!brokenSiteIcons[site.url]"
+                :src="site.iconUrl"
+                :alt="`${site.name} logo`"
+                class="finance-site-card__icon-image"
+                @error="handleIconError(site.url)"
+              />
+              <GlobalOutlined v-else />
             </div>
-            <div class="finance-site-card__desc">{{ site.description }}</div>
-            <div class="finance-site-card__url">{{ site.url }}</div>
-          </div>
+            <div class="finance-site-card__content">
+              <div class="finance-site-card__title">
+                {{ site.name }}
+                <ExportOutlined class="finance-site-card__jump" />
+              </div>
+              <div class="finance-site-card__desc">{{ site.description }}</div>
+              <div class="finance-site-card__url">{{ site.url }}</div>
+            </div>
+          </a-card>
         </a>
       </a-col>
     </a-row>
@@ -74,24 +86,19 @@ const handleIconError = (siteUrl: string) => {
   flex-direction: column;
 }
 
-.finance-site-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
+.finance-site-link {
+  display: block;
   height: 100%;
-  padding: 18px;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border);
-  background: #ffffff;
   text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.finance-site-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--color-border-hover);
-  box-shadow: var(--shadow-card-hover);
-  background: #ffffff;
+.finance-site-card {
+  height: 100%;
+}
+
+.finance-site-card :deep(.ant-card-body)::before,
+.finance-site-card :deep(.ant-card-body)::after {
+  display: none;
 }
 
 .finance-site-card__icon {
@@ -100,9 +107,10 @@ const handleIconError = (siteUrl: string) => {
   justify-content: center;
   width: 42px;
   height: 42px;
-  border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--color-text-secondary);
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
+  color: #64748b;
   font-size: 20px;
   flex-shrink: 0;
   overflow: hidden;
