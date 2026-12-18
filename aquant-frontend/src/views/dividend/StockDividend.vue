@@ -343,6 +343,7 @@
 
 <script setup lang="ts">
 import { computed, ref, reactive, onMounted } from 'vue';
+import '@/styles/indicator-analysis.css';
 import { createTablePagination } from '@/utils/table';
 import { useRouter } from 'vue-router';
 import {
@@ -665,6 +666,7 @@ onMounted(() => {
 </script>
 
 <style scoped>
+/* 分红页特化样式（公共模块样式复用 @/styles/indicator-analysis.css） */
 .dividend-container {
   display: flex;
   gap: 16px;
@@ -680,109 +682,6 @@ onMounted(() => {
   gap: 16px;
 }
 
-/* 4 维指标概览看板卡片 (无鼠标 hover 跳动动画) */
-.overview-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-}
-
-.overview-card :deep(.ant-card-body)::before,
-.overview-card :deep(.ant-card-body)::after {
-  display: none;
-}
-
-.overview-card__icon-wrap {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  flex-shrink: 0;
-}
-
-.overview-card__content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.overview-card__title {
-  font-size: 13px;
-  font-weight: 500;
-  color: #64748b;
-  margin-bottom: 3px;
-}
-
-.overview-card__value-row {
-  display: flex;
-  align-items: baseline;
-  gap: 4px;
-  margin-bottom: 2px;
-}
-
-.overview-card__value {
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-  color: #0f172a;
-}
-
-.overview-card__unit {
-  font-size: 12px;
-  font-weight: 500;
-  color: #94a3b8;
-}
-
-.overview-card__subtext {
-  font-size: 11px;
-  color: #94a3b8;
-  white-space: nowrap;
-}
-
-.overview-card--emerald .overview-card__icon-wrap {
-  background: #ecfdf5;
-  color: #059669;
-}
-
-.overview-card--indigo .overview-card__icon-wrap {
-  background: #eef2ff;
-  color: #4f46e5;
-}
-
-.overview-card--amber .overview-card__icon-wrap {
-  background: #fffbeb;
-  color: #d97706;
-}
-
-.overview-card--rose .overview-card__icon-wrap {
-  background: #fff1f2;
-  color: #e11d48;
-}
-
-/* 快捷胶囊标签（独立通栏） */
-.quick-tabs-bar {
-  display: flex;
-  align-items: center;
-}
-
-/* 主数据表格卡片 */
-.table-toolbar {
-  padding: 16px 16px 14px 16px;
-}
-
-.filter-inputs-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
 .input-with-label {
   display: flex;
   align-items: center;
@@ -791,134 +690,25 @@ onMounted(() => {
   color: #475569;
 }
 
-.filter-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: auto;
-}
-
-/* 股票列 */
-.stock-cell {
-  display: flex;
-  flex-direction: column;
-}
-
-.stock-name {
-  font-size: 13px;
-  font-weight: 600;
-  color: #0f172a;
-}
-
-.stock-code {
-  font-size: 11px;
-  color: #94a3b8;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-}
-
-.metric-value {
-  font-weight: 600;
-  color: #0f172a;
-  font-variant-numeric: tabular-nums;
-  font-size: 13px;
-}
-
-.score-num {
-  font-size: 14px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.score-num--high {
-  color: #10b981;
-}
-
-.score-num--mid {
-  color: #f59e0b;
-}
-
-.score-num--low {
-  color: #f43f5e;
-}
-
-.score-num--insufficient {
-  color: #94a3b8;
-}
-
 .conclusion-text {
-  color: #64748b;
-  font-size: 12px;
   white-space: nowrap !important;
-}
-
-/* ==========================================================================
-   右侧整列详情独立卡片 (顶部对齐，占满整列)
-   ========================================================================== */
-.detail-drawer-panel {
-  width: 440px;
-  min-width: 440px;
-  background: #ffffff;
-  border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-  display: flex;
-  flex-direction: column;
-  position: sticky;
-  top: 16px;
-  max-height: calc(100vh - 100px);
-  overflow: hidden;
 }
 
 .detail-drawer__header {
   padding: 16px 18px;
-  border-bottom: 1px solid #f1f5f9;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.detail-drawer__stock-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
 }
 
 .stock-title__name {
   font-size: 17px;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.stock-title__code {
-  font-size: 13px;
-  color: #94a3b8;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-}
-
-.detail-drawer__close-btn {
-  font-size: 15px;
-  color: #94a3b8;
-  cursor: pointer;
-  padding: 4px;
-  border-radius: 6px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.15s ease;
-}
-
-.detail-drawer__close-btn:hover {
-  background: #f1f5f9;
-  color: #0f172a;
 }
 
 .detail-drawer__body {
   padding: 16px 18px;
-  overflow-y: auto;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
   gap: 18px;
+}
+
+.detail-drawer__footer {
+  padding: 12px 18px;
 }
 
 /* 评级综合简评 Banner */
@@ -930,25 +720,6 @@ onMounted(() => {
   font-size: 12px;
   color: #475569;
   line-height: 1.5;
-}
-
-/* 详情子区域 */
-.detail-section {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.detail-section__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.detail-section__title {
-  font-size: 13px;
-  font-weight: 700;
-  color: #0f172a;
 }
 
 /* 分红历史表格 */
@@ -990,24 +761,5 @@ onMounted(() => {
 .dividend-history-table th:first-child,
 .dividend-history-table td:first-child {
   text-align: left;
-}
-
-/* 底部操作固定条 */
-.detail-drawer__footer {
-  padding: 12px 18px;
-  border-top: 1px solid #f1f5f9;
-  background: #ffffff;
-}
-
-/* 抽屉过渡动效 */
-.drawer-slide-enter-active,
-.drawer-slide-leave-active {
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.drawer-slide-enter-from,
-.drawer-slide-leave-to {
-  opacity: 0;
-  transform: translateX(30px);
 }
 </style>

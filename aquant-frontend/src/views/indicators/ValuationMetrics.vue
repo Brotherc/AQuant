@@ -596,6 +596,7 @@
 
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted } from 'vue';
+import '@/styles/indicator-analysis.css';
 import { createTablePagination } from '@/utils/table';
 import {
   getValuationMetricsPage,
@@ -1075,7 +1076,7 @@ onMounted(() => {
 </script>
 
 <style scoped>
-/* 页面整体布局：左右分栏 */
+/* 页面整体布局：左右分栏（公共模块样式复用 @/styles/indicator-analysis.css） */
 .valuation-analysis-page {
   display: flex;
   gap: 20px;
@@ -1092,146 +1093,15 @@ onMounted(() => {
   gap: 16px;
 }
 
-/* 顶部 4 维指标统计概览卡片 */
-.overview-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-}
-
-.overview-card :deep(.ant-card-body)::before,
-.overview-card :deep(.ant-card-body)::after {
-  display: none;
-}
-
-.overview-card__icon-wrap {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  flex-shrink: 0;
-}
-
-.overview-card__content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.overview-card__title {
-  font-size: 13px;
-  font-weight: 500;
-  color: #64748b;
-  margin-bottom: 3px;
-}
-
-.overview-card__value-row {
-  display: flex;
-  align-items: baseline;
-  gap: 4px;
-  margin-bottom: 2px;
-}
-
-.overview-card__value {
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-  color: #0f172a;
-}
-
-.overview-card__unit {
-  font-size: 12px;
-  font-weight: 500;
-  color: #94a3b8;
-}
-
-.overview-card__subtext {
-  font-size: 11px;
-  color: #94a3b8;
-  white-space: nowrap;
-}
-
-/* 卡片颜色主题 */
-.overview-card--emerald .overview-card__icon-wrap {
-  background: #ecfdf5;
-  color: #059669;
-}
-.overview-card--indigo .overview-card__icon-wrap {
-  background: #eef2ff;
-  color: #4f46e5;
-}
-.overview-card--amber .overview-card__icon-wrap {
-  background: #fffbeb;
-  color: #d97706;
-}
-.overview-card--rose .overview-card__icon-wrap {
-  background: #fff1f2;
-  color: #e11d48;
-}
-
-/* 快捷胶囊标签（独立通栏） */
-.quick-tabs-bar {
-  display: flex;
-  align-items: center;
-}
-
-/* 顶部搜索与过滤工具栏 */
-.table-toolbar {
-  padding: 16px 16px 14px 16px;
-}
-
-.filter-inputs-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
 .filter-item {
   display: flex;
   align-items: center;
-}
-
-.filter-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: auto;
-}
-
-.stock-cell {
-  display: flex;
-  flex-direction: column;
-}
-
-.stock-name {
-  font-size: 13px;
-  font-weight: 600;
-  color: #0f172a;
-}
-
-.stock-code {
-  font-size: 11px;
-  color: #94a3b8;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 .metric-cell {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-}
-
-.metric-value {
-  font-weight: 600;
-  color: #0f172a;
-  font-variant-numeric: tabular-nums;
 }
 
 .metric-sub {
@@ -1248,254 +1118,13 @@ onMounted(() => {
   color: #f43f5e;
 }
 
-.score-cell {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  line-height: 1.2;
-}
-
-.score-num {
-  font-weight: 700;
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-}
-
-.score-num--high {
-  color: #10b981;
-}
-
-.score-num--mid {
-  color: #f59e0b;
-}
-
-.score-num--low {
-  color: #f43f5e;
-}
-
-.score-num--insufficient {
-  color: #94a3b8;
-}
-
-.conclusion-text {
-  color: #64748b;
-  font-size: 12px;
-}
-
-/* 右侧独立整列自适应详情面板 */
-.detail-drawer-panel {
-  width: 440px;
-  min-width: 440px;
-  flex-shrink: 0;
-  position: sticky;
-  top: 16px;
-  max-height: calc(100vh - 120px);
-}
-
-.detail-drawer__inner {
-  background: #ffffff;
-  border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  max-height: calc(100vh - 120px);
-}
-
-/* 抽屉头部 */
-.detail-drawer__header {
-  padding: 16px 20px;
-  border-bottom: 1px solid #f1f5f9;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-/* 抽屉头部 */
-.detail-drawer__header {
-  padding: 16px 20px;
-  border-bottom: 1px solid #f1f5f9;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.detail-drawer__stock-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.stock-title__name {
-  font-size: 18px;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.stock-title__code {
-  font-size: 13px;
-  color: #94a3b8;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-}
-
-.detail-drawer__close-btn {
-  font-size: 15px;
-  color: #94a3b8;
-  cursor: pointer;
-  padding: 4px;
-  border-radius: 6px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.15s ease;
-}
-
-.detail-drawer__close-btn:hover {
-  background: #f1f5f9;
-  color: #0f172a;
-}
-
-/* 抽屉内容滚动区 */
-.detail-drawer__body {
-  padding: 16px 20px;
-  overflow-y: auto;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-/* 详情子区域 */
-.detail-section,
-.drawer-section {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.detail-section__header,
-.drawer-section__title-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.detail-section__title,
-.drawer-section__title {
-  font-size: 13px;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.detail-section__title-group {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.score-rule-trigger {
-  display: inline-flex;
-  align-items: center;
-  color: #94a3b8;
-  font-size: 13px;
-  line-height: 1;
-  cursor: default;
-  transition: color 0.18s ease;
-}
-
-.score-rule-trigger:hover,
-.score-rule-trigger:focus-visible {
-  color: #475569;
-  outline: none;
-}
-
-.score-rule-tip {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  line-height: 1.55;
-  font-size: 12px;
-}
-
-.score-rule-tip__title {
-  font-weight: 700;
-  font-size: 13px;
-}
-
-.score-rule-tip__intro {
-  color: #e2e8f0;
-}
-
-.score-rule-tip__section {
-  padding-top: 6px;
-  border-top: 1px solid rgb(255 255 255 / 16%);
-}
-
-.score-rule-tip__section-title {
-  margin-bottom: 2px;
-  color: #ffffff;
-  font-weight: 700;
-}
-
-.score-rule-tip__levels {
-  padding-top: 6px;
-  border-top: 1px solid rgb(255 255 255 / 16%);
-  color: #ffffff;
-  font-weight: 600;
-}
-
-/* 估值评分位置卡片 */
-.quality-position-card {
-  background: #f8fafc;
-  border-radius: 8px;
-  padding: 12px 14px;
-  border: 1px solid #e2e8f0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.quality-score-display {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.quality-score-num {
-  font-size: 28px;
-  font-weight: 800;
-  color: #0f172a;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-/* 5 档刻度指示条 */
-.quality-scale-bar {
-  position: relative;
-  height: 18px;
-  display: flex;
-  border-radius: 4px;
-  overflow: visible;
-  background: #e2e8f0;
-}
-
+/* 5 档估值刻度指示条宽度特化 */
 .scale-segment {
   flex: none;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
 }
 
 .scale-segment--poor {
   width: 30%;
-  background: #fee2e2;
-  border-top-left-radius: 4px;
-  border-bottom-left-radius: 4px;
 }
 
 .scale-segment--high {
@@ -1505,78 +1134,14 @@ onMounted(() => {
 
 .scale-segment--mid {
   width: 20%;
-  background: #fef3c7;
 }
 
 .scale-segment--good {
   width: 15%;
-  background: #dcfce7;
 }
 
 .scale-segment--excellent {
   width: 20%;
-  background: #d1fae5;
-  border-top-right-radius: 4px;
-  border-bottom-right-radius: 4px;
-}
-
-.segment-label {
-  font-size: 9px;
-  color: #64748b;
-  font-weight: 500;
-}
-
-.scale-indicator-cursor {
-  position: absolute;
-  top: -4px;
-  width: 4px;
-  height: 26px;
-  background: #0f172a;
-  border-radius: 2px;
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
-  transform: translateX(-50%);
-  transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  z-index: 2;
-}
-
-/* 模块 2: 年度估值快照表格 */
-.annual-table-wrap {
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.annual-snapshot-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12px;
-  text-align: right;
-}
-
-.annual-snapshot-table th,
-.annual-snapshot-table td {
-  padding: 7px 10px;
-  border-bottom: 1px solid #f1f5f9;
-}
-
-.annual-snapshot-table th {
-  background: #f8fafc;
-  color: #64748b;
-  font-weight: 500;
-}
-
-.annual-snapshot-table tr:last-child td {
-  border-bottom: none;
-}
-
-.annual-snapshot-table th:first-child,
-.annual-snapshot-table td:first-child {
-  text-align: left;
-}
-
-.metric-name-td {
-  text-align: left;
-  color: #334155;
 }
 
 .metric-name-with-tip {
@@ -1604,121 +1169,7 @@ onMounted(() => {
   font-weight: 600;
 }
 
-/* 模块 3: 与行业中位数对比 */
-.compare-controls-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.drawer-section__legend {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 11px;
-  color: #64748b;
-}
-
-.legend-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.legend-bar {
-  display: inline-block;
-  width: 14px;
-  height: 5px;
-  border-radius: 2.5px;
-}
-
-.legend-bar--stock {
-  background: #0f172a;
-}
-
-.legend-bar--median {
-  background: #94a3b8;
-}
-
-/* 行业对比双线设计 (与杜邦分析完全一致的两根平行线) */
-.comparison-two-bars-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.comp-row-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 4px 0;
-}
-
-.comp-row-label {
-  width: 70px;
-  min-width: 70px;
-  font-size: 12px;
-  font-weight: 600;
-  color: #334155;
-  white-space: nowrap;
-}
-
-.comp-row-bars {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
-
-.comp-bar-line {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.comp-bar-track {
-  flex: 1;
-  height: 6px;
-  background: #f1f5f9;
-  border-radius: 3px;
-  overflow: hidden;
-}
-
-.comp-bar-fill {
-  height: 100%;
-  border-radius: 3px;
-  transition: width 0.3s ease;
-}
-
-.comp-bar-fill--stock {
-  background: #0f172a;
-}
-
-.comp-bar-fill--median {
-  background: #94a3b8;
-}
-
-.comp-bar-val {
-  min-width: 52px;
-  text-align: left;
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.comp-bar-val--stock {
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.comp-bar-val--median {
-  font-weight: 500;
-  color: #64748b;
-}
-
-/* 模块 4: 估值智能解读 */
+/* 估值智能解读 */
 .insights-list {
   display: flex;
   flex-direction: column;
@@ -1746,37 +1197,15 @@ onMounted(() => {
   line-height: 1.6;
 }
 
-/* 抽屉底部操作区 */
-.detail-drawer__footer {
-  padding: 14px 20px;
-  border-top: 1px solid #f1f5f9;
-  background: #ffffff;
-}
-
-/* 动画效果 */
-.drawer-slide-enter-active,
-.drawer-slide-leave-active {
-  transition: all 0.25s ease-out;
-}
-
-.drawer-slide-enter-from,
-.drawer-slide-leave-to {
-  opacity: 0;
-  transform: translateX(20px);
-}
-
-/* 响应式适配 */
 @media (max-width: 1200px) {
   .valuation-analysis-page {
     flex-direction: column;
   }
+
   .detail-drawer-panel {
     width: 100%;
     position: static;
     max-height: none;
-  }
-  .overview-cards-grid {
-    grid-template-columns: repeat(2, 1fr);
   }
 }
 </style>
