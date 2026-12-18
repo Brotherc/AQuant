@@ -703,26 +703,8 @@ onUnmounted(() => {
 }
 
 .chart-toolbar {
-  display: flex;
-  align-items: center;
   justify-content: flex-end;
   margin-bottom: 4px;
-}
-
-.indicator-switches {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.indicator-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: #64748b;
-  font-size: 12px;
-  white-space: nowrap;
 }
 
 .minute-echart-box {
@@ -745,46 +727,16 @@ onUnmounted(() => {
   padding: 10px 20px;
 }
 
-/* 悬停分钟卡移至页面头部（BoardData.vue 头部右上角），样式随卡片一并迁出 */
-
-/* 指标图例行（与详情弹窗一致）：颜色与图中线条一致，数值随十字光标联动 */
 .ma-legend-bar {
-  display: flex;
-  align-items: center;
   justify-content: flex-end;
-  flex-wrap: wrap;
   gap: 4px;
-  font-size: 11px;
-  color: #64748b;
 }
 
 .ma-label {
-  font-weight: 500;
-  color: #94a3b8;
   margin-left: 8px;
 }
 
-.ma-label:first-child { margin-left: 0; }
-
-.ma-item {
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+.ma-label:first-child {
+  margin-left: 0;
 }
-
-/* 数值固定宽度槽位：滑动时名称与槽位不动，仅数字变化 */
-.ma-num {
-  display: inline-block;
-  min-width: 6ch;
-}
-
-.ma-item.macd { color: #94a3b8; }
-.ma-item.dif { color: #e8b004; }
-.ma-item.dea { color: #1890ff; }
-.ma-item.k { color: #e8b004; }
-.ma-item.d { color: #1890ff; }
-.ma-item.j { color: #e677fd; }
-.ma-item.boll-upper { color: #e677fd; }
-.ma-item.boll-mid { color: #e8b004; }
-.ma-item.boll-lower { color: #1890ff; }
 </style>

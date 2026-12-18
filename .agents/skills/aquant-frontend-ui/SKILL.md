@@ -13,7 +13,7 @@ description: AQuant 前端样式与交互统一规范，覆盖表格、操作列
 - `aquant-frontend/src/App.vue` 通过 `<a-config-provider>` 配置中文语言包与主色 Token（`colorPrimary: '#000000'`）。
 - **全局交互色梯度**：表格行、下拉选项（Select / Dropdown）、分页按钮、菜单项、开关等组件的鼠标悬停背景统一使用 `#f8fafc`（配合边框 `#cbd5e1`），选中/表头底色使用 `#f1f5f9`。
 - **金融语义色与数字排版工具类**：`src/styles/antd-apple.css` 已统一提供涨跌平语义色 `.price-up`（`#ef4444` 红涨）/ `.price-down`（`#10b981` 绿跌）/ `.price-neutral`（`#64748b` 平灰，兼容 `.text-up/.text-down/.text-flat/.value-up/.value-down`）、弱化文字 `.text-muted`（`#94a3b8`）、金融数字等宽排版 `.font-num`（`DIN Alternate` + `tabular-nums`，兼容 `.num-font`）及时间戳 `.time-text`，各页面直接复用，禁止在局部 `<style scoped>` 重复定义或写反红绿涨跌色。
-- **新增全局控件规范优先沉淀到 `src/styles/antd-apple.css`**，不要修改 `src/styles/antd.css`（未在 `main.ts` 引入）；基本面指标与分红分析页（估值/成长/杜邦/分红）的共享模块样式统一沉淀在 `src/styles/indicator-analysis.css` 并按页引入。
+- **新增全局控件规范优先沉淀到 `src/styles/antd-apple.css`**（含图表工具栏 `.chart-toolbar` 与均线/副图指标图例色 `.ma-legend-bar/.ma-item.*`）；基本面指标与分红分析页（估值/成长/杜邦/分红）的共享模块样式统一沉淀在 `src/styles/indicator-analysis.css` 并按页引入。
 
 ## 2. 表格（`<a-table>`）规范
 

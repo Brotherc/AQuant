@@ -2631,72 +2631,19 @@ onUnmounted(() => {
   margin-left: auto;
 }
 
-.indicator-switches {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.indicator-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--color-text-secondary);
-  font-size: 12px;
-  white-space: nowrap;
-}
-
-/* 指标图例：均线与各副图指标同行展示 */
+/* 指标图例微调（配色与基础排版复用 antd-apple.css 全局规范） */
 .ma-legend-bar {
-  display: flex;
-  align-items: center;
   justify-content: flex-end;
-  flex-wrap: wrap;
   gap: 4px;
-  font-size: 11px;
-  color: #64748b;
 }
 
 .ma-label {
-  font-weight: 500;
-  color: #94a3b8;
   margin-left: 8px;
 }
 
 .ma-label:first-child {
   margin-left: 0;
 }
-
-.ma-item {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-/* 数值固定宽度槽位：滑动 K 线时名称与槽位不动，仅数字变化 */
-.ma-num {
-  display: inline-block;
-  min-width: 6ch;
-}
-
-.ma-item.ma5 { color: #3B82F6; }
-.ma-item.ma10 { color: #F59E0B; }
-.ma-item.ma20 { color: #EC4899; }
-.ma-item.ma60 { color: #10B981; }
-.ma-item.ma120 { color: #8C8C8C; }
-
-/* 副图指标图例：颜色与图中线条一致 */
-.ma-item.macd { color: #94a3b8; }
-.ma-item.dif { color: #e8b004; }
-.ma-item.dea { color: #1890ff; }
-.ma-item.k { color: #e8b004; }
-.ma-item.d { color: #1890ff; }
-.ma-item.j { color: #e677fd; }
-.ma-item.boll-upper { color: #e677fd; }
-.ma-item.boll-mid { color: #e8b004; }
-.ma-item.boll-lower { color: #1890ff; }
 
 .section-title {
   font-size: 16px;

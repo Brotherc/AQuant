@@ -357,36 +357,6 @@ onUnmounted(() => {
   flex-direction: column;
 }
 
-.chart-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 8px;
-}
-
-.ma-legend-bar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 11px;
-  color: #64748b;
-}
-
-.ma-label {
-  font-weight: 500;
-  color: #94a3b8;
-}
-
-.ma-item {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial;
-  font-weight: 500;
-}
-
-.ma-item.ma5 { color: #3B82F6; }
-.ma-item.ma10 { color: #F59E0B; }
-.ma-item.ma20 { color: #EC4899; }
 .fund-net-value-chart {
   width: 100%;
   height: 100%;

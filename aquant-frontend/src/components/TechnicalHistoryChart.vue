@@ -796,15 +796,6 @@ onUnmounted(() => {
   flex-direction: column;
 }
 
-.chart-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px 16px;
-  margin-bottom: 8px;
-}
-
 .toolbar-right {
   display: flex;
   align-items: center;
@@ -814,60 +805,13 @@ onUnmounted(() => {
   min-width: 0;
 }
 
-.ma-legend-bar,
-.indicator-switches {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
+.ma-num {
+  text-align: right;
 }
-
-.ma-legend-bar {
-  gap: 10px;
-  font-size: 11px;
-  color: #64748b;
-}
-
-.ma-label {
-  font-weight: 500;
-  color: #94a3b8;
-}
-
-.ma-item {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-  font-weight: 500;
-}
-
-.ma-item.ma5 { color: #3B82F6; }
-.ma-item.ma10 { color: #F59E0B; }
-.ma-item.ma20 { color: #EC4899; }
-.ma-item.ma60 { color: #10B981; }
-
-/* 悬停卡模式指标图例颜色：与副图线条颜色一致 */
-.ma-item.macd { color: #94a3b8; }
-.ma-item.dif,
-.ma-item.k,
-.ma-item.boll-mid { color: #F59E0B; }
-.ma-item.dea,
-.ma-item.d,
-.ma-item.boll-lower { color: #3B82F6; }
-.ma-item.j,
-.ma-item.boll-upper { color: #EC4899; }
-/* 悬停卡模式指标数值固定槽位：滑动时名称与槽位不动，仅数字变化，避免工具栏换行导致的布局抖动 */
-.ma-num { display: inline-block; min-width: 6ch; text-align: right; font-variant-numeric: tabular-nums; }
 
 .indicator-switches {
-  gap: 12px;
   flex-basis: 100%;
   justify-content: flex-end;
-}
-
-.indicator-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: #64748b;
-  font-size: 12px;
-  white-space: nowrap;
 }
 
 .technical-echart-box {
