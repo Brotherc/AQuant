@@ -474,18 +474,6 @@ watch(industryName, async () => {
   min-width: 0;
 }
 
-.page-header-extra-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.refresh-time-text {
-  color: #64748b;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 12px;
-}
-
 .detail-source-notice {
   margin-bottom: 12px;
 }
@@ -500,54 +488,18 @@ watch(industryName, async () => {
   box-sizing: border-box;
 }
 
-.stock-main-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 16px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid #edf2f7;
-}
-
-.header-left {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.stock-title-row,
-.stock-price-row,
-.leading-stock-capsule,
-.quotes-item {
-  display: flex;
-  align-items: center;
-}
-
 .stock-title-row,
 .stock-price-row {
-  gap: 10px;
-}
-
-.main-stock-name {
-  color: #0f172a;
-  font-size: 22px;
-  font-weight: 700;
+  align-items: center;
 }
 
 .main-latest-price {
-  font-family: 'DIN Alternate', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-size: 22px;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.main-change-percent {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-  font-size: 15px;
-  font-weight: 600;
 }
 
 .leading-stock-capsule {
+  display: flex;
+  align-items: center;
   gap: 6px;
   padding: 4px 12px;
   color: #0f172a;
@@ -558,39 +510,13 @@ watch(industryName, async () => {
 }
 
 .capsule-label,
-.capsule-price,
-.quote-label {
+.capsule-price {
   color: #64748b;
 }
 
 .capsule-name,
-.capsule-change,
-.quote-value {
+.capsule-change {
   font-weight: 600;
-}
-
-.stock-main-body {
-  display: flex;
-  flex: 1;
-  min-height: 0;
-  gap: 20px;
-}
-
-.chart-container-section {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  flex-direction: column;
-}
-
-.market-quotes-panel {
-  display: flex;
-  flex-direction: column;
-  width: 210px;
-  flex-shrink: 0;
-  padding-left: 18px;
-  border-left: 1px solid #f1f5f9;
 }
 
 .constituent-panel {
@@ -731,35 +657,6 @@ watch(industryName, async () => {
   align-items: center;
   justify-content: center;
   margin: 0 !important;
-}
-
-.quotes-panel-title {
-  margin-bottom: 14px;
-  color: #0f172a;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.quotes-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.quotes-item {
-  justify-content: space-between;
-  font-size: 13px;
-}
-
-.quote-value {
-  color: #0f172a;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-}
-
-.quote-time {
-  color: #94a3b8;
-  font-size: 11px;
-  font-weight: 400;
 }
 
 .detail-loading,

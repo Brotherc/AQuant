@@ -1,7 +1,6 @@
 .macd-container { width: 100%; }
 .strategy-mode-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
 .strategy-mode-bar__right { display: flex; align-items: center; gap: 12px; }
-.refresh-time-text { color: #64748b; font-size: 12px; }
 .strategy-meta-divider { height: 14px; margin: 0; top: 0; border-color: #cbd5e1 !important; }
 .table-toolbar { padding: 16px 16px 4px; }
 .strategy-search-form { display: flex; align-items: flex-start; gap: 0; }

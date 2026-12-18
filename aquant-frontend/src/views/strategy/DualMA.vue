@@ -491,12 +491,6 @@ onMounted(async () => {
   flex-wrap: wrap;
 }
 
-.refresh-time-text {
-  font-size: 12px;
-  color: #64748b;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}
-
 .strategy-mode-bar__right {
   display: flex;
   align-items: center;

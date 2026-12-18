@@ -110,7 +110,7 @@ description: AQuant 前端样式与交互统一规范，覆盖表格、操作列
 
 ## 11. 列表（`<a-list>`）与分割线（`<a-divider>`）规范
 - **列表适用场景与配置**：图文信息列表（如文章列表）、带操作项的设置/分组管理列表及左侧索引/导航列表（股票、板块、基金、策略中心、模型配置）统一使用 `<a-list>`（设置列表配 `bordered size="small"`，无分割线侧栏列表配 `:split="false" size="small"`），配色复用 `antd-apple.css` 全局 Slate 风格（外框 `#e2e8f0`、底部分割线 `#f1f5f9`、标题 `#0f172a`、描述 `#64748b`）。
-- **侧栏选中态规范**：可点击选中的左侧列表统一采用柔和终端风（常态透明底与透明边框、悬停 `#f8fafc`、选中 `#f1f5f9` 底 + `#cbd5e1` 浅灰蓝边框），行情/板块/基金页面直接复用全局公共类 `.sidebar-stock-list` 与 `.sidebar-stock-item`（选中加 `.sidebar-stock-item--active`），不再在页面内重复编写。
+- **侧栏选中态与双栏终端骨架规范**：可点击选中的左侧列表统一采用柔和终端风（常态透明底与透明边框、悬停 `#f8fafc`、选中 `#f1f5f9` 底 + `#cbd5e1` 浅灰蓝边框）；行情/板块/基金/行业详情页的双栏终端骨架（`.stock-terminal-layout`、`.stock-terminal-sidebar`、`.stock-terminal-main`、`.sidebar-stock-list/.sidebar-stock-item` 及内部 `.stock-rank/.stock-meta/.stock-name/.stock-code/.stock-change`）、主看板头部与右侧盘口键值面板（`.stock-main-header`、`.stock-main-body`、`.market-quotes-panel`、`.quotes-list/.quotes-item`）以及顶栏刷新区（`.page-header-extra-actions/.refresh-time-text`）均已沉淀至 `antd-apple.css`，页面局部仅按需写特化微调，不再在页面内整段复制。
 - **分割线统一（`<a-divider>`）**：独立的横向分割线或工具栏/多栏卡片竖向分隔线统一使用 `<a-divider>` / `<a-divider type="vertical" />`（复用 `antd-apple.css` 全局 `#e2e8f0` 配色；紧凑区域或 flex 布局内按需调整局部 `margin` / `height`），禁止手写 `width: 1px` / `height: 1px` 的空 `<div>` 或 `<span>`。
 
 ## 12. 交付自检清单

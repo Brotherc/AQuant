@@ -761,42 +761,12 @@ onMounted(() => {
 </script>
 
 <style scoped>
-/* ========================================
-   Trading Terminal Layout (基金双栏看板布局)
-   ======================================== */
-.stock-terminal-layout {
-  display: flex;
-  gap: 16px;
-  width: 100%;
-  height: calc(100vh - 100px);
-  min-height: 640px;
-  box-sizing: border-box;
-}
-
-/* 顶部全局操作区 */
-.page-header-extra-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.refresh-time-text {
-  font-size: 12px;
-  color: #64748b;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}
-
-/* 左侧栏 */
+/* 基金页特化微调（双栏骨架与盘口面板复用 antd-apple.css 全局规范） */
 .stock-terminal-sidebar {
   width: 300px;
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
 }
 
 .sidebar-search-box {
-  margin-bottom: 10px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -847,33 +817,8 @@ onMounted(() => {
   user-select: none;
 }
 
-.stock-rank {
-  font-size: 13px;
-  font-weight: 700;
-  color: #94a3b8;
-  width: 24px;
-  flex-shrink: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial;
-}
-
-.stock-rank--top {
-  color: #0f172a;
-}
-
-.stock-meta {
-  flex: 1;
-  min-width: 0;
-  margin-left: 4px;
-  margin-right: 8px;
-}
-
 .stock-name {
   font-size: 13px;
-  font-weight: 600;
-  color: #0f172a;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .fund-sub-row {
@@ -884,9 +829,7 @@ onMounted(() => {
 }
 
 .stock-code {
-  font-size: 11px;
-  color: #64748b;
-  font-family: var(--font-family-mono, monospace);
+  margin-top: 0;
 }
 
 .fund-type-tag {
@@ -931,80 +874,18 @@ onMounted(() => {
   color: #64748b;
 }
 
-.sidebar-pagination {
-  padding-top: 10px;
-  border-top: 1px solid #f1f5f9;
-  display: flex;
-  justify-content: center;
-}
-
-.sidebar-loading {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.sidebar-empty {
-  flex: 1;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  margin: 0 !important;
-}
-
-/* 右侧主看板区 */
-.stock-terminal-main {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.main-terminal-empty {
-  flex: 1;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  margin: 0 !important;
-}
-
-/* 顶部 Header */
+/* 顶部 Header 微调 */
 .stock-main-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   padding-bottom: 14px;
-  border-bottom: 1px solid #edf2f7;
   margin-bottom: 12px;
 }
 
-.header-left {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
 .stock-title-row {
-  display: flex;
   align-items: center;
-  gap: 10px;
 }
 
 .main-stock-name {
   font-size: 20px;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.main-stock-code {
-  font-size: 13px;
-  color: #64748b;
-  font-family: var(--font-family-mono, monospace);
-  font-weight: 500;
 }
 
 .fund-quick-metrics {
@@ -1114,55 +995,24 @@ onMounted(() => {
   overflow-y: auto;
 }
 
-/* 右侧基金档案看板 */
+/* 右侧基金档案看板微调 */
 .market-quotes-panel {
-  width: 210px;
-  flex-shrink: 0;
-  border-left: 1px solid #f1f5f9;
   padding-left: 16px;
-  display: flex;
-  flex-direction: column;
-}
-
-.quotes-panel-title {
-  font-size: 15px;
-  font-weight: 700;
-  color: #0f172a;
-  margin-bottom: 14px;
 }
 
 .quotes-list {
-  display: flex;
-  flex-direction: column;
   gap: 10px;
 }
 
 .quotes-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   font-size: 12px;
 }
 
-.quote-label {
-  color: #64748b;
-  font-weight: 400;
-}
-
 .quote-value {
-  color: #0f172a;
-  font-weight: 600;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial;
   text-align: right;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.quote-value.quote-time {
-  font-size: 11px;
-  color: #94a3b8;
-  font-weight: 400;
 }
 
 .limit-text-warn {

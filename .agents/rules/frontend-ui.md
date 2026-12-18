@@ -43,8 +43,9 @@ globs: aquant-frontend/**
    - 图文列表（如文章列表）、设置/分组管理列表（如自选分组与通知设置列表）及左侧索引/导航列表（股票、板块、基金、策略中心、模型配置）统一使用 `<a-list>`（设置与侧栏列表配 `size="small"`，带外框列表加 `bordered`，无分割线侧栏列表配 `:split="false"`），样式复用 `antd-apple.css` 全局 Slate 配色（外框 `#e2e8f0`、分割线 `#f1f5f9`、标题 `#0f172a`、描述 `#64748b`）；可点击选中的左侧列表统一采用柔和终端风（常态透明无边框、悬停 `#f8fafc`、选中 `#f1f5f9` 底 + `#cbd5e1` 边），行情/板块/基金直接复用全局 `.sidebar-stock-list` / `.sidebar-stock-item`，禁止在页面内重复编写同类样式。
    - 模块间独立横向或竖向分割线统一使用 `<a-divider>` / `<a-divider type="vertical" />`（复用全局 Slate `#e2e8f0` 边线；处于 flex 紧凑布局时在局部按需覆写 `margin` / `height` 避免撑大间距），禁止再手写空 `<div class="...-divider">` 或 `<span class="...-divider">`。
 
-10. **金融语义色与数字排版工具类**
+10. **金融语义色、数字排版与双栏终端公共骨架**
     - 涨跌平语义色（A股标准红涨绿跌平灰）统一复用 `antd-apple.css` 全局工具类 `.price-up`（`#ef4444`）/ `.price-down`（`#10b981`）/ `.price-neutral`（`#64748b`，兼容 `.text-up/.text-down/.text-flat/.value-up/.value-down`）；次要弱化说明文字统一用 `.text-muted`（`#94a3b8`）；金融数字等宽对齐统一用 `.font-num`（兼容 `.num-font`），列表时间戳统一用 `.time-text`，禁止在页面 `<style scoped>` 中重复定义或反转红绿涨跌色。
+    - 股票/板块/基金等双栏行情终端页面直接复用 `antd-apple.css` 全局终端骨架（`.stock-terminal-layout`、`.stock-terminal-sidebar`、`.stock-terminal-main`、`.sidebar-stock-list/.sidebar-stock-item`、`.stock-main-header/.stock-main-body`、`.market-quotes-panel/.quotes-list/.quotes-item` 及顶栏 `.page-header-extra-actions/.refresh-time-text`），页面局部仅保留本页差异化微调。
 
 11. **构建校验**
    - 每次修改前端代码后，必须运行 `npm --prefix aquant-frontend run build`（`vue-tsc -b && vite build`）确认无类型或构建错误。
