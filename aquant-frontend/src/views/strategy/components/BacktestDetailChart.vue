@@ -264,8 +264,6 @@ onBeforeUnmount(() => {
 .summary-label { color: #64748b; font-size: 12px; }
 .backtest-summary strong { color: #1e293b; font-variant-numeric: tabular-nums; }
 .backtest-chart { width: 100%; height: calc(100% - 66px); min-height: 0; margin-top: 10px; }
-.value-up { color: #dc2626 !important; }
-.value-down { color: #059669 !important; }
 @media (max-width: 768px) {
   .backtest-summary { align-items: flex-start; gap: 16px; overflow-x: auto; }
   .backtest-summary__metrics { gap: 16px; }

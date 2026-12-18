@@ -336,17 +336,6 @@ const handleDeletePortfolio = async (portfolioId: number) => {
   border-radius: 4px;
 }
 
-.time-text {
-  font-family: 'DIN Alternate', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 12px;
-  color: #64748b;
-}
-
-.text-muted {
-  color: #64748b;
-  font-size: 12px;
-}
-
 :deep(.default-switch.ant-switch-checked) {
   background-color: #0f172a;
 }

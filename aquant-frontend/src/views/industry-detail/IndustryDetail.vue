@@ -771,18 +771,6 @@ watch(industryName, async () => {
   margin: 0 !important;
 }
 
-.price-up {
-  color: #ef4444 !important;
-}
-
-.price-down {
-  color: #10b981 !important;
-}
-
-.price-neutral {
-  color: #64748b !important;
-}
-
 @media (max-width: 768px) {
   .industry-detail-surface {
     height: auto;

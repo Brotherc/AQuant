@@ -390,26 +390,9 @@ const getProfitClass = (val?: number | null): string => {
 }
 
 .num-font {
-  font-family: 'DIN Alternate', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 13px;
   font-weight: 500;
   color: #1e293b;
-}
-
-.text-up {
-  color: #10b981 !important;
-}
-
-.text-down {
-  color: #ef4444 !important;
-}
-
-.text-flat {
-  color: #64748b !important;
-}
-
-.text-muted {
-  color: #94a3b8;
 }
 
 </style>

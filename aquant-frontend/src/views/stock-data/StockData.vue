@@ -729,18 +729,5 @@ onMounted(() => {
   color: #94a3b8;
   font-weight: 400;
 }
-
-/* 红涨绿跌规范色值 */
-.price-up {
-  color: #ef4444 !important;
-}
-
-.price-down {
-  color: #10b981 !important;
-}
-
-.price-neutral {
-  color: #64748b !important;
-}
 </style>
 

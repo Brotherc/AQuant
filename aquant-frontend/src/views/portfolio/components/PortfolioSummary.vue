@@ -198,18 +198,6 @@ const calcAssetRatio = (part?: number | null, total?: number | null): string => 
   font-size: clamp(16px, 1.35vw, 22px);
 }
 
-.text-up {
-  color: #10b981 !important;
-}
-
-.text-down {
-  color: #ef4444 !important;
-}
-
-.text-flat {
-  color: #64748b !important;
-}
-
 .card-sub-info {
   font-size: 11px;
   color: #94a3b8;

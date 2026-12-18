@@ -113,13 +113,47 @@
   background-color: #f8fafc !important;
 }
 
-/* 涨跌颜色 - 金融终端标准 */
-.price-up {
-  color: var(--color-error) !important;
+/* ========================================
+   金融语义色与数字排版工具类（全局规范）
+   ======================================== */
+
+/* 涨跌平语义色（A股标准：红涨绿跌平灰） */
+.price-up,
+.text-up,
+.value-up {
+  color: #ef4444 !important;
 }
 
-.price-down {
-  color: var(--color-success) !important;
+.price-down,
+.text-down,
+.value-down {
+  color: #10b981 !important;
+}
+
+.price-neutral,
+.price-flat,
+.text-flat {
+  color: #64748b !important;
+}
+
+/* 次要弱化说明文字 */
+.text-muted {
+  color: #94a3b8;
+}
+
+/* 金融数字等宽排版（DIN Alternate + 等宽数字对齐） */
+.font-num,
+.num-font {
+  font-family: 'DIN Alternate', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 列表与表格时间戳文字 */
+.time-text {
+  font-family: 'DIN Alternate', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: #64748b;
 }
 
 /* 表格展开按钮 - 浅色主题 */

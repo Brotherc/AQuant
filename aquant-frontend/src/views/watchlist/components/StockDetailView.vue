@@ -2828,9 +2828,6 @@ onUnmounted(() => {
   padding: 40px 0;
 }
 
-.text-up { color: #EF4444; }
-.text-down { color: #10B981; }
-
 .empty-text {
   color: var(--color-text-tertiary);
   text-align: center;
@@ -2927,11 +2924,6 @@ onUnmounted(() => {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-
-/* 涨跌色需覆盖 .qs-value 的基础色（.qs-value 定义在 .text-up/.text-down 之后，
-   同优先级会胜出，故用双类选择器提高优先级） */
-.qs-value.text-up { color: #EF4444; }
-.qs-value.text-down { color: #10B981; }
 
 /* 头部指标卡统一两行三列紧凑网格：分钟卡/今开昨收卡/OHLC卡/估值卡共用，左对齐 + 小字号 */
 .minute-card,

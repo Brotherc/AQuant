@@ -177,23 +177,12 @@ const handleReverse = async (batchIdOrNo: number | string) => {
 }
 
 .num-font {
-  font-family: 'DIN Alternate', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 13px;
 }
 
 .error-msg-text {
   font-size: 12px;
   color: #ef4444;
-}
-
-.time-text {
-  font-family: 'DIN Alternate', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 12px;
-  color: #64748b;
-}
-
-.text-muted {
-  color: #94a3b8;
 }
 
 </style>

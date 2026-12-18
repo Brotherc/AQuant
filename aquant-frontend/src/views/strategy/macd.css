@@ -13,8 +13,6 @@
 .field-signal, .field-years { width: 95px; }
 .field-reliability { width: 110px; }
 .field-watchlist { width: 125px; }
-.value-up { color: #ef4444; }
-.value-down { color: #10b981; }
 .strategy-info { color: #475569; line-height: 1.75; }
 .strategy-info h3 { margin: 18px 0 8px; color: #1e293b; font-size: 15px; }
 .strategy-info h3:first-child { margin-top: 0; }

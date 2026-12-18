@@ -461,17 +461,6 @@ const handleSaveCash = async () => {
   border-radius: 4px;
 }
 
-.time-text {
-  font-family: 'DIN Alternate', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 12px;
-  color: #64748b;
-}
-
-.text-muted {
-  color: #94a3b8;
-  font-size: 12px;
-}
-
 .sync-mode-hint {
   margin: 4px 0 0;
   font-size: 12px;

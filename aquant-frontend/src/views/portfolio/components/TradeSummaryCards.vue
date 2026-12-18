@@ -196,14 +196,6 @@ const latestImportTime = computed(() => {
   color: #64748b;
 }
 
-.text-up {
-  color: #10b981 !important;
-}
-
-.text-down {
-  color: #10b981 !important; /* Note: in trade table overview tax/dividend, green or cyan */
-}
-
 .card-sub-info {
   font-size: 12px;
   color: #94a3b8;

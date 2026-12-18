@@ -218,8 +218,4 @@ const tradeTypeColor = (type?: string) => {
   font-size: 12px;
   color: #64748b;
 }
-
-.text-muted {
-  color: #94a3b8;
-}
 </style>

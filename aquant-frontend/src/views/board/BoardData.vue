@@ -823,10 +823,6 @@ watch(() => route.query.industry, industry => {
   white-space: nowrap;
 }
 
-/* 涨跌色需覆盖 .qs-value 基础色：双类选择器提高优先级（与详情弹窗一致） */
-.qs-value.text-up { color: #EF4444; }
-.qs-value.text-down { color: #10B981; }
-
 /* 悬停滑动时数值位数变化不改列宽：每个槽位设最小宽度 */
 .qs-item:nth-child(1) .qs-value { min-width: 5ch; } /* 时间/日期 */
 .qs-item:nth-child(2) .qs-value { min-width: 6ch; } /* 价格/开收 */
@@ -896,18 +892,5 @@ watch(() => route.query.industry, industry => {
   font-size: 11px;
   color: #94a3b8;
   font-weight: 400;
-}
-
-/* 红涨绿跌规范色值 */
-.price-up {
-  color: #ef4444 !important;
-}
-
-.price-down {
-  color: #10b981 !important;
-}
-
-.price-neutral {
-  color: #64748b !important;
 }
 </style>
