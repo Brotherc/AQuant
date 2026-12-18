@@ -977,7 +977,7 @@ onUnmounted(() => {
   font-weight: 800;
   color: #0f172a;
   line-height: 1;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial;
+  font-variant-numeric: tabular-nums;
 }
 
 .gauge-max {
@@ -1256,7 +1256,7 @@ onUnmounted(() => {
   color: #94a3b8;
   line-height: 1;
   margin-bottom: 3px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
@@ -1357,7 +1357,7 @@ onUnmounted(() => {
   font-size: 12px;
   color: #64748b;
   font-weight: 700;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial;
+  font-family: var(--font-family-mono);
 }
 
 .index-price-row {
@@ -1368,7 +1368,7 @@ onUnmounted(() => {
 .index-price {
   font-size: 22px;
   font-weight: 800;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-variant-numeric: tabular-nums;
 }
 
 .index-change-row {

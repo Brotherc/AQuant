@@ -659,7 +659,7 @@ watch(() => route.query.industry, industry => {
   font-size: 14px;
   font-weight: 600;
   color: #0f172a;
-  font-family: 'DIN Alternate', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-family-num);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }

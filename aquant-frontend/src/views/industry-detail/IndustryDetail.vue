@@ -642,7 +642,6 @@ watch(industryName, async () => {
 .constituent-price,
 .constituent-change,
 .constituent-percent {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;

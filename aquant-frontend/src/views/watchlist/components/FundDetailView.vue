@@ -169,7 +169,8 @@ onMounted(() => {
 .latest-price {
   font-size: 28px;
   font-weight: 700;
-  font-family: var(--font-family-mono);
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
 }
 
 .price-change {
@@ -202,7 +203,8 @@ onMounted(() => {
   font-size: 18px;
   font-weight: 600;
   color: var(--color-text-primary);
-  font-family: var(--font-family-mono);
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
 }
 
 .detail-body {

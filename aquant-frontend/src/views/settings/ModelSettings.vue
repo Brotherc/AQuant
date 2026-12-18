@@ -722,7 +722,6 @@ onBeforeUnmount(() => {
   flex-direction: column;
   gap: 16px;
   color: #1e293b;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 .settings-hero {
@@ -741,7 +740,7 @@ onBeforeUnmount(() => {
 .settings-eyebrow {
   margin-bottom: 6px;
   color: #3b82f6;
-  font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+  font-family: var(--font-family-mono);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.15em;
@@ -1058,7 +1057,7 @@ onBeforeUnmount(() => {
   border-radius: 5px;
   background: #f8fafc;
   color: #334155;
-  font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+  font-family: var(--font-family-mono);
   font-size: 11px;
   line-height: 1.2;
   text-overflow: ellipsis;
@@ -1123,7 +1122,7 @@ onBeforeUnmount(() => {
 }
 
 .model-code-tag {
-  font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+  font-family: var(--font-family-mono);
   margin: 0;
 }
 
@@ -1159,7 +1158,7 @@ onBeforeUnmount(() => {
   background: #f1f5f9;
   padding: 1px 4px;
   border-radius: 4px;
-  font-family: monospace;
+  font-family: var(--font-family-mono);
 }
 
 .model-select-row {

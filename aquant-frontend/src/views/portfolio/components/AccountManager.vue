@@ -474,7 +474,8 @@ const handleSaveCash = async () => {
 }
 
 .cash-balance-text {
-  font-family: 'DIN Alternate', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
   font-size: 13px;
   font-weight: 600;
   color: #0f172a;

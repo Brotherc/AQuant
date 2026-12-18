@@ -399,7 +399,7 @@ onBeforeUnmount(() => {
   background-color: rgba(255, 255, 255, 0.08);
   padding: 0.2em 0.4em;
   border-radius: 3px;
-  font-family: 'Courier New', monospace;
+  font-family: var(--font-family-mono);
   font-size: 0.9em;
   color: var(--color-text-primary);
   border: 1px solid var(--color-border);

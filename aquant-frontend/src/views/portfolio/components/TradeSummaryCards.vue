@@ -173,7 +173,8 @@ const latestImportTime = computed(() => {
 }
 
 .card-value {
-  font-family: 'DIN Alternate', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
   font-size: 22px;
   font-weight: 700;
   color: #0f172a;

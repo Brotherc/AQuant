@@ -11,7 +11,7 @@ globs: aquant-frontend/**
    - **尺寸与边框**：全站 `<a-table>` 统一使用 `size="middle"`，不开启 `bordered`（只读局部历史快照对比表可使用轻量原生 `<table>`）。
    - **操作列按钮**：统一固定在右侧（`fixed: 'right'`、`align: 'center'`，并确保表格开启 `:scroll="{ x: 'max-content' }"` 或明确 `scroll.x`）；使用 `<a-space :size="8">` 包裹 `<a-button size="small" class="table-op-btn">`；删除、冲正、卖出等警示操作直接加 AntD 原生 `danger` 属性（禁止再手写 `.table-op-btn` 局部样式、`type="link"` 或 `<a class="table-text-link">`）；不可逆操作外层统一套 `<a-popconfirm>`。
    - **分页配置**：统一使用 `src/utils/table.ts` 中的 `createTablePagination`（`reactive` 场景）或 `buildTablePagination`（`computed` 场景），禁止各页面散写 `pageSizeOptions` / `showTotal`。
-   - **表头样式**：复用 `src/styles/antd-apple.css` 中的全局 `.ant-table-thead` 样式，禁止在 `<style scoped>` 中重复覆写表头背景与字体。
+   - **表头与正文样式**：复用 `src/styles/antd-apple.css` 中的全局 `.ant-table-thead`（`13px / #334155 / 600`）与 `.ant-table-tbody > tr > td`（`13px / #0f172a / font-variant-numeric: tabular-nums`）样式，禁止在 `<style scoped>` 中重复覆写表头背景与字体。
 
 2. **弹窗与浮层规范**
    - **外观与交互基准**：所有 `<a-modal>` 除全局保留 `.ant-modal-mask` 毛玻璃遮罩与 `.ant-modal-header` 标题底部分割线（`antd-apple.css`）外，统一使用 Ant Design Vue 原生默认外观（圆角、内边距、按钮区、关闭图标均不自定义覆写），并统一使用 `v-model:open` / `:open`、`centered`、`destroy-on-close` 与 `:confirm-loading`；确认/取消按钮默认使用中文语言包「确定 / 取消」，非特殊业务语义不再单独覆写 `ok-text` / `cancel-text`。
@@ -43,7 +43,8 @@ globs: aquant-frontend/**
    - 图文列表（如文章列表）、设置/分组管理列表（如自选分组与通知设置列表）及左侧索引/导航列表（股票、板块、基金、策略中心、模型配置）统一使用 `<a-list>`（设置与侧栏列表配 `size="small"`，带外框列表加 `bordered`，无分割线侧栏列表配 `:split="false"`），样式复用 `antd-apple.css` 全局 Slate 配色（外框 `#e2e8f0`、分割线 `#f1f5f9`、标题 `#0f172a`、描述 `#64748b`）；可点击选中的左侧列表统一采用柔和终端风（常态透明无边框、悬停 `#f8fafc`、选中 `#f1f5f9` 底 + `#cbd5e1` 边），行情/板块/基金直接复用全局 `.sidebar-stock-list` / `.sidebar-stock-item`，禁止在页面内重复编写同类样式。
    - 模块间独立横向或竖向分割线统一使用 `<a-divider>` / `<a-divider type="vertical" />`（复用全局 Slate `#e2e8f0` 边线；处于 flex 紧凑布局时在局部按需覆写 `margin` / `height` 避免撑大间距），禁止再手写空 `<div class="...-divider">` 或 `<span class="...-divider">`。
 
-10. **金融语义色、数字排版与双栏终端公共骨架**
+10. **全局字体体系、金融语义色与双栏终端公共骨架**
+    - **全局字体三变量**：统一在 `src/styles/theme.css` 定义 `--font-family-base`（中英文无衬线，含 `PingFang SC / Hiragino Sans GB / Microsoft YaHei` 回退）、`--font-family-num: var(--font-family-base)`（数字统一使用无衬线体 + `font-variant-numeric: tabular-nums` 等宽对齐，不再混用 `DIN Alternate` 或用代码等宽体显示价格）与 `--font-family-mono`（仅用于股票/基金/指数代码、模型 ID、接口 URL、Markdown 代码块）；`src/style.css` 与 `src/App.vue` 的 AntD `theme.token.fontFamily / fontFamilyCode` 保持完全同步，禁止在页面或组件中硬编码 `font-family` 字符串。
     - 涨跌平语义色（A股标准红涨绿跌平灰）统一复用 `antd-apple.css` 全局工具类 `.price-up`（`#ef4444`）/ `.price-down`（`#10b981`）/ `.price-neutral`（`#64748b`，兼容 `.text-up/.text-down/.text-flat/.value-up/.value-down`）；次要弱化说明文字统一用 `.text-muted`（`#94a3b8`）；金融数字等宽对齐统一用 `.font-num`（兼容 `.num-font`），列表时间戳统一用 `.time-text`，禁止在页面 `<style scoped>` 中重复定义或反转红绿涨跌色。
     - 股票/板块/基金等双栏行情终端页面直接复用 `antd-apple.css` 全局终端骨架（`.stock-terminal-layout`、`.stock-terminal-sidebar`、`.stock-terminal-main`、`.sidebar-stock-list/.sidebar-stock-item`、`.stock-main-header/.stock-main-body`、`.market-quotes-panel/.quotes-list/.quotes-item` 及顶栏 `.page-header-extra-actions/.refresh-time-text`），页面局部仅保留本页差异化微调。
     - 基本面指标与分红分析页（估值、成长、杜邦、分红）统一引入 `src/styles/indicator-analysis.css`，直接复用顶部 4 格统计卡、筛选工具栏、评分色阶/规则提示、右侧并排详情面板、分段刻度条、年度快照表及行业双条对比图样式，禁止在各页面 `<style scoped>` 中整段复制。

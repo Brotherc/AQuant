@@ -120,7 +120,7 @@ const renderChart = () => {
         const item = params[0];
         const val = Number(item.value).toLocaleString('zh-CN', { minimumFractionDigits: 2 });
         return `<div style="font-size: 11px; opacity: 0.8; margin-bottom: 2px;">${item.axisValue}</div>
-                <div style="font-weight: 700; font-family: 'DIN Alternate'; font-size: 14px;">¥ ${val}</div>`;
+                <div style="font-weight: 700; font-variant-numeric: tabular-nums; font-size: 14px;">¥ ${val}</div>`;
       }
     },
     grid: {

@@ -489,7 +489,7 @@ const formatTradePointTooltip = (params: any) => {
   const displayDate = typeof data.date === 'string' && data.date.length >= 10 ? data.date.substring(0, 10) : data.date;
 
   let contentHtml = `
-    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; color: ${theme.primaryTextColor}; min-width: 180px;">
+    <div style="font-size: 12px; color: ${theme.primaryTextColor}; min-width: 180px;">
       <div style="font-weight: 600; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid ${theme.borderColor}; display: flex; justify-content: space-between; align-items: center;">
         <span>${displayDate}</span>
         <span style="color: ${isBuy ? '#ef4444' : '#10b981'}; font-weight: 600;">${headerTitle}</span>
@@ -2550,7 +2550,8 @@ onUnmounted(() => {
 .latest-price {
   font-size: 28px;
   font-weight: bold;
-  font-family: 'DIN Alternate', sans-serif;
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
 }
 
 .price-change {
@@ -2586,7 +2587,7 @@ onUnmounted(() => {
   font-size: 14px;
   font-weight: 600;
   color: var(--color-text-primary);
-  font-family: 'DIN Alternate', sans-serif;
+  font-family: var(--font-family-num);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -2729,7 +2730,8 @@ onUnmounted(() => {
 .div-date-col {
   font-size: 14px;
   color: var(--color-text-secondary);
-  font-family: 'DIN Alternate', sans-serif;
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
   font-weight: 600;
   min-width: 94px;
   flex-shrink: 0;
@@ -2809,7 +2811,8 @@ onUnmounted(() => {
   gap: 8px;
   padding: 3px 0;
   font-size: 13px;
-  font-family: 'DIN Alternate', sans-serif;
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
 }
 
 .ob-tag {
@@ -2867,7 +2870,7 @@ onUnmounted(() => {
   font-size: 18px;
   font-weight: 600;
   color: var(--color-text-primary);
-  font-family: 'DIN Alternate', sans-serif;
+  font-family: var(--font-family-num);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -2972,7 +2975,8 @@ onUnmounted(() => {
   align-items: center;
   padding: 3px 4px;
   font-size: 12px;
-  font-family: 'DIN Alternate', sans-serif;
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
 }
 
 .tick-row:hover {
@@ -2990,7 +2994,6 @@ onUnmounted(() => {
 
 .tick-dir {
   text-align: center;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
 .tick-neutral {

@@ -163,7 +163,8 @@ const handleReverse = async (batchIdOrNo: number | string) => {
 .batch-num-text {
   font-weight: 600;
   color: #0f172a;
-  font-family: 'DIN Alternate', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
 }
 
 .account-name-text {

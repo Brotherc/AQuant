@@ -467,7 +467,8 @@ const formatSource = (source?: string): string => {
 }
 
 .trade-time-text {
-  font-family: 'DIN Alternate', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   color: #64748b;
 }
@@ -483,7 +484,7 @@ const formatSource = (source?: string): string => {
 }
 
 .stock-code {
-  font-family: 'DIN Alternate', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-family-mono);
   font-size: 13px;
   font-weight: 600;
   color: #0f172a;
@@ -512,7 +513,8 @@ const formatSource = (source?: string): string => {
 }
 
 .fee-underline-text {
-  font-family: 'DIN Alternate', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   color: #64748b;
   text-decoration: underline;

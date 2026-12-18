@@ -377,7 +377,7 @@ const getProfitClass = (val?: number | null): string => {
 }
 
 .stock-code {
-  font-family: 'DIN Alternate', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-family-mono);
   font-size: 13px;
   font-weight: 600;
   color: #0f172a;

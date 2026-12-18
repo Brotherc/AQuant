@@ -10,9 +10,10 @@ description: AQuant 前端样式与交互统一规范，覆盖表格、操作列
 ## 1. 全局样式入口与主题
 
 - 全局样式在 `aquant-frontend/src/main.ts` 按顺序引入：`./style.css` -> `./styles/theme.css` -> `./styles/antd-apple.css`。
-- `aquant-frontend/src/App.vue` 通过 `<a-config-provider>` 配置中文语言包与主色 Token（`colorPrimary: '#000000'`）。
+- `aquant-frontend/src/App.vue` 通过 `<a-config-provider>` 配置中文语言包与主题 Token（`colorPrimary: '#000000'`、`fontFamily`、`fontFamilyCode`），与 `src/styles/theme.css` 字体变量完全同步。
+- **全局字体体系**：在 `src/styles/theme.css` 统一维护三变量——`--font-family-base`（中英文系统无衬线栈，含 `PingFang SC / Hiragino Sans GB / Microsoft YaHei` 回退）、`--font-family-num: var(--font-family-base)`（所有金额/价格/涨跌幅/时间戳统一无衬线 + `font-variant-numeric: tabular-nums` 等宽数字对齐，禁止再手写 `'DIN Alternate'` 或用代码等宽体显示价格）与 `--font-family-mono`（仅用于股票/基金/指数代码、模型 ID、连接 URL 与代码块）；禁止在组件或样式中硬编码 `font-family` 字符串。
 - **全局交互色梯度**：表格行、下拉选项（Select / Dropdown）、分页按钮、菜单项、开关等组件的鼠标悬停背景统一使用 `#f8fafc`（配合边框 `#cbd5e1`），选中/表头底色使用 `#f1f5f9`。
-- **金融语义色与数字排版工具类**：`src/styles/antd-apple.css` 已统一提供涨跌平语义色 `.price-up`（`#ef4444` 红涨）/ `.price-down`（`#10b981` 绿跌）/ `.price-neutral`（`#64748b` 平灰，兼容 `.text-up/.text-down/.text-flat/.value-up/.value-down`）、弱化文字 `.text-muted`（`#94a3b8`）、金融数字等宽排版 `.font-num`（`DIN Alternate` + `tabular-nums`，兼容 `.num-font`）及时间戳 `.time-text`，各页面直接复用，禁止在局部 `<style scoped>` 重复定义或写反红绿涨跌色。
+- **金融语义色与数字排版工具类**：`src/styles/antd-apple.css` 已统一提供涨跌平语义色 `.price-up`（`#ef4444` 红涨）/ `.price-down`（`#10b981` 绿跌）/ `.price-neutral`（`#64748b` 平灰，兼容 `.text-up/.text-down/.text-flat/.value-up/.value-down`）、弱化文字 `.text-muted`（`#94a3b8`）、金融数字等宽排版 `.font-num`（`var(--font-family-num)` + `tabular-nums`，兼容 `.num-font`）及时间戳 `.time-text`，各页面直接复用，禁止在局部 `<style scoped>` 重复定义或写反红绿涨跌色。
 - **新增全局控件规范优先沉淀到 `src/styles/antd-apple.css`**（含图表工具栏 `.chart-toolbar` 与均线/副图指标图例色 `.ma-legend-bar/.ma-item.*`）；基本面指标与分红分析页（估值/成长/杜邦/分红）的共享模块样式统一沉淀在 `src/styles/indicator-analysis.css` 并按页引入。
 
 ## 2. 表格（`<a-table>`）规范
@@ -52,7 +53,7 @@ description: AQuant 前端样式与交互统一规范，覆盖表格、操作列
 - 统一选项：`pageSizeOptions: ['10', '20', '50', '100']`，`showSizeChanger: true`，`showQuickJumper: true`，`showTotal: (total) => \`共 \${total.toLocaleString()} 条\``。
 
 ### 2.4 表头、内边距、选中行、行悬停与滚动
-- 表头样式（`#f1f5f9` 背景、`#e2e8f0` 下边框、`#334155` 文字）、单元格内边距（`12px 14px`）、单元格底边框（`1px solid #f1f5f9`）、表格分页器间距（`margin: 16px 0 0 0`）、外层容器 `.table-body-wrap`（`padding: 0 16px 16px 16px`）、表格行悬停及默认选中行类 `.selected-row` 背景（`#f8fafc`）已由 `src/styles/antd-apple.css` 全局统一，不要在页面组件中重复编写 `:deep(.xxx-table .ant-table-thead > tr > th)`、局部 `td { padding / border-bottom }`、局部 `tr:hover > td`、局部 `.table-body-wrap` 或各自另起选中行类名。
+- 表头样式（`#f1f5f9` 背景、`#e2e8f0` 下边框、`#334155` 文字、`13px` / `600`）、正文单元格样式（`13px`、`#0f172a` 主字色、默认开启 `font-variant-numeric: tabular-nums`、内边距 `12px 14px`、底边框 `1px solid #f1f5f9`）、表格分页器间距（`margin: 16px 0 0 0`）、外层容器 `.table-body-wrap`（`padding: 0 16px 16px 16px`）、表格行悬停及默认选中行类 `.selected-row` 背景（`#f8fafc`）已由 `src/styles/antd-apple.css` 全局统一，不要在页面组件中重复编写 `:deep(.xxx-table .ant-table-thead > tr > th)`、局部 `td { padding / border-bottom }`、局部 `tr:hover > td`、局部 `.table-body-wrap` 或各自另起选中行类名。
 - **固定高度面板内的弹性占高**：当表格需要撑满右侧固定高度面板或 Tab 容器剩余空间并让空状态垂直居中时，直接给 `<a-table>` 或其外层容器添加全局工具类 `class="table-flex-fill"`，禁止再手写多层 `:deep(.ant-table-wrapper / .ant-spin-container / .ant-table-container)` `flex: 1` 穿透样式。
 - **可整行点击的表格**：如“左表右详情”列表中整行支持点击时，直接给 `<a-table>` 添加全局工具类 `class="table-clickable-rows"`，不再在页面局部手写 `cursor: pointer`。
 - **横向滚动**：全局已通过 `.ant-table-content { overflow-x: auto; }` 兜底防止普通表格横向撑破容器；凡使用 `fixed: 'right'` / `fixed: 'left'` 固定列时，仍必须显式设置 `:scroll="{ x: 'max-content' }"`（或明确像素宽度）以激活 AntD 固定列逻辑。

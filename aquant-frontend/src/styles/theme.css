@@ -81,9 +81,10 @@
   --line-height-relaxed: 1.6;
   --line-height-loose: 1.8;
   
-  /* 字体族 (Font Families - Apple System) */
-  --font-family-base: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
-  --font-family-mono: "SF Mono", Menlo, Monaco, "Courier New", monospace;
+  /* 字体族 (Font Families - 方案 A：中英文无衬线统一 + tabular-nums 等宽数字 + 独立等宽代码体) */
+  --font-family-base: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family-num: var(--font-family-base);
+  --font-family-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   
   /* ========================================
      间距系统 (Spacing) - Apple 8pt Grid
@@ -186,7 +187,8 @@ body {
 .page-sync-meta__value {
   color: var(--color-text-primary);
   font-size: var(--font-size-sm);
-  font-family: var(--font-family-mono);
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
   font-weight: var(--font-weight-semibold);
 }
 

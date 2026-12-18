@@ -183,7 +183,8 @@ const calcAssetRatio = (part?: number | null, total?: number | null): string => 
 }
 
 .card-value {
-  font-family: 'DIN Alternate', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
   font-size: clamp(15px, 1.25vw, 20px);
   font-weight: 700;
   color: #0f172a;

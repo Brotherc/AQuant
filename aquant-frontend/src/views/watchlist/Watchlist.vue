@@ -1736,7 +1736,7 @@ watch(() => groups.value.length, async () => {
 .group-tab-item .tab-count {
   font-size: 13px;
   line-height: 1.2;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial;
+  font-variant-numeric: tabular-nums;
   opacity: 0.9;
 }
 
@@ -2296,14 +2296,16 @@ watch(() => groups.value.length, async () => {
 .latest-price {
   font-size: 24px;
   font-weight: var(--font-weight-semibold);
-  font-family: var(--font-family-mono);
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
   letter-spacing: -0.5px;
 }
 
 .change-percent {
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-semibold);
-  font-family: var(--font-family-mono);
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
 }
 
 .up {
@@ -2352,7 +2354,8 @@ watch(() => groups.value.length, async () => {
 .fund-item .val {
   color: var(--color-text-secondary);
   font-weight: var(--font-weight-semibold);
-  font-family: var(--font-family-mono);
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ========================================
@@ -2374,7 +2377,8 @@ watch(() => groups.value.length, async () => {
 
 .div-date {
   color: var(--color-text-tertiary);
-  font-family: var(--font-family-mono);
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
 }
 
 .div-text {

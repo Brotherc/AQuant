@@ -98,7 +98,9 @@
 .ant-table-tbody > tr > td {
   border-top: none !important;
   border-bottom: 1px solid #f1f5f9 !important;
-  color: var(--color-text-primary) !important;
+  color: #0f172a !important;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
   padding: 12px 14px;
   transition: none !important;
 }
@@ -141,16 +143,16 @@
   color: #94a3b8;
 }
 
-/* 金融数字等宽排版（DIN Alternate + 等宽数字对齐） */
+/* 金融数字等宽排版（系统无衬线 + 等宽数字对齐） */
 .font-num,
 .num-font {
-  font-family: 'DIN Alternate', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-family-num);
   font-variant-numeric: tabular-nums;
 }
 
 /* 列表与表格时间戳文字 */
 .time-text {
-  font-family: 'DIN Alternate', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-family-num);
   font-variant-numeric: tabular-nums;
   font-size: 12px;
   color: #64748b;
@@ -1189,7 +1191,7 @@
 .refresh-time-text {
   font-size: 12px;
   color: #64748b;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-variant-numeric: tabular-nums;
 }
 
 .stock-terminal-layout {
@@ -1219,7 +1221,7 @@
   color: #94a3b8;
   width: 24px;
   flex-shrink: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial;
+  font-variant-numeric: tabular-nums;
 }
 
 .sidebar-stock-item .stock-rank--top {
@@ -1245,14 +1247,14 @@
 .sidebar-stock-item .stock-code {
   font-size: 11px;
   color: #64748b;
-  font-family: var(--font-family-mono, monospace);
+  font-family: var(--font-family-mono);
   margin-top: 1px;
 }
 
 .sidebar-stock-item .stock-change {
   font-size: 13px;
   font-weight: 600;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial;
+  font-variant-numeric: tabular-nums;
   text-align: right;
   flex-shrink: 0;
 }
@@ -1325,7 +1327,7 @@
 .main-stock-code {
   font-size: 13px;
   color: #64748b;
-  font-family: var(--font-family-mono, monospace);
+  font-family: var(--font-family-mono);
   font-weight: 500;
 }
 
@@ -1338,7 +1340,8 @@
 .main-latest-price {
   font-size: 26px;
   font-weight: 800;
-  font-family: 'DIN Alternate', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
   line-height: 1;
 }
 
@@ -1346,7 +1349,7 @@
 .main-change-percent {
   font-size: 15px;
   font-weight: 600;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial;
+  font-variant-numeric: tabular-nums;
 }
 
 .stock-main-body {
@@ -1401,7 +1404,7 @@
 .quote-value {
   color: #0f172a;
   font-weight: 600;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial;
+  font-variant-numeric: tabular-nums;
 }
 
 .quote-value.quote-time {
@@ -1986,7 +1989,6 @@
 }
 
 .ma-item {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
