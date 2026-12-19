@@ -125,8 +125,11 @@
           class="strategy-main-table"
         >
           <template #bodyCell="{ column, text, record }">
-            <template v-if="column.key === 'code'">
-              <a-tag :bordered="false">{{ text }}</a-tag>
+            <template v-if="column.key === 'stock'">
+              <div class="table-stock-cell">
+                <span class="table-stock-cell__name">{{ record.name || '-' }}</span>
+                <span class="table-stock-cell__code">{{ record.code || '' }}</span>
+              </div>
             </template>
             <template v-if="column.key === 'signal'">
               <a-tag :bordered="false" :class="getSignalLabel(text).class">
@@ -328,8 +331,7 @@ const momentumBacktestSortFields = new Set([
 
 const columns = computed(() => {
   const baseColumns = [
-    { title: '股票代码', dataIndex: 'code', key: 'code' },
-    { title: '股票名称', dataIndex: 'name', key: 'name' },
+    { title: '股票', dataIndex: 'name', key: 'stock', width: 140 },
     { title: '最新价', dataIndex: 'latestPrice', key: 'latestPrice', sorter: true, showSorterTooltip: false },
     { title: '价格区间', dataIndex: 'pir', key: 'pir', sorter: true, showSorterTooltip: false },
   ];

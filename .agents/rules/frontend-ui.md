@@ -12,6 +12,7 @@ globs: aquant-frontend/**
    - **操作列按钮**：统一固定在右侧（`fixed: 'right'`、`align: 'center'`，并确保表格开启 `:scroll="{ x: 'max-content' }"` 或明确 `scroll.x`）；使用 `<a-space :size="8">` 包裹 `<a-button size="small" class="table-op-btn">`；删除、冲正、卖出等警示操作直接加 AntD 原生 `danger` 属性（禁止再手写 `.table-op-btn` 局部样式、`type="link"` 或 `<a class="table-text-link">`）；不可逆操作外层统一套 `<a-popconfirm>`。
    - **分页配置**：统一使用 `src/utils/table.ts` 中的 `createTablePagination`（`reactive` 场景）或 `buildTablePagination`（`computed` 场景），禁止各页面散写 `pageSizeOptions` / `showTotal`。
    - **表头与正文样式**：复用 `src/styles/antd-apple.css` 中的全局 `.ant-table-thead`（`13px / #334155 / 600`）与 `.ant-table-tbody > tr > td`（`13px / #0f172a / font-variant-numeric: tabular-nums`）样式，禁止在 `<style scoped>` 中重复覆写表头背景与字体。
+   - **「股票 / 标的」列规范**：全站所有含股票/标的名称与代码的表格统一合并为单列双行，直接复用 `antd-apple.css` 全局 `.table-stock-cell`（`.table-stock-cell__name` 名称在上 `13px / 600 / #0f172a` + `.table-stock-cell__code` 代码在下 `12px / 400 / #64748b / tabular-nums`），禁止拆成「股票代码」「股票名称」两列、颠倒上下顺序或在代码外再套 `<a-tag>`。
 
 2. **弹窗与浮层规范**
    - **外观与交互基准**：所有 `<a-modal>` 除全局保留 `.ant-modal-mask` 毛玻璃遮罩与 `.ant-modal-header` 标题底部分割线（`antd-apple.css`）外，统一使用 Ant Design Vue 原生默认外观（圆角、内边距、按钮区、关闭图标均不自定义覆写），并统一使用 `v-model:open` / `:open`、`centered`、`destroy-on-close` 与 `:confirm-loading`；确认/取消按钮默认使用中文语言包「确定 / 取消」，非特殊业务语义不再单独覆写 `ok-text` / `cancel-text`。

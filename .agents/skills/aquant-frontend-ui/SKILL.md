@@ -57,6 +57,7 @@ description: AQuant 前端样式与交互统一规范，覆盖表格、操作列
 - **固定高度面板内的弹性占高**：当表格需要撑满右侧固定高度面板或 Tab 容器剩余空间并让空状态垂直居中时，直接给 `<a-table>` 或其外层容器添加全局工具类 `class="table-flex-fill"`，禁止再手写多层 `:deep(.ant-table-wrapper / .ant-spin-container / .ant-table-container)` `flex: 1` 穿透样式。
 - **可整行点击的表格**：如“左表右详情”列表中整行支持点击时，直接给 `<a-table>` 添加全局工具类 `class="table-clickable-rows"`，不再在页面局部手写 `cursor: pointer`。
 - **横向滚动**：全局已通过 `.ant-table-content { overflow-x: auto; }` 兜底防止普通表格横向撑破容器；凡使用 `fixed: 'right'` / `fixed: 'left'` 固定列时，仍必须显式设置 `:scroll="{ x: 'max-content' }"`（或明确像素宽度）以激活 AntD 固定列逻辑。
+- **「股票 / 标的」列统一**：全站表格中凡展示股票/标的名称与代码，统一合并为单列双行并复用 `src/styles/antd-apple.css` 全局 `.table-stock-cell`（名称在上 `.table-stock-cell__name` `13px / 600 / #0f172a`、代码在下 `.table-stock-cell__code` `12px / 400 / #64748b / tabular-nums`），禁止拆成「股票代码」「股票名称」两列、代码在上名称在下或在表格代码外再包裹 `<a-tag>`。
 
 ## 3. 弹窗与交互规范
 

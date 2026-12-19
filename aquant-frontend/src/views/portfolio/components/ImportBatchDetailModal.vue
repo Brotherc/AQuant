@@ -39,10 +39,12 @@
         </template>
 
         <template v-else-if="column.dataIndex === 'symbol'">
-          <div v-if="record.symbol || record.assetCode" class="symbol-cell">
-            <span class="symbol-code">{{ record.symbol || record.assetCode }}</span>
-            <span v-if="record.stockName || record.assetName" class="symbol-name">
-              {{ record.stockName || record.assetName }}
+          <div v-if="record.symbol || record.assetCode" class="table-stock-cell">
+            <span class="table-stock-cell__name">
+              {{ record.stockName || record.assetName || record.symbol || record.assetCode }}
+            </span>
+            <span v-if="record.stockName || record.assetName" class="table-stock-cell__code">
+              {{ record.symbol || record.assetCode }}
             </span>
           </div>
           <span v-else class="text-muted">-</span>
@@ -202,20 +204,5 @@ const tradeTypeColor = (type?: string) => {
 <style scoped>
 .batch-error-alert {
   margin-bottom: 12px;
-}
-
-.symbol-cell {
-  display: flex;
-  flex-direction: column;
-}
-
-.symbol-code {
-  font-weight: 600;
-  color: #0f172a;
-}
-
-.symbol-name {
-  font-size: 12px;
-  color: #64748b;
 }
 </style>

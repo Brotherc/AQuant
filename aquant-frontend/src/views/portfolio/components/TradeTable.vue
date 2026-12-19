@@ -101,9 +101,9 @@
 
         <!-- 标的信息 -->
         <template v-else-if="column.dataIndex === 'symbol'">
-          <div v-if="record.symbol || record.assetCode" class="stock-info-cell">
-            <span class="stock-code">{{ record.symbol || record.assetCode }}</span>
-            <span class="stock-name">{{ record.symbolName || record.assetName || '' }}</span>
+          <div v-if="record.symbol || record.assetCode" class="table-stock-cell">
+            <span class="table-stock-cell__name">{{ record.symbolName || record.assetName || record.symbol || record.assetCode }}</span>
+            <span v-if="record.symbolName || record.assetName" class="table-stock-cell__code">{{ record.symbol || record.assetCode }}</span>
           </div>
           <span v-else class="text-muted">-</span>
         </template>
@@ -476,24 +476,6 @@ const formatSource = (source?: string): string => {
 .account-name-text {
   font-size: 13px;
   color: #1e293b;
-}
-
-.stock-info-cell {
-  display: flex;
-  flex-direction: column;
-}
-
-.stock-code {
-  font-family: var(--font-family-num);
-  font-variant-numeric: tabular-nums;
-  font-size: 13px;
-  font-weight: 600;
-  color: #0f172a;
-}
-
-.stock-name {
-  font-size: 11px;
-  color: #64748b;
 }
 
 .num-font {

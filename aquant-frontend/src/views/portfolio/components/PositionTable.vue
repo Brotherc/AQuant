@@ -33,9 +33,9 @@
       <template #bodyCell="{ column, record }">
         <!-- 股票 -->
         <template v-if="column.dataIndex === 'symbol'">
-          <div class="stock-info-cell">
-            <span class="stock-code">{{ record.symbol || record.assetCode }}</span>
-            <span class="stock-name">{{ record.symbolName || record.assetName || '--' }}</span>
+          <div class="table-stock-cell">
+            <span class="table-stock-cell__name">{{ record.symbolName || record.assetName || record.symbol || record.assetCode || '-' }}</span>
+            <span v-if="record.symbol || record.assetCode" class="table-stock-cell__code">{{ record.symbol || record.assetCode }}</span>
           </div>
         </template>
 
@@ -369,25 +369,6 @@ const getProfitClass = (val?: number | null): string => {
 
 .custom-search-input {
   width: 220px;
-}
-
-.stock-info-cell {
-  display: flex;
-  flex-direction: column;
-}
-
-.stock-code {
-  font-family: var(--font-family-num);
-  font-variant-numeric: tabular-nums;
-  font-size: 13px;
-  font-weight: 600;
-  color: #0f172a;
-}
-
-.stock-name {
-  font-size: 12px;
-  color: #64748b;
-  margin-top: 1px;
 }
 
 .num-font {

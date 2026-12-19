@@ -60,6 +60,14 @@
             class="table-flex-fill"
             :scroll="{ y: 390 }"
           >
+            <template #bodyCell="{ column, record }">
+              <template v-if="column.key === 'stock'">
+                <div class="table-stock-cell">
+                  <span class="table-stock-cell__name">{{ record.stockName || '-' }}</span>
+                  <span class="table-stock-cell__code">{{ record.stockCode || '' }}</span>
+                </div>
+              </template>
+            </template>
           </a-table>
         </div>
       </div>
@@ -82,8 +90,7 @@ const holdingLoading = ref(false);
 
 const holdingColumns = [
   { title: '序号', dataIndex: 'seqNo', width: 55, align: 'center' },
-  { title: '股票代码', dataIndex: 'stockCode', width: 90 },
-  { title: '股票名称', dataIndex: 'stockName', width: 110, ellipsis: true },
+  { title: '股票', dataIndex: 'stockName', key: 'stock', width: 130 },
   { 
     title: '占净值(%)', 
     dataIndex: 'netValueRatio', 

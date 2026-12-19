@@ -158,6 +158,33 @@
   color: #64748b;
 }
 
+/* 表格「股票 / 标的」双行单元格（全站统一：名称在上、代码在下） */
+.table-stock-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.3;
+  min-width: 0;
+}
+
+.table-stock-cell__name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table-stock-cell__code {
+  font-size: 12px;
+  font-weight: 400;
+  color: #64748b;
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 /* 表格展开按钮 - 浅色主题 */
 .ant-table-row-expand-icon {
   color: var(--color-text-secondary) !important;

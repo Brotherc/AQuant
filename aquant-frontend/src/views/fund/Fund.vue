@@ -290,7 +290,13 @@
                     class="tab-inner-table"
                   >
                     <template #bodyCell="{ column, record }">
-                      <template v-if="column.dataIndex === 'netValueRatio'">
+                      <template v-if="column.key === 'stock'">
+                        <div class="table-stock-cell">
+                          <span class="table-stock-cell__name">{{ record.stockName || '-' }}</span>
+                          <span class="table-stock-cell__code">{{ record.stockCode || '' }}</span>
+                        </div>
+                      </template>
+                      <template v-else-if="column.dataIndex === 'netValueRatio'">
                         <span style="font-weight: 600; color: #0f172a;">{{ record.netValueRatio }}%</span>
                       </template>
                       <template v-else-if="column.dataIndex === 'marketValue'">
@@ -518,8 +524,7 @@ const purchaseLimitColumns = [
 
 const holdingColumns = [
   { title: '序号', dataIndex: 'seqNo', key: 'seqNo', width: 60 },
-  { title: '股票代码', dataIndex: 'stockCode', key: 'stockCode', width: 100 },
-  { title: '股票名称', dataIndex: 'stockName', key: 'stockName', width: 120 },
+  { title: '股票', dataIndex: 'stockName', key: 'stock', width: 140 },
   { title: '占净值比', dataIndex: 'netValueRatio', key: 'netValueRatio', width: 100 },
   { title: '持股数(万股)', dataIndex: 'holdShares', key: 'holdShares', width: 110 },
   { title: '持仓市值', dataIndex: 'marketValue', key: 'marketValue', width: 110 }
