@@ -2247,7 +2247,8 @@ watch(() => groups.value.length, async () => {
 .stock-code {
   font-size: var(--font-size-xs);
   color: var(--color-text-secondary);
-  font-family: var(--font-family-mono);
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
   font-weight: 600;
   padding: 2px 8px;
   background: rgba(255, 255, 255, 0.06);

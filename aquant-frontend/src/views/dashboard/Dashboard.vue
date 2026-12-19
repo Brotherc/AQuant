@@ -1357,7 +1357,8 @@ onUnmounted(() => {
   font-size: 12px;
   color: #64748b;
   font-weight: 700;
-  font-family: var(--font-family-mono);
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
 }
 
 .index-price-row {

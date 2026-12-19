@@ -11,7 +11,7 @@ description: AQuant 前端样式与交互统一规范，覆盖表格、操作列
 
 - 全局样式在 `aquant-frontend/src/main.ts` 按顺序引入：`./style.css` -> `./styles/theme.css` -> `./styles/antd-apple.css`。
 - `aquant-frontend/src/App.vue` 通过 `<a-config-provider>` 配置中文语言包与主题 Token（`colorPrimary: '#000000'`、`fontFamily`、`fontFamilyCode`），与 `src/styles/theme.css` 字体变量完全同步。
-- **全局字体体系**：在 `src/styles/theme.css` 统一维护三变量——`--font-family-base`（中英文系统无衬线栈，含 `PingFang SC / Hiragino Sans GB / Microsoft YaHei` 回退）、`--font-family-num: var(--font-family-base)`（所有金额/价格/涨跌幅/时间戳统一无衬线 + `font-variant-numeric: tabular-nums` 等宽数字对齐，禁止再手写 `'DIN Alternate'` 或用代码等宽体显示价格）与 `--font-family-mono`（仅用于股票/基金/指数代码、模型 ID、连接 URL 与代码块）；禁止在组件或样式中硬编码 `font-family` 字符串。
+- **全局字体体系**：在 `src/styles/theme.css` 统一维护三变量——`--font-family-base`（中英文系统无衬线栈，含 `PingFang SC / Hiragino Sans GB / Microsoft YaHei` 回退）、`--font-family-num: var(--font-family-base)`（所有金额/价格/涨跌幅/时间戳及股票/基金/指数代码统一无衬线 + `font-variant-numeric: tabular-nums` 等宽数字对齐，避免斜杠 `0` 且禁止手写 `'DIN Alternate'`）与 `--font-family-mono`（仅用于模型 ID、连接 URL 与代码块）；禁止在组件或样式中硬编码 `font-family` 字符串。
 - **全局交互色梯度**：表格行、下拉选项（Select / Dropdown）、分页按钮、菜单项、开关等组件的鼠标悬停背景统一使用 `#f8fafc`（配合边框 `#cbd5e1`），选中/表头底色使用 `#f1f5f9`。
 - **金融语义色与数字排版工具类**：`src/styles/antd-apple.css` 已统一提供涨跌平语义色 `.price-up`（`#ef4444` 红涨）/ `.price-down`（`#10b981` 绿跌）/ `.price-neutral`（`#64748b` 平灰，兼容 `.text-up/.text-down/.text-flat/.value-up/.value-down`）、弱化文字 `.text-muted`（`#94a3b8`）、金融数字等宽排版 `.font-num`（`var(--font-family-num)` + `tabular-nums`，兼容 `.num-font`）及时间戳 `.time-text`，各页面直接复用，禁止在局部 `<style scoped>` 重复定义或写反红绿涨跌色。
 - **新增全局控件规范优先沉淀到 `src/styles/antd-apple.css`**（含图表工具栏 `.chart-toolbar` 与均线/副图指标图例色 `.ma-legend-bar/.ma-item.*`）；基本面指标与分红分析页（估值/成长/杜邦/分红）的共享模块样式统一沉淀在 `src/styles/indicator-analysis.css` 并按页引入。

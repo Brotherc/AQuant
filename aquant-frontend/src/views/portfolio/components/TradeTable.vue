@@ -484,7 +484,8 @@ const formatSource = (source?: string): string => {
 }
 
 .stock-code {
-  font-family: var(--font-family-mono);
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
   font-size: 13px;
   font-weight: 600;
   color: #0f172a;

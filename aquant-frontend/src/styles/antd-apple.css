@@ -1247,7 +1247,8 @@
 .sidebar-stock-item .stock-code {
   font-size: 11px;
   color: #64748b;
-  font-family: var(--font-family-mono);
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
   margin-top: 1px;
 }
 
@@ -1327,7 +1328,8 @@
 .main-stock-code {
   font-size: 13px;
   color: #64748b;
-  font-family: var(--font-family-mono);
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
   font-weight: 500;
 }
 
