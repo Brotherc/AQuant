@@ -311,33 +311,20 @@
         </div>
 
         <!-- 底部固定吸底操作按钮 -->
-        <div class="detail-drawer__footer">
-          <a-button type="primary" block @click="handleCompleteAnalysis">
+        <div class="detail-drawer__footer dividend-drawer-footer">
+          <WatchlistActionDropdown
+            :code="selectedStock.stockCode"
+            asset-type="STOCK"
+            block
+            placement="topRight"
+            @change="fetchOverview"
+          />
+          <a-button block @click="handleCompleteAnalysis">
             查看完整分析
           </a-button>
         </div>
       </div>
     </transition>
-
-    <!-- 加入自选模态框 -->
-    <a-modal
-      v-model:open="watchlistModalVisible"
-      title="加入自选"
-      centered
-      destroy-on-close
-      @ok="handleConfirmAddWatchlist"
-      :confirm-loading="watchlistAddLoading"
-    >
-      <a-form layout="vertical">
-        <a-form-item label="选择分组">
-          <a-select v-model:value="targetGroupId" placeholder="请选择自选分组" :loading="watchlistGroupsLoading">
-            <a-select-option v-for="group in watchlistGroups" :key="group.id" :value="group.id">
-              {{ group.name }}
-            </a-select-option>
-          </a-select>
-        </a-form-item>
-      </a-form>
-    </a-modal>
   </div>
 </template>
 
@@ -363,7 +350,8 @@ import {
   type StockDividendStatPageReqVO,
   type StockDividendDetailVO,
 } from '@/api/dividend';
-import { getWatchlistGroups, addStockToWatchlist, type WatchlistGroupVO } from '@/api/watchlist';
+import { getWatchlistGroups, type WatchlistGroupVO } from '@/api/watchlist';
+import WatchlistActionDropdown from '@/components/WatchlistActionDropdown.vue';
 import { message } from 'ant-design-vue';
 import type { TableProps } from 'ant-design-vue';
 
@@ -432,11 +420,6 @@ const columns = computed<TableProps['columns']>(() => [
   { title: '分红评分', dataIndex: 'dividendScore', key: 'dividendScore', sorter: true, width: 100, align: 'center', sortOrder: dividendScoreSortOrder.value },
   { title: '结论', dataIndex: 'dividendLevel', minWidth: 150, align: 'left' },
 ]);
-
-// 自选 Modal
-const watchlistModalVisible = ref(false);
-const watchlistAddLoading = ref(false);
-const targetGroupId = ref<number | undefined>(undefined);
 
 // 格式化函数
 const formatPercent = (val: any) => {
@@ -637,27 +620,6 @@ const handleCompleteAnalysis = () => {
   }
 };
 
-const handleConfirmAddWatchlist = async () => {
-  if (!selectedStock.value || targetGroupId.value == null) {
-    message.warning('请选择自选分组');
-    return;
-  }
-  watchlistAddLoading.value = true;
-  try {
-    await addStockToWatchlist({
-      stockCode: selectedStock.value.stockCode,
-      groupId: targetGroupId.value,
-    });
-    message.success('已加入自选股');
-    watchlistModalVisible.value = false;
-    fetchOverview();
-  } catch (error) {
-    message.error('加入自选股失败');
-  } finally {
-    watchlistAddLoading.value = false;
-  }
-};
-
 onMounted(() => {
   fetchOverview();
   fetchWatchlistGroups();
@@ -672,6 +634,12 @@ onMounted(() => {
   gap: 16px;
   align-items: flex-start;
   min-height: calc(100vh - 100px);
+}
+
+.dividend-drawer-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
 
 .dividend-left-container {

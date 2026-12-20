@@ -532,40 +532,16 @@
 
           <!-- 抽屉底部固定操作区 -->
           <div class="detail-drawer__footer">
-            <a-button
-              :type="isStockStarred(selectedStock.stockCode) ? 'default' : 'primary'"
+            <WatchlistActionDropdown
+              :code="selectedStock.stockCode"
+              asset-type="STOCK"
               block
-              @click="toggleWatchlist(selectedStock)"
-            >
-              <template #icon>
-                <StarFilled v-if="isStockStarred(selectedStock.stockCode)" />
-                <StarOutlined v-else />
-              </template>
-              {{ isStockStarred(selectedStock.stockCode) ? '已在自选' : '加入自选' }}
-            </a-button>
+              placement="topRight"
+              @change="loadOverview"
+            />
           </div>
         </div>
       </transition>
-
-    <!-- 加入自选模态框 -->
-    <a-modal
-      v-model:open="watchlistModalVisible"
-      title="加入自选"
-      centered
-      destroy-on-close
-      @ok="handleConfirmAddWatchlist"
-      :confirm-loading="watchlistAddLoading"
-    >
-      <a-form layout="vertical">
-        <a-form-item label="选择分组">
-          <a-select v-model:value="targetGroupId" placeholder="请选择自选分组">
-            <a-select-option v-for="g in watchlistGroups" :key="g.id" :value="g.id">
-              {{ g.name }}
-            </a-select-option>
-          </a-select>
-        </a-form-item>
-      </a-form>
-    </a-modal>
   </div>
 </template>
 
@@ -578,7 +554,6 @@ import {
   BarChartOutlined,
   FundOutlined,
   StarFilled,
-  StarOutlined,
   SearchOutlined,
   CloseOutlined,
   ExclamationCircleOutlined,
@@ -593,7 +568,7 @@ import {
   type GrowthMetricsPageReqVO,
   type GrowthOverviewVO,
 } from '@/api/indicator';
-import { getWatchlistGroups, addStockToWatchlist, removeStockFromWatchlist, type WatchlistGroupVO } from '@/api/watchlist';
+import WatchlistActionDropdown from '@/components/WatchlistActionDropdown.vue';
 
 // 页面基础状态
 const loading = ref(false);
@@ -638,14 +613,6 @@ const selectedNetProfitRange = ref<string | undefined>(undefined);
 // 分页与排序
 const pagination = createTablePagination(20);
 const sortParams = ref<string[]>(['growthScore,desc']);
-
-// 自选股状态
-const watchlistGroups = ref<WatchlistGroupVO[]>([]);
-const starredStockCodes = ref<Set<string>>(new Set());
-const watchlistModalVisible = ref(false);
-const watchlistAddLoading = ref(false);
-const targetGroupId = ref<number | undefined>(undefined);
-const pendingStockToAdd = ref<StockGrowthMetrics | null>(null);
 
 // 表格列定义
 const columns = computed<TableProps['columns']>(() => [
@@ -992,90 +959,9 @@ const rowClassName = (record: StockGrowthMetrics) => {
 };
 
 // 自选股交互
-const loadWatchlist = async () => {
-  try {
-    const res = await getWatchlistGroups();
-    if (res.data?.success && res.data?.data) {
-      watchlistGroups.value = res.data.data;
-      const codes = new Set<string>();
-      res.data.data.forEach((group: WatchlistGroupVO) => {
-        if (group.stocks) {
-          group.stocks.forEach((st: any) => codes.add(st.stockCode));
-        }
-      });
-      starredStockCodes.value = codes;
-    }
-  } catch (err) {
-    console.error('Failed to load watchlist:', err);
-  }
-};
-
-const isStockStarred = (code: string) => {
-  return starredStockCodes.value.has(code);
-};
-
-const toggleWatchlist = (stock: StockGrowthMetrics) => {
-  if (isStockStarred(stock.stockCode)) {
-    handleRemoveWatchlist(stock);
-  } else {
-    pendingStockToAdd.value = stock;
-    if (watchlistGroups.value.length === 1 && watchlistGroups.value[0]) {
-      targetGroupId.value = watchlistGroups.value[0].id;
-      handleConfirmAddWatchlist();
-    } else if (watchlistGroups.value.length > 1) {
-      if (watchlistGroups.value[0]) {
-        targetGroupId.value = watchlistGroups.value[0].id;
-      }
-      watchlistModalVisible.value = true;
-    } else {
-      message.warning('请先在自选股页面创建分组');
-    }
-  }
-};
-
-const handleConfirmAddWatchlist = async () => {
-  if (!pendingStockToAdd.value || !targetGroupId.value) return;
-  watchlistAddLoading.value = true;
-  try {
-    await addStockToWatchlist({
-      groupId: targetGroupId.value,
-      stockCode: pendingStockToAdd.value.stockCode,
-    });
-    message.success(`已将 ${pendingStockToAdd.value.stockName} 添加至自选`);
-    starredStockCodes.value.add(pendingStockToAdd.value.stockCode);
-    watchlistModalVisible.value = false;
-    loadOverview();
-  } catch (err: any) {
-    message.error(err.message || '添加自选失败');
-  } finally {
-    watchlistAddLoading.value = false;
-  }
-};
-
-const handleRemoveWatchlist = async (stock: StockGrowthMetrics) => {
-  let targetGroup: WatchlistGroupVO | undefined;
-  for (const g of watchlistGroups.value) {
-    if (g.stocks?.some(s => s.stockCode === stock.stockCode)) {
-      targetGroup = g;
-      break;
-    }
-  }
-  if (!targetGroup) return;
-
-  try {
-    await removeStockFromWatchlist(targetGroup.id, stock.stockCode);
-    message.success(`已将 ${stock.stockName} 移出自选`);
-    starredStockCodes.value.delete(stock.stockCode);
-    loadOverview();
-  } catch (err: any) {
-    message.error(err.message || '移除自选失败');
-  }
-};
-
 onMounted(() => {
   loadOverview();
   loadIndustries();
-  loadWatchlist();
   loadData();
 });
 </script>

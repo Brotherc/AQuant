@@ -2,11 +2,12 @@
   <a-dropdown
     :open="dropdownOpen"
     :trigger="['click']"
-    placement="bottomRight"
+    :placement="placement"
     @open-change="handleOpenChange"
   >
     <a-button
       :type="isInWatchlist ? 'default' : 'primary'"
+      :block="block"
       :loading="actionLoading"
     >
       <template #icon>
@@ -77,12 +78,20 @@ const props = withDefaults(
   defineProps<{
     code?: string | null;
     assetType?: 'STOCK' | 'FUND';
+    block?: boolean;
+    placement?: 'bottomRight' | 'bottomLeft' | 'bottom' | 'topRight' | 'topLeft' | 'top';
   }>(),
   {
     code: '',
-    assetType: 'STOCK'
+    assetType: 'STOCK',
+    block: false,
+    placement: 'bottomRight'
   }
 );
+
+const emit = defineEmits<{
+  (e: 'change'): void;
+}>();
 
 const isLoggedIn = () => !!localStorage.getItem('token');
 
@@ -196,6 +205,7 @@ const handleSelectGroup = async (groupId: number) => {
       if (res.data.success) {
         message.success('已切换自选分组');
         await refresh();
+        emit('change');
       }
     } else {
       const res = await addStockToWatchlist({
@@ -205,6 +215,7 @@ const handleSelectGroup = async (groupId: number) => {
       if (res.data.success) {
         message.success('已成功加入自选');
         await refresh();
+        emit('change');
       }
     }
   } catch (error) {
@@ -226,6 +237,7 @@ const handleRemove = async () => {
     );
     message.success('已取消自选');
     await refresh();
+    emit('change');
   } catch (error) {
     console.error(error);
   } finally {

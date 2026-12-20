@@ -558,39 +558,17 @@
 
           <!-- 抽屉底部操作区 -->
           <div class="detail-drawer__footer">
-            <a-button
-              type="primary"
+            <WatchlistActionDropdown
+              :code="selectedStock.stockCode"
+              asset-type="STOCK"
               block
-              @click="showAddWatchlist"
-              :disabled="!isLoggedIn"
-            >
-              <template #icon><StarOutlined /></template>
-              加入自选
-            </a-button>
+              placement="topRight"
+              @change="fetchOverview"
+            />
           </div>
         </div>
       </div>
     </transition>
-
-    <!-- 加入自选模态框 -->
-    <a-modal
-      v-model:open="watchlistVisible"
-      title="加入自选"
-      centered
-      destroy-on-close
-      @ok="handleConfirmAdd"
-      :confirm-loading="addLoading"
-    >
-      <a-form layout="vertical">
-        <a-form-item label="选择分组">
-          <a-select v-model:value="targetGroupId" placeholder="请选择自选分组" :loading="watchlistGroupsLoading">
-            <a-select-option v-for="group in watchlistGroups" :key="group.id" :value="group.id">
-              {{ group.name }}
-            </a-select-option>
-          </a-select>
-        </a-form-item>
-      </a-form>
-    </a-modal>
   </div>
 </template>
 
@@ -606,13 +584,12 @@ import {
   type ValuationMetricsPageReqVO,
   type ValuationOverviewVO
 } from '@/api/indicator';
-import { getWatchlistGroups, addStockToWatchlist, type WatchlistGroupVO } from '@/api/watchlist';
+import WatchlistActionDropdown from '@/components/WatchlistActionDropdown.vue';
 import { message, type TableProps } from 'ant-design-vue';
 import {
   RiseOutlined,
   BarChartOutlined,
   StarFilled,
-  StarOutlined,
   ThunderboltOutlined,
   SearchOutlined,
   CloseOutlined,
@@ -623,7 +600,6 @@ import {
 const loading = ref(false);
 const dataSource = ref<CalculatedValuationMetricsPage[]>([]);
 const selectedStock = ref<CalculatedValuationMetricsPage | null>(null);
-const isLoggedIn = ref(!!localStorage.getItem('token'));
 const industriesLoading = ref(false);
 const industryList = ref<string[]>([]);
 
@@ -1010,61 +986,6 @@ const fetchData = async () => {
     message.error('加载估值指标数据失败');
   } finally {
     loading.value = false;
-  }
-};
-
-// 自选股功能
-const watchlistVisible = ref(false);
-const targetGroupId = ref<number | undefined>(undefined);
-const watchlistGroups = ref<WatchlistGroupVO[]>([]);
-const watchlistGroupsLoading = ref(false);
-const addLoading = ref(false);
-
-const showAddWatchlist = async () => {
-  if (!isLoggedIn.value) {
-    message.warning('请先登录后再加入自选');
-    return;
-  }
-  watchlistVisible.value = true;
-  targetGroupId.value = undefined;
-  watchlistGroupsLoading.value = true;
-  try {
-    const res = await getWatchlistGroups();
-    if (res.data?.success || res.data?.code === 0 || res.data?.code === 200) {
-      watchlistGroups.value = res.data.data || [];
-      if (watchlistGroups.value.length > 0 && watchlistGroups.value[0]) {
-        targetGroupId.value = watchlistGroups.value[0].id;
-      }
-    }
-  } catch (e) {
-    message.error('获取自选分组失败');
-  } finally {
-    watchlistGroupsLoading.value = false;
-  }
-};
-
-const handleConfirmAdd = async () => {
-  if (!selectedStock.value) return;
-  if (!targetGroupId.value) {
-    message.warning('请选择自选分组');
-    return;
-  }
-  addLoading.value = true;
-  try {
-    const res = await addStockToWatchlist({
-      groupId: targetGroupId.value,
-      stockCode: selectedStock.value.stockCode
-    });
-    if (res.data?.success || res.data?.code === 0 || res.data?.code === 200) {
-      message.success('已成功加入自选');
-      watchlistVisible.value = false;
-    } else {
-      message.error(res.data?.message || '加入自选失败');
-    }
-  } catch (e) {
-    message.error('加入自选失败');
-  } finally {
-    addLoading.value = false;
   }
 };
 
