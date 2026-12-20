@@ -1101,14 +1101,6 @@ onMounted(() => {
   gap: 14px;
 }
 
-.text-emerald {
-  color: #059669 !important;
-}
-
-.text-rose {
-  color: #e11d48 !important;
-}
-
 .text-slate {
   color: #475569 !important;
 }

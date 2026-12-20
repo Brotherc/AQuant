@@ -1111,11 +1111,11 @@ onMounted(() => {
 }
 
 .metric-sub--positive {
-  color: #10b981;
+  color: var(--color-up, #ef4444);
 }
 
 .metric-sub--negative {
-  color: #f43f5e;
+  color: var(--color-down, #10b981);
 }
 
 /* 5 档估值刻度指示条宽度特化 */

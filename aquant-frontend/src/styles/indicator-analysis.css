@@ -176,7 +176,7 @@
 }
 
 .score-num--low {
-  color: #f43f5e;
+  color: var(--color-up, #ef4444);
 }
 
 .score-num--insufficient {

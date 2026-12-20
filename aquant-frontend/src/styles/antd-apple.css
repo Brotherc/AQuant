@@ -123,19 +123,19 @@
 .price-up,
 .text-up,
 .value-up {
-  color: #ef4444 !important;
+  color: var(--color-up, #ef4444) !important;
 }
 
 .price-down,
 .text-down,
 .value-down {
-  color: #10b981 !important;
+  color: var(--color-down, #10b981) !important;
 }
 
 .price-neutral,
 .price-flat,
 .text-flat {
-  color: #64748b !important;
+  color: var(--color-flat, #64748b) !important;
 }
 
 /* 次要弱化说明文字 */

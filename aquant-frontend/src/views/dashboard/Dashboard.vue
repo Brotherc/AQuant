@@ -218,7 +218,7 @@
             <svg class="sparkline-svg" viewBox="0 0 100 24" preserveAspectRatio="none">
               <path
                 :d="getSparklinePath(item.historyPrices)"
-                :stroke="(item.changePercent || 0) >= 0 ? '#e05454' : '#1ea55b'"
+                :stroke="(item.changePercent || 0) >= 0 ? '#ef4444' : '#10b981'"
                 stroke-width="1.5"
                 stroke-linecap="round"
                 stroke-linejoin="round"
@@ -483,20 +483,20 @@ const turnover5Days = computed(() => {
 const distributionBars = computed(() => {
   const d = sentimentData.value;
   return [
-    { label: '涨停', count: d?.limitUpCount ?? 79, background: 'linear-gradient(to top, #e05454, #f87171)', textColor: '#e05454' },
-    { label: '>8%', count: d?.up8ToMaxCount ?? 15, background: 'linear-gradient(to top, #f87171, #fca5a5)', textColor: '#e05454' },
-    { label: '8~6%', count: d?.up6To8Count ?? 37, background: 'linear-gradient(to top, #f87171, #fca5a5)', textColor: '#e05454' },
-    { label: '6~4%', count: d?.up4To6Count ?? 210, background: 'linear-gradient(to top, #e05454, #f87171)', textColor: '#e05454' },
-    { label: '4~2%', count: d?.up2To4Count ?? 238, background: 'linear-gradient(to top, #e05454, #f87171)', textColor: '#e05454' },
-    { label: '1~0%', count: (d?.up0To1Count ?? 0) + (d?.up1To2Count ?? 0) || 475, background: 'linear-gradient(to top, #e05454, #fca5a5)', textColor: '#e05454' },
+    { label: '涨停', count: d?.limitUpCount ?? 79, background: 'linear-gradient(to top, #ef4444, #f87171)', textColor: '#ef4444' },
+    { label: '>8%', count: d?.up8ToMaxCount ?? 15, background: 'linear-gradient(to top, #f87171, #fca5a5)', textColor: '#ef4444' },
+    { label: '8~6%', count: d?.up6To8Count ?? 37, background: 'linear-gradient(to top, #f87171, #fca5a5)', textColor: '#ef4444' },
+    { label: '6~4%', count: d?.up4To6Count ?? 210, background: 'linear-gradient(to top, #ef4444, #f87171)', textColor: '#ef4444' },
+    { label: '4~2%', count: d?.up2To4Count ?? 238, background: 'linear-gradient(to top, #ef4444, #f87171)', textColor: '#ef4444' },
+    { label: '1~0%', count: (d?.up0To1Count ?? 0) + (d?.up1To2Count ?? 0) || 475, background: 'linear-gradient(to top, #ef4444, #fca5a5)', textColor: '#ef4444' },
     { label: '平', count: d?.flatCount ?? 83, background: '#cbd5e1', textColor: '#64748b' },
-    { label: '0~1%', count: d?.down0To1Count ?? 838, background: 'linear-gradient(to top, #1ea55b, #4ade80)', textColor: '#1ea55b' },
-    { label: '1~2%', count: d?.down1To2Count ?? 1609, background: 'linear-gradient(to top, #1ea55b, #34d399)', textColor: '#1ea55b' },
-    { label: '2~4%', count: d?.down2To4Count ?? 1579, background: 'linear-gradient(to top, #1ea55b, #34d399)', textColor: '#1ea55b' },
-    { label: '4~6%', count: d?.down4To6Count ?? 228, background: 'linear-gradient(to top, #1ea55b, #4ade80)', textColor: '#1ea55b' },
-    { label: '6~8%', count: d?.down6To8Count ?? 45, background: 'linear-gradient(to top, #34d399, #86efac)', textColor: '#1ea55b' },
-    { label: '8%<', count: d?.down8ToMinCount ?? 10, background: 'linear-gradient(to top, #4ade80, #bbf7d0)', textColor: '#1ea55b' },
-    { label: '跌停', count: d?.limitDownCount ?? 8, background: 'linear-gradient(to top, #1ea55b, #34d399)', textColor: '#1ea55b' }
+    { label: '0~1%', count: d?.down0To1Count ?? 838, background: 'linear-gradient(to top, #10b981, #4ade80)', textColor: '#10b981' },
+    { label: '1~2%', count: d?.down1To2Count ?? 1609, background: 'linear-gradient(to top, #10b981, #34d399)', textColor: '#10b981' },
+    { label: '2~4%', count: d?.down2To4Count ?? 1579, background: 'linear-gradient(to top, #10b981, #34d399)', textColor: '#10b981' },
+    { label: '4~6%', count: d?.down4To6Count ?? 228, background: 'linear-gradient(to top, #10b981, #4ade80)', textColor: '#10b981' },
+    { label: '6~8%', count: d?.down6To8Count ?? 45, background: 'linear-gradient(to top, #34d399, #86efac)', textColor: '#10b981' },
+    { label: '8%<', count: d?.down8ToMinCount ?? 10, background: 'linear-gradient(to top, #4ade80, #bbf7d0)', textColor: '#10b981' },
+    { label: '跌停', count: d?.limitDownCount ?? 8, background: 'linear-gradient(to top, #10b981, #34d399)', textColor: '#10b981' }
   ];
 });
 
@@ -639,9 +639,9 @@ const renderChart = () => {
     let color = '#94a3b8';
     if (node.changePercent !== null && node.changePercent !== undefined) {
       if (node.changePercent > 0) {
-        color = node.changePercent > 3 ? '#c53030' : '#e05454';
+        color = node.changePercent > 3 ? '#c53030' : '#ef4444';
       } else if (node.changePercent < 0) {
-        color = node.changePercent < -3 ? '#15803d' : '#1ea55b';
+        color = node.changePercent < -3 ? '#15803d' : '#10b981';
       }
     }
 
@@ -686,7 +686,7 @@ const renderChart = () => {
           const pctStr = raw.changePercent !== null ? (raw.changePercent > 0 ? '+' : '') + raw.changePercent + '%' : '--';
           return `
             <div style="font-weight:bold;margin-bottom:4px;">${raw.name}</div>
-            <div>涨跌幅: <span style="font-weight:bold;color:${raw.changePercent >= 0 ? '#e05454' : '#1ea55b'}">${pctStr}</span></div>
+            <div>涨跌幅: <span style="font-weight:bold;color:${raw.changePercent >= 0 ? '#ef4444' : '#10b981'}">${pctStr}</span></div>
             <div>主力净流入: <span style="font-weight:bold;">${netInflowStr}</span></div>
           `;
         }
@@ -1015,7 +1015,7 @@ onUnmounted(() => {
 }
 
 .gauge-bottom-mood.tag-cold {
-  color: var(--color-success, #1ea55b);
+  color: var(--color-success, #10b981);
 }
 
 .gauge-bottom-mood.tag-warm {
@@ -1023,7 +1023,7 @@ onUnmounted(() => {
 }
 
 .gauge-bottom-mood.tag-hot {
-  color: var(--color-error, #e05454);
+  color: var(--color-error, #ef4444);
 }
 
 /* 情绪右侧数据统计 */
@@ -1261,7 +1261,7 @@ onUnmounted(() => {
 }
 
 .bar-top-value.is-today {
-  color: #e05454;
+  color: #ef4444;
   font-weight: 700;
 }
 
@@ -1274,7 +1274,7 @@ onUnmounted(() => {
 }
 
 .turnover-bar-item.is-today .bar-fill-inner {
-  background: linear-gradient(to top, #e05454, #f87171);
+  background: linear-gradient(to top, #ef4444, #f87171);
 }
 
 .turnover-baseline {
@@ -1303,12 +1303,12 @@ onUnmounted(() => {
 }
 
 .bar-date-item.is-today {
-  color: #e05454;
+  color: #ef4444;
   font-weight: 700;
 }
 
 .bar-date-label.is-today {
-  color: #e05454;
+  color: #ef4444;
   font-weight: 700;
 }
 
@@ -1510,7 +1510,7 @@ onUnmounted(() => {
 }
 
 .progress-segment.rise {
-  background: #e05454;
+  background: #ef4444;
 }
 
 .progress-segment.flat {
@@ -1518,7 +1518,7 @@ onUnmounted(() => {
 }
 
 .progress-segment.fall {
-  background: #1ea55b;
+  background: #10b981;
 }
 
 .sentiment-progress-medians {
@@ -1633,12 +1633,12 @@ onUnmounted(() => {
 
 .rank-badge-num.badge-red {
   background: #fee2e2;
-  color: #e05454;
+  color: #ef4444;
 }
 
 .rank-badge-num.badge-green {
   background: #dcfce7;
-  color: #1ea55b;
+  color: #10b981;
 }
 
 .rank-badge-num.badge-gray {
@@ -1718,11 +1718,11 @@ onUnmounted(() => {
 
 /* 颜色工具类 */
 .text-red {
-  color: var(--color-error, #e05454) !important;
+  color: var(--color-error, #ef4444) !important;
 }
 
 .text-green {
-  color: var(--color-success, #1ea55b) !important;
+  color: var(--color-success, #10b981) !important;
 }
 
 .text-gray {

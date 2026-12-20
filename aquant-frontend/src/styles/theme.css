@@ -37,11 +37,16 @@
   --color-accent-active: #000000;
   --color-accent-light: rgba(0, 0, 0, 0.08);
   
+  /* 涨跌语义色 (A股标准：红涨绿跌平灰) */
+  --color-up: #ef4444;
+  --color-down: #10b981;
+  --color-flat: #64748b;
+
   /* 状态色 (Status Colors - Financial Terminal Style) */
-  --color-success: #1ea55b;
-  --color-success-light: rgba(30, 165, 91, 0.12);
-  --color-error: #e05454;
-  --color-error-light: rgba(224, 84, 84, 0.12);
+  --color-success: #10b981;
+  --color-success-light: rgba(16, 185, 129, 0.12);
+  --color-error: #ef4444;
+  --color-error-light: rgba(239, 68, 68, 0.12);
   --color-warning: #c9922f;
   --color-warning-light: rgba(201, 146, 47, 0.12);
   --color-info: #000000;

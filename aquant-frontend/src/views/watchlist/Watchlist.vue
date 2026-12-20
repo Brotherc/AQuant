@@ -558,7 +558,7 @@
             {{ g.name }}
           </a-select-option>
         </a-select>
-        <div v-if="moveGroupOptions.length === 0" style="color: #ff4d4f; margin-top: 8px; font-size: 12px;">暂无其他可迁入的分组</div>
+        <div v-if="moveGroupOptions.length === 0" style="color: #ef4444; margin-top: 8px; font-size: 12px;">暂无其他可迁入的分组</div>
       </div>
     </a-modal>
 

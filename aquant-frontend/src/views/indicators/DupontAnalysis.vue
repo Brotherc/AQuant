@@ -1082,7 +1082,7 @@ onMounted(() => {
 }
 
 .text-rose {
-  color: #e11d48 !important;
+  color: var(--color-up, #ef4444) !important;
 }
 
 .font-semibold {
@@ -1127,7 +1127,7 @@ onMounted(() => {
 }
 
 .formula-item--roe .formula-label {
-  color: #e11d48;
+  color: var(--color-up, #ef4444);
   font-weight: 600;
 }
 
@@ -1170,11 +1170,11 @@ onMounted(() => {
 }
 
 .status--better {
-  color: #059669;
+  color: var(--color-up, #ef4444);
 }
 
 .status--worse {
-  color: #dc2626;
+  color: var(--color-down, #10b981);
 }
 
 .status--neutral {
