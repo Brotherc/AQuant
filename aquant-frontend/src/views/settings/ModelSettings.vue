@@ -488,7 +488,7 @@ const selectedProvider = computed(() => (
 ));
 const modelColumns = computed<TableColumnsType<AiModelConfig>>(() => [
   { title: '模型', key: 'modelName', minWidth: 220, ellipsis: true },
-  { title: '连通性', key: 'testStatus', width: 120 },
+  { title: '连通性', key: 'testStatus', width: 120, align: 'center' },
   { title: '操作', key: 'action', width: 190, align: 'center', fixed: 'right' }
 ]);
 

@@ -332,25 +332,26 @@ const momentumBacktestSortFields = new Set([
 const columns = computed(() => {
   const baseColumns = [
     { title: '股票', dataIndex: 'name', key: 'stock', width: 140 },
-    { title: '最新价', dataIndex: 'latestPrice', key: 'latestPrice', sorter: true, showSorterTooltip: false },
-    { title: '价格区间', dataIndex: 'pir', key: 'pir', sorter: true, showSorterTooltip: false },
+    { title: '最新价', dataIndex: 'latestPrice', key: 'latestPrice', align: 'right', sorter: true, showSorterTooltip: false },
+    { title: '价格区间', dataIndex: 'pir', key: 'pir', align: 'right', sorter: true, showSorterTooltip: false },
   ];
 
   if (analysisMode.value === 'signal') {
     baseColumns.push(
-      { title: '动量值(%)', dataIndex: 'momentumValue', key: 'momentumValue', sorter: true, showSorterTooltip: false, defaultSortOrder: 'descend' } as any,
-      { title: '交易信号', dataIndex: 'signal', key: 'signal', width: 100 } as any
+      { title: '动量值(%)', dataIndex: 'momentumValue', key: 'momentumValue', align: 'right', sorter: true, showSorterTooltip: false, defaultSortOrder: 'descend' } as any,
+      { title: '交易信号', dataIndex: 'signal', key: 'signal', align: 'center', width: 100 } as any
     );
   } else {
     baseColumns.push(
-      { title: '交易次数', dataIndex: 'tradeCount', key: 'tradeCount', sorter: true, width: 120 } as any,
-      { title: '胜率', dataIndex: 'winRate', key: 'winRate', sorter: true, width: 100 } as any,
-      { title: '显著性(p)', dataIndex: 'pValue', key: 'pValue', sorter: true, width: 130} as any,
-      { title: '可靠度', dataIndex: 'reliability', key: 'reliability', width: 90 } as any,
+      { title: '交易次数', dataIndex: 'tradeCount', key: 'tradeCount', align: 'right', sorter: true, width: 120 } as any,
+      { title: '胜率', dataIndex: 'winRate', key: 'winRate', align: 'right', sorter: true, width: 100 } as any,
+      { title: '显著性(p)', dataIndex: 'pValue', key: 'pValue', align: 'right', sorter: true, width: 130 } as any,
+      { title: '可靠度', dataIndex: 'reliability', key: 'reliability', align: 'center', width: 90 } as any,
       { 
         title: '累计收益率', 
         dataIndex: 'totalReturn', 
         key: 'totalReturn', 
+        align: 'right',
         sorter: true, 
         defaultSortOrder: 'descend',
         showSorterTooltip: false, 

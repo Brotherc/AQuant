@@ -517,17 +517,17 @@ const purchaseLimitRowKey = (record: StockFundPurchaseLimitVO, index?: number) =
 const purchaseLimitColumns = [
   { title: '渠道来源', key: 'sourceName', width: 140 },
   { title: '销售渠道', key: 'salesChannel', width: 110 },
-  { title: '业务类型', key: 'businessType', width: 90 },
-  { title: '限额状态', key: 'limit', width: 130 },
+  { title: '业务类型', key: 'businessType', width: 90, align: 'center' as const },
+  { title: '限额状态', key: 'limit', width: 130, align: 'center' as const },
   { title: '公告链接', key: 'announcement', width: 100, align: 'center' as const, fixed: 'right' as const }
 ];
 
 const holdingColumns = [
-  { title: '序号', dataIndex: 'seqNo', key: 'seqNo', width: 60 },
+  { title: '序号', dataIndex: 'seqNo', key: 'seqNo', width: 60, align: 'center' as const },
   { title: '股票', dataIndex: 'stockName', key: 'stock', width: 140 },
-  { title: '占净值比', dataIndex: 'netValueRatio', key: 'netValueRatio', width: 100 },
-  { title: '持股数(万股)', dataIndex: 'holdShares', key: 'holdShares', width: 110 },
-  { title: '持仓市值', dataIndex: 'marketValue', key: 'marketValue', width: 110 }
+  { title: '占净值比', dataIndex: 'netValueRatio', key: 'netValueRatio', width: 100, align: 'right' as const },
+  { title: '持股数(万股)', dataIndex: 'holdShares', key: 'holdShares', width: 110, align: 'right' as const },
+  { title: '持仓市值', dataIndex: 'marketValue', key: 'marketValue', width: 110, align: 'right' as const }
 ];
 
 // 格式化金额（支持 亿、千万、万 与 元 精简展示）

@@ -13,6 +13,7 @@ globs: aquant-frontend/**
    - **分页配置**：统一使用 `src/utils/table.ts` 中的 `createTablePagination`（`reactive` 场景）或 `buildTablePagination`（`computed` 场景），禁止各页面散写 `pageSizeOptions` / `showTotal`。
    - **表头与正文样式**：复用 `src/styles/antd-apple.css` 中的全局 `.ant-table-thead`（`13px / #334155 / 600`）与 `.ant-table-tbody > tr > td`（`13px / #0f172a / font-variant-numeric: tabular-nums`）样式，禁止在 `<style scoped>` 中重复覆写表头背景与字体。
    - **「股票 / 标的」列规范**：全站所有含股票/标的名称与代码的表格统一合并为单列双行，直接复用 `antd-apple.css` 全局 `.table-stock-cell`（`.table-stock-cell__name` 名称在上 `13px / 600 / #0f172a` + `.table-stock-cell__code` 代码在下 `12px / 400 / #64748b / tabular-nums`），禁止拆成「股票代码」「股票名称」两列、颠倒上下顺序或在代码外再套 `<a-tag>`。
+   - **列对齐规范**：文本/名称/股票/账户/文件名/行业/时间/备注/结论列统一左对齐；所有数值列（价格、金额、现金余额、数量、持股数、市值、占比、涨跌幅、收益率、胜率、次数、估值/技术指标等）统一 `align: 'right'`；序号、批次号、状态、类型/方向/信号/可靠度/评分/本位币及操作列统一 `align: 'center'`。
 
 2. **弹窗与浮层规范**
    - **外观与交互基准**：所有 `<a-modal>` 除全局保留 `.ant-modal-mask` 毛玻璃遮罩与 `.ant-modal-header` 标题底部分割线（`antd-apple.css`）外，统一使用 Ant Design Vue 原生默认外观（圆角、内边距、按钮区、关闭图标均不自定义覆写），并统一使用 `v-model:open` / `:open`、`centered`、`destroy-on-close` 与 `:confirm-loading`；确认/取消按钮默认使用中文语言包「确定 / 取消」，非特殊业务语义不再单独覆写 `ok-text` / `cancel-text`。

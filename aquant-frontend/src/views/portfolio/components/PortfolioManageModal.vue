@@ -163,7 +163,7 @@ const emit = defineEmits<{
 
 const portfolioColumns: TableColumnType<UserPortfolioVO>[] = [
   { title: '组合名称', dataIndex: 'name', key: 'name', width: 180 },
-  { title: '本位币', dataIndex: 'baseCurrency', key: 'baseCurrency', width: 80 },
+  { title: '本位币', dataIndex: 'baseCurrency', key: 'baseCurrency', width: 80, align: 'center' },
   { title: '基准指数', dataIndex: 'benchmark', key: 'benchmark', width: 165 },
   { title: '默认组合', dataIndex: 'defaultPortfolio', key: 'defaultPortfolio', width: 90, align: 'center' },
   { title: '创建时间', dataIndex: 'createTime', key: 'createTime', width: 165 },

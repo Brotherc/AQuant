@@ -109,12 +109,12 @@ const emit = defineEmits<{
 }>();
 
 const columns: TableColumnType<PortfolioImportBatchVO>[] = [
-  { title: '批次号', dataIndex: 'batchNo', key: 'batchNo', width: 80 },
+  { title: '批次号', dataIndex: 'batchNo', key: 'batchNo', width: 80, align: 'center' },
   { title: '所属账户', dataIndex: 'accountName', key: 'accountName', width: 140 },
-  { title: '导入类型', dataIndex: 'sourceType', key: 'sourceType', width: 100 },
+  { title: '导入类型', dataIndex: 'sourceType', key: 'sourceType', width: 100, align: 'center' },
   { title: '文件名', dataIndex: 'fileName', key: 'fileName', width: 180 },
-  { title: '导入统计', dataIndex: 'rows', key: 'rows', width: 120 },
-  { title: '状态', dataIndex: 'status', key: 'status', width: 110 },
+  { title: '导入统计', dataIndex: 'rows', key: 'rows', width: 120, align: 'right' },
+  { title: '状态', dataIndex: 'status', key: 'status', width: 110, align: 'center' },
   { title: '错误说明', dataIndex: 'errorMessage', key: 'errorMessage', ellipsis: true },
   { title: '导入时间', dataIndex: 'createdAt', key: 'createdAt', width: 160 },
   { title: '操作', dataIndex: 'action', key: 'action', width: 140, align: 'center', fixed: 'right' }

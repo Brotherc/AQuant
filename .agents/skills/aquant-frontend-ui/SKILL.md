@@ -58,6 +58,7 @@ description: AQuant 前端样式与交互统一规范，覆盖表格、操作列
 - **可整行点击的表格**：如“左表右详情”列表中整行支持点击时，直接给 `<a-table>` 添加全局工具类 `class="table-clickable-rows"`，不再在页面局部手写 `cursor: pointer`。
 - **横向滚动**：全局已通过 `.ant-table-content { overflow-x: auto; }` 兜底防止普通表格横向撑破容器；凡使用 `fixed: 'right'` / `fixed: 'left'` 固定列时，仍必须显式设置 `:scroll="{ x: 'max-content' }"`（或明确像素宽度）以激活 AntD 固定列逻辑。
 - **「股票 / 标的」列统一**：全站表格中凡展示股票/标的名称与代码，统一合并为单列双行并复用 `src/styles/antd-apple.css` 全局 `.table-stock-cell`（名称在上 `.table-stock-cell__name` `13px / 600 / #0f172a`、代码在下 `.table-stock-cell__code` `12px / 400 / #64748b / tabular-nums`），禁止拆成「股票代码」「股票名称」两列、代码在上名称在下或在表格代码外再包裹 `<a-tag>`。
+- **列对齐统一**：文本类（股票/标的、账户、券商、文件名、行业、时间、备注、结论）左对齐；一切数值类（价格、金额、现金余额、数量、持股数、市值、占净值比、涨跌幅、收益率、胜率、交易次数、显著性、动量/MACD/基本面指标）强制 `align: 'right'`；短标签与状态类（序号、批次号、状态、连通性、类型/信号/可靠度/评分/仓位层级/本位币）及操作列强制 `align: 'center'`。
 
 ## 3. 弹窗与交互规范
 

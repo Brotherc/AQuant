@@ -246,23 +246,23 @@ const pagination = createTablePagination(10);
 const columns = computed(() => {
   const result: any[] = [
     { title: '股票', dataIndex: 'name', key: 'stock', width: 140 },
-    { title: '最新价', dataIndex: 'latestPrice', key: 'latestPrice', sorter: true },
-    { title: '价格区间', dataIndex: 'pir', key: 'pir', sorter: true },
+    { title: '最新价', dataIndex: 'latestPrice', key: 'latestPrice', align: 'right', sorter: true },
+    { title: '价格区间', dataIndex: 'pir', key: 'pir', align: 'right', sorter: true },
   ];
   if (analysisMode.value === 'signal') {
     result.push(
-      { title: 'DIF', dataIndex: 'dif', key: 'dif', sorter: true },
-      { title: 'DEA', dataIndex: 'dea', key: 'dea', sorter: true },
-      { title: 'MACD柱', dataIndex: 'macdHistogram', key: 'macdHistogram', sorter: true },
-      { title: '交易信号', dataIndex: 'signal', key: 'signal', width: 100 },
+      { title: 'DIF', dataIndex: 'dif', key: 'dif', align: 'right', sorter: true },
+      { title: 'DEA', dataIndex: 'dea', key: 'dea', align: 'right', sorter: true },
+      { title: 'MACD柱', dataIndex: 'macdHistogram', key: 'macdHistogram', align: 'right', sorter: true },
+      { title: '交易信号', dataIndex: 'signal', key: 'signal', align: 'center', width: 100 },
     );
   } else {
     result.push(
-      { title: '交易次数', dataIndex: 'tradeCount', key: 'tradeCount', sorter: true },
-      { title: '胜率', dataIndex: 'winRate', key: 'winRate', sorter: true },
-      { title: '显著性(p)', dataIndex: 'pValue', key: 'pValue', sorter: true },
-      { title: '可靠度', dataIndex: 'reliability', key: 'reliability' },
-      { title: '累计收益率', dataIndex: 'totalReturn', key: 'totalReturn', sorter: true, defaultSortOrder: 'descend' },
+      { title: '交易次数', dataIndex: 'tradeCount', key: 'tradeCount', align: 'right', sorter: true },
+      { title: '胜率', dataIndex: 'winRate', key: 'winRate', align: 'right', sorter: true },
+      { title: '显著性(p)', dataIndex: 'pValue', key: 'pValue', align: 'right', sorter: true },
+      { title: '可靠度', dataIndex: 'reliability', key: 'reliability', align: 'center' },
+      { title: '累计收益率', dataIndex: 'totalReturn', key: 'totalReturn', align: 'right', sorter: true, defaultSortOrder: 'descend' },
     );
   }
   result.push({ title: '操作', key: 'operation', width: analysisMode.value === 'backtest' ? 168 : 95, align: 'center', fixed: 'right' });
