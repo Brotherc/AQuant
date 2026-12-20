@@ -118,18 +118,20 @@
             <span class="table-cell-strong" :class="getValueClass(text)">{{ formatPercent(text) }}</span>
           </template>
           <template v-else-if="column.key === 'winRate'">
-            {{ text != null ? `${(text * 100).toFixed(1)}%` : '-' }}
+            <span v-if="text != null">{{ (text * 100).toFixed(1) }}%</span>
+            <span v-else class="text-muted">-</span>
           </template>
           <template v-else-if="column.key === 'pValue'">
-            <span :class="{ 'value-up': text != null && text < 0.05 }">
-              {{ text != null ? text.toFixed(4) : '-' }}
+            <span v-if="text != null" :class="{ 'value-up': text < 0.05 }">
+              {{ text.toFixed(4) }}
             </span>
+            <span v-else class="text-muted">-</span>
           </template>
           <template v-else-if="column.key === 'reliability'">
             <a-tag v-if="text" :bordered="false" :color="getReliabilityColor(text)">
               {{ text }}
             </a-tag>
-            <span v-else>-</span>
+            <span v-else class="text-muted">-</span>
           </template>
           <template v-else-if="column.key === 'operation'">
             <a-space :size="8">

@@ -31,7 +31,7 @@
 
         <!-- 导入类型 -->
         <template v-else-if="column.dataIndex === 'sourceType'">
-          <a-tag>文件导入</a-tag>
+          <a-tag :bordered="false">文件导入</a-tag>
         </template>
 
         <!-- 文件名 -->

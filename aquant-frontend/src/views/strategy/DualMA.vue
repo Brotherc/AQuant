@@ -136,19 +136,23 @@
             </template>
             <template v-if="column.key === 'totalReturn'">
               <span
+                v-if="text != null"
                 class="table-cell-strong"
                 :class="text > 0 ? 'price-up' : (text < 0 ? 'price-down' : 'price-neutral')"
               >
-                {{ text > 0 ? '+' : '' }}{{ text != null ? (text * 100).toFixed(2) + '%' : '-' }}
+                {{ text > 0 ? '+' : '' }}{{ (text * 100).toFixed(2) }}%
               </span>
+              <span v-else class="text-muted">-</span>
             </template>
             <template v-if="column.key === 'winRate'">
-              <span>{{ text != null ? (text * 100).toFixed(1) + '%' : '-' }}</span>
+              <span v-if="text != null">{{ (text * 100).toFixed(1) }}%</span>
+              <span v-else class="text-muted">-</span>
             </template>
             <template v-if="column.key === 'pValue'">
-              <span :class="{ 'price-up': text != null && text < 0.05 }">
-                {{ text != null ? text.toFixed(4) : '-' }}
+              <span v-if="text != null" :class="{ 'price-up': text < 0.05 }">
+                {{ text.toFixed(4) }}
               </span>
+              <span v-else class="text-muted">-</span>
             </template>
             <template v-if="column.key === 'reliability'">
               <a-tag
@@ -158,7 +162,7 @@
               >
                 {{ text }}
               </a-tag>
-              <span v-else>-</span>
+              <span v-else class="text-muted">-</span>
             </template>
             <template v-if="column.key === 'operation'">
               <a-space :size="8">

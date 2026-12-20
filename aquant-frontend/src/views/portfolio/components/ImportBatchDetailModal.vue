@@ -33,7 +33,7 @@
         </template>
 
         <template v-else-if="column.dataIndex === 'tradeType'">
-          <a-tag :color="tradeTypeColor(record.tradeType)">
+          <a-tag :color="tradeTypeColor(record.tradeType)" :bordered="false">
             {{ TRADE_TYPE_LABELS[record.tradeType as TradeType] || record.tradeType }}
           </a-tag>
         </template>
@@ -67,9 +67,10 @@
         </template>
 
         <template v-else-if="column.dataIndex === 'status'">
-          <a-tag :color="record.status === 'REVERSED' ? 'default' : 'green'">
-            {{ record.status === 'REVERSED' ? '已冲正' : '正常' }}
-          </a-tag>
+          <a-badge
+            :status="record.status === 'REVERSED' ? 'default' : 'success'"
+            :text="record.status === 'REVERSED' ? '已冲正' : '正常'"
+          />
         </template>
       </template>
     </a-table>

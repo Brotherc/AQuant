@@ -21,7 +21,7 @@
       >
         <template #bodyCell="{ column, record }">
           <template v-if="column.dataIndex === 'accountType'">
-            <a-tag>
+            <a-tag :bordered="false">
               {{ ACCOUNT_TYPE_LABELS[record.accountType as AccountType] || '证券账户' }}
             </a-tag>
           </template>

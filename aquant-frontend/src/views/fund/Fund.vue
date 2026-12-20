@@ -271,7 +271,7 @@
                         >
                           查看公告
                         </a-button>
-                        <span v-else>-</span>
+                        <span v-else class="text-muted">-</span>
                       </template>
                     </template>
                   </a-table>
@@ -297,10 +297,22 @@
                         </div>
                       </template>
                       <template v-else-if="column.dataIndex === 'netValueRatio'">
-                        <span class="table-cell-strong">{{ record.netValueRatio }}%</span>
+                        <span v-if="record.netValueRatio != null" class="table-cell-strong">
+                          {{ Number(record.netValueRatio).toFixed(2) }}%
+                        </span>
+                        <span v-else class="text-muted">-</span>
+                      </template>
+                      <template v-else-if="column.dataIndex === 'holdShares'">
+                        <span v-if="record.holdShares != null">
+                          {{ Number(record.holdShares).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}
+                        </span>
+                        <span v-else class="text-muted">-</span>
                       </template>
                       <template v-else-if="column.dataIndex === 'marketValue'">
-                        {{ record.marketValue != null ? record.marketValue + ' 万元' : '-' }}
+                        <span v-if="record.marketValue != null">
+                          {{ Number(record.marketValue).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }} 万元
+                        </span>
+                        <span v-else class="text-muted">-</span>
                       </template>
                     </template>
                   </a-table>

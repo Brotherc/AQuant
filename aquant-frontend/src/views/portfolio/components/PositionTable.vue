@@ -59,7 +59,7 @@
           <span v-if="record.latestPrice !== null && record.latestPrice !== undefined" class="num-font">
             {{ formatPrice(record.latestPrice) }}
           </span>
-          <span v-else class="text-muted">--</span>
+          <span v-else class="text-muted">-</span>
         </template>
 
         <!-- 保本价 -->
@@ -67,7 +67,7 @@
           <span v-if="record.keepCostPrice !== null && record.keepCostPrice !== undefined" class="num-font">
             {{ formatPrice(record.keepCostPrice) }}
           </span>
-          <span v-else class="text-muted">--</span>
+          <span v-else class="text-muted">-</span>
         </template>
 
         <!-- 持仓市值 -->
@@ -75,7 +75,7 @@
           <span v-if="record.marketValue !== null && record.marketValue !== undefined" class="num-font">
             {{ formatMoney(record.marketValue) }}
           </span>
-          <span v-else class="text-muted">--</span>
+          <span v-else class="text-muted">-</span>
         </template>
 
         <!-- 持仓成本 -->
@@ -92,7 +92,7 @@
           >
             {{ formatSignedMoney(record.unrealizedProfit) }}
           </span>
-          <span v-else class="text-muted">--</span>
+          <span v-else class="text-muted">-</span>
         </template>
 
         <!-- 收益率 -->
@@ -104,7 +104,7 @@
           >
             {{ formatSignedRate(record.unrealizedProfitRate) }}
           </span>
-          <span v-else class="text-muted">--</span>
+          <span v-else class="text-muted">-</span>
         </template>
 
         <!-- 当日盈亏 -->
@@ -116,7 +116,7 @@
           >
             {{ formatSignedMoney(record.dayIncome) }}
           </span>
-          <span v-else class="text-muted">--</span>
+          <span v-else class="text-muted">-</span>
         </template>
 
         <!-- 当日盈亏比例 -->
@@ -128,7 +128,7 @@
           >
             {{ formatSignedRate(record.dayIncomeRate) }}
           </span>
-          <span v-else class="text-muted">--</span>
+          <span v-else class="text-muted">-</span>
         </template>
 
         <!-- 仓位占比 -->
@@ -136,7 +136,7 @@
           <span v-if="record.positionRatio !== null && record.positionRatio !== undefined" class="num-font">
             {{ Number(record.positionRatio).toFixed(2) }}%
           </span>
-          <span v-else class="text-muted">--</span>
+          <span v-else class="text-muted">-</span>
         </template>
 
         <!-- 操作 -->

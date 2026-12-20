@@ -149,7 +149,7 @@
 
         <!-- 状态 -->
         <template v-else-if="column.dataIndex === 'status'">
-          <a-tag color="green" :bordered="false">正常</a-tag>
+          <a-badge status="success" text="正常" />
         </template>
 
         <!-- 来源 -->
@@ -159,9 +159,10 @@
 
         <!-- 备注 -->
         <template v-else-if="column.dataIndex === 'remark'">
-          <span class="table-cell-secondary" :title="record.remark || record.memo">
-            {{ record.remark || record.memo || '-' }}
+          <span v-if="record.remark || record.memo" class="table-cell-secondary" :title="record.remark || record.memo">
+            {{ record.remark || record.memo }}
           </span>
+          <span v-else class="text-muted">-</span>
         </template>
 
         <!-- 操作 -->
