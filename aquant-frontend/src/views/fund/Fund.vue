@@ -297,7 +297,7 @@
                         </div>
                       </template>
                       <template v-else-if="column.dataIndex === 'netValueRatio'">
-                        <span style="font-weight: 600; color: #0f172a;">{{ record.netValueRatio }}%</span>
+                        <span class="table-cell-strong">{{ record.netValueRatio }}%</span>
                       </template>
                       <template v-else-if="column.dataIndex === 'marketValue'">
                         {{ record.marketValue != null ? record.marketValue + ' 万元' : '-' }}

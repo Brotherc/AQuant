@@ -122,7 +122,7 @@
               <span :class="getPositionClass(text)">{{ formatPosition(text) }}</span>
             </template>
             <template v-else-if="column.key === 'totalReturn'">
-              <span :class="getValueClass(text)">{{ formatPercent(text) }}</span>
+              <span class="table-cell-strong" :class="getValueClass(text)">{{ formatPercent(text) }}</span>
             </template>
             <template v-else-if="column.key === 'winRate'">
               {{ text != null ? `${(text * 100).toFixed(1)}%` : '-' }}

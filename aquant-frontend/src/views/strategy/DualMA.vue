@@ -135,7 +135,10 @@
               </a-tag>
             </template>
             <template v-if="column.key === 'totalReturn'">
-              <span :style="{ color: text > 0 ? '#EF4444' : (text < 0 ? '#10B981' : 'inherit') }">
+              <span
+                class="table-cell-strong"
+                :class="text > 0 ? 'price-up' : (text < 0 ? 'price-down' : 'price-neutral')"
+              >
                 {{ text > 0 ? '+' : '' }}{{ text != null ? (text * 100).toFixed(2) + '%' : '-' }}
               </span>
             </template>
@@ -143,7 +146,7 @@
               <span>{{ text != null ? (text * 100).toFixed(1) + '%' : '-' }}</span>
             </template>
             <template v-if="column.key === 'pValue'">
-              <span :style="{ color: text != null && text < 0.05 ? '#EF4444' : 'inherit' }">
+              <span :class="{ 'price-up': text != null && text < 0.05 }">
                 {{ text != null ? text.toFixed(4) : '-' }}
               </span>
             </template>

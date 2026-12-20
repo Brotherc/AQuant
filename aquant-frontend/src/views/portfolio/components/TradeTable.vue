@@ -84,12 +84,12 @@
       <template #bodyCell="{ column, record }">
         <!-- 交易时间 -->
         <template v-if="column.dataIndex === 'tradeTime'">
-          <span class="trade-time-text">{{ formatTradeTime(record) }}</span>
+          <span class="time-text">{{ formatTradeTime(record) }}</span>
         </template>
 
         <!-- 所属账户 -->
         <template v-else-if="column.dataIndex === 'accountName'">
-          <span class="account-name-text">{{ record.accountName || getAccountName(record.accountId) }}</span>
+          <span>{{ record.accountName || getAccountName(record.accountId) }}</span>
         </template>
 
         <!-- 交易类型 -->
@@ -127,7 +127,7 @@
         <!-- 发生金额 -->
         <template v-else-if="column.dataIndex === 'amount'">
           <span
-            class="num-font"
+            class="table-cell-strong num-font"
             :class="getAmountClass(record.tradeType)"
           >
             {{ formatAmountWithSign(record) }}
@@ -154,12 +154,12 @@
 
         <!-- 来源 -->
         <template v-else-if="column.dataIndex === 'source'">
-          <span class="source-label">{{ formatSource(record.source) }}</span>
+          <span class="table-cell-secondary">{{ formatSource(record.source) }}</span>
         </template>
 
         <!-- 备注 -->
         <template v-else-if="column.dataIndex === 'remark'">
-          <span class="remark-text" :title="record.remark || record.memo">
+          <span class="table-cell-secondary" :title="record.remark || record.memo">
             {{ record.remark || record.memo || '-' }}
           </span>
         </template>
@@ -380,7 +380,7 @@ const getTypeTagColor = (type?: TradeType | string): string => {
 
 const getAmountClass = (tradeType?: TradeType | string): string => {
   if (tradeType === 'BUY' || tradeType === 'TRANSFER_OUT' || tradeType === 'CASH_WITHDRAW') {
-    return 'amount-buy';
+    return 'price-up';
   }
   if (
     tradeType === 'SELL' ||
@@ -388,9 +388,9 @@ const getAmountClass = (tradeType?: TradeType | string): string => {
     tradeType === 'INTEREST' ||
     tradeType === 'CASH_DEPOSIT'
   ) {
-    return 'amount-sell';
+    return 'price-down';
   }
-  return 'amount-neutral';
+  return 'price-neutral';
 };
 
 const formatAmountWithSign = (record: PortfolioTradeVO): string => {
@@ -466,35 +466,6 @@ const formatSource = (source?: string): string => {
   }
 }
 
-.trade-time-text {
-  font-family: var(--font-family-num);
-  font-variant-numeric: tabular-nums;
-  font-size: 12px;
-  color: #64748b;
-}
-
-.account-name-text {
-  font-size: 13px;
-  color: #1e293b;
-}
-
-.num-font {
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.amount-buy {
-  color: #ef4444;
-}
-
-.amount-sell {
-  color: #10b981;
-}
-
-.amount-neutral {
-  color: #10b981;
-}
-
 .fee-underline-text {
   font-family: var(--font-family-num);
   font-variant-numeric: tabular-nums;
@@ -502,16 +473,6 @@ const formatSource = (source?: string): string => {
   color: #64748b;
   text-decoration: underline;
   cursor: help;
-}
-
-.source-label {
-  font-size: 12px;
-  color: #64748b;
-}
-
-.remark-text {
-  font-size: 12px;
-  color: #64748b;
 }
 
 </style>

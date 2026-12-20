@@ -21,12 +21,12 @@
       <template #bodyCell="{ column, record }">
         <!-- 批次号 -->
         <template v-if="column.dataIndex === 'batchNo'">
-          <span class="batch-num-text">{{ record.id || record.batchNo || '1' }}</span>
+          <span class="font-num">{{ record.id || record.batchNo || '1' }}</span>
         </template>
 
         <!-- 所属账户 -->
         <template v-else-if="column.dataIndex === 'accountName'">
-          <span class="account-name-text">{{ record.accountName || getAccountName(record.accountId) }}</span>
+          <span>{{ record.accountName || getAccountName(record.accountId) }}</span>
         </template>
 
         <!-- 导入类型 -->
@@ -36,7 +36,7 @@
 
         <!-- 文件名 -->
         <template v-else-if="column.dataIndex === 'fileName'">
-          <span class="file-name-text">{{ record.sourceFileName || record.fileName || '资金流水.xlsx' }}</span>
+          <span>{{ record.sourceFileName || record.fileName || '资金流水.xlsx' }}</span>
         </template>
 
         <!-- 导入统计 -->
@@ -158,27 +158,6 @@ const handleReverse = async (batchIdOrNo: number | string) => {
   font-size: 15px;
   font-weight: 600;
   color: #0f172a;
-}
-
-.batch-num-text {
-  font-weight: 600;
-  color: #0f172a;
-  font-family: var(--font-family-num);
-  font-variant-numeric: tabular-nums;
-}
-
-.account-name-text {
-  font-size: 13px;
-  color: #1e293b;
-}
-
-.file-name-text {
-  font-size: 13px;
-  color: #0f172a;
-}
-
-.num-font {
-  font-size: 13px;
 }
 
 .error-msg-text {

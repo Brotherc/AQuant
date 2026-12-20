@@ -185,6 +185,19 @@
   white-space: nowrap;
 }
 
+/* 表格单元格文字层级（默认 td 为常规正文：13px / 400 / #0f172a） */
+.table-cell-strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.table-cell-secondary {
+  font-size: 12px;
+  font-weight: 400;
+  color: #64748b;
+}
+
 /* 表格展开按钮 - 浅色主题 */
 .ant-table-row-expand-icon {
   color: var(--color-text-secondary) !important;

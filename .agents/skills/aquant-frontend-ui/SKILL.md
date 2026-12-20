@@ -59,6 +59,7 @@ description: AQuant 前端样式与交互统一规范，覆盖表格、操作列
 - **横向滚动**：全局已通过 `.ant-table-content { overflow-x: auto; }` 兜底防止普通表格横向撑破容器；凡使用 `fixed: 'right'` / `fixed: 'left'` 固定列时，仍必须显式设置 `:scroll="{ x: 'max-content' }"`（或明确像素宽度）以激活 AntD 固定列逻辑。
 - **「股票 / 标的」列统一**：全站表格中凡展示股票/标的名称与代码，统一合并为单列双行并复用 `src/styles/antd-apple.css` 全局 `.table-stock-cell`（名称在上 `.table-stock-cell__name` `13px / 600 / #0f172a`、代码在下 `.table-stock-cell__code` `12px / 400 / #64748b / tabular-nums`），禁止拆成「股票代码」「股票名称」两列、代码在上名称在下或在表格代码外再包裹 `<a-tag>`。
 - **列对齐统一**：文本类（股票/标的、账户、券商、文件名、行业、时间、备注、结论）左对齐；一切数值类（价格、金额、现金余额、数量、持股数、市值、占净值比、涨跌幅、收益率、胜率、交易次数、显著性、动量/MACD/基本面指标）强制 `align: 'right'`；短标签与状态类（序号、批次号、状态、连通性、类型/信号/可靠度/评分/仓位层级/本位币）及操作列强制 `align: 'center'`。
+- **单元格文字层级**：统一收敛为 3 个清晰层级——① **强调主数据**（`.table-cell-strong`：`13px / 600 / #0f172a`，盈亏/收益率叠加 `.price-up/.price-down/.price-neutral`）；② **常规正文与普通数值**（直接沿用全局 `td` 默认 `13px / 400 / #0f172a`，不再在局部给 `.num-font` 或 `.metric-value` 加粗）；③ **次要辅助信息**（`.table-cell-secondary`：`12px / 400 / #64748b`，时间戳用 `.time-text`；空值占位符用 `.text-muted` `#94a3b8`）。禁止在表格单元格内联 `style` 写死字重或涨跌颜色。
 
 ## 3. 弹窗与交互规范
 

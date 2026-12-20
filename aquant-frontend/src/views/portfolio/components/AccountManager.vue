@@ -27,17 +27,17 @@
           </template>
 
           <template v-else-if="column.dataIndex === 'brokerCode'">
-            <span class="text-muted">{{ record.brokerCode || getBrokerCode(record.brokerName) }}</span>
+            <span class="table-cell-secondary">{{ record.brokerCode || getBrokerCode(record.brokerName) }}</span>
           </template>
 
           <template v-else-if="column.dataIndex === 'syncMode'">
-            <span class="text-muted">
+            <span>
               {{ SYNC_MODE_LABELS[record.syncMode as SyncMode] || '手动导入' }}
             </span>
           </template>
 
           <template v-else-if="column.dataIndex === 'cashBalance'">
-            <span class="cash-balance-text">{{ formatAccountCash(record.id) }}</span>
+            <span class="table-cell-strong font-num">{{ formatAccountCash(record.id) }}</span>
           </template>
 
           <template v-else-if="column.dataIndex === 'action'">
@@ -471,13 +471,5 @@ const handleSaveCash = async () => {
   color: #94a3b8;
   font-size: 12px;
   margin-left: 4px;
-}
-
-.cash-balance-text {
-  font-family: var(--font-family-num);
-  font-variant-numeric: tabular-nums;
-  font-size: 13px;
-  font-weight: 600;
-  color: #0f172a;
 }
 </style>

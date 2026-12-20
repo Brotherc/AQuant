@@ -87,7 +87,7 @@
         <template v-else-if="column.dataIndex === 'unrealizedProfit'">
           <span
             v-if="record.unrealizedProfit !== null && record.unrealizedProfit !== undefined"
-            class="num-font"
+            class="table-cell-strong num-font"
             :class="getProfitClass(record.unrealizedProfit)"
           >
             {{ formatSignedMoney(record.unrealizedProfit) }}
@@ -99,7 +99,7 @@
         <template v-else-if="column.dataIndex === 'unrealizedProfitRate'">
           <span
             v-if="record.unrealizedProfitRate !== null && record.unrealizedProfitRate !== undefined"
-            class="num-font"
+            class="table-cell-strong num-font"
             :class="getProfitClass(record.unrealizedProfitRate)"
           >
             {{ formatSignedRate(record.unrealizedProfitRate) }}
@@ -111,7 +111,7 @@
         <template v-else-if="column.dataIndex === 'dayIncome'">
           <span
             v-if="record.dayIncome !== null && record.dayIncome !== undefined"
-            class="num-font"
+            class="table-cell-strong num-font"
             :class="getProfitClass(record.dayIncome)"
           >
             {{ formatSignedMoney(record.dayIncome) }}
@@ -123,7 +123,7 @@
         <template v-else-if="column.dataIndex === 'dayIncomeRate'">
           <span
             v-if="record.dayIncomeRate !== null && record.dayIncomeRate !== undefined"
-            class="num-font"
+            class="table-cell-strong num-font"
             :class="getProfitClass(record.dayIncomeRate)"
           >
             {{ formatSignedRate(record.dayIncomeRate) }}
@@ -369,12 +369,6 @@ const getProfitClass = (val?: number | null): string => {
 
 .custom-search-input {
   width: 220px;
-}
-
-.num-font {
-  font-size: 13px;
-  font-weight: 500;
-  color: #1e293b;
 }
 
 </style>
