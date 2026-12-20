@@ -175,7 +175,7 @@
           <div class="stock-title-row">
             <span class="main-stock-name">{{ selectedFund.fundName }}</span>
             <span class="main-stock-code">{{ selectedFund.fundCode }}</span>
-            <a-tag color="blue">{{ selectedFund.fundType }}</a-tag>
+            <a-tag color="blue" :bordered="false">{{ selectedFund.fundType }}</a-tag>
           </div>
           <div class="fund-quick-metrics">
             <span class="metric-item">
@@ -195,15 +195,20 @@
 
         <div class="header-right">
           <!-- 官方渠道状态胶囊 -->
-          <div class="official-limit-capsule" v-if="selectedFund.officialPurchaseStatus">
-            <span class="capsule-label">{{ selectedFund.officialPurchaseSourceName || '官方直销' }}:</span>
-            <span
-              class="capsule-status"
-              :class="getLimitStatusClass(selectedFund)"
-            >
-              {{ formatOfficialLimit(selectedFund.officialPurchaseStatus, selectedFund.officialPurchaseLimitAmount, 'CNY', 'PURCHASE') }}
-            </span>
-          </div>
+          <a-tooltip
+            v-if="selectedFund.officialPurchaseStatus"
+            :title="selectedFund.officialPurchaseEffectiveDate ? `生效日期：${selectedFund.officialPurchaseEffectiveDate}` : ''"
+          >
+            <div class="official-limit-capsule">
+              <span class="capsule-label">{{ selectedFund.officialPurchaseSourceName || '官方直销' }}:</span>
+              <span
+                class="capsule-status"
+                :class="getLimitStatusClass(selectedFund)"
+              >
+                {{ formatOfficialLimit(selectedFund.officialPurchaseStatus, selectedFund.officialPurchaseLimitAmount, 'CNY', 'PURCHASE') }}
+              </span>
+            </div>
+          </a-tooltip>
 
           <!-- 加入自选按钮 -->
           <a-button
@@ -220,9 +225,8 @@
         </div>
       </div>
 
-      <!-- 下部区域：左侧图表+持仓/额度Tab + 右侧基金档案看板 -->
+      <!-- 下部区域：净值走势图 + 额度/持仓明细 Tab -->
       <div class="stock-main-body" v-if="selectedFund">
-        <!-- 左侧核心主内容区 -->
         <div class="fund-main-content">
           <!-- 上方：净值走势图 -->
           <div class="fund-chart-card">
@@ -319,55 +323,6 @@
                 </div>
               </a-tab-pane>
             </a-tabs>
-          </div>
-        </div>
-
-        <!-- 右侧基金档案看板 -->
-        <div class="market-quotes-panel">
-          <div class="quotes-panel-title">基金档案</div>
-          <div class="quotes-list">
-            <div class="quotes-item">
-              <span class="quote-label">基金代码</span>
-              <span class="quote-value">{{ selectedFund.fundCode }}</span>
-            </div>
-            <div class="quotes-item">
-              <span class="quote-label">基金类型</span>
-              <span class="quote-value">{{ selectedFund.fundType }}</span>
-            </div>
-            <div class="quotes-item">
-              <span class="quote-label">购买起点</span>
-              <span class="quote-value">{{ selectedFund.purchaseStartAmount != null ? formatAmount(selectedFund.purchaseStartAmount) : '-' }}</span>
-            </div>
-            <div class="quotes-item">
-              <span class="quote-label">每日限额</span>
-              <span class="quote-value">{{ selectedFund.dailyLimitAmount != null ? formatAmount(selectedFund.dailyLimitAmount) : '不限' }}</span>
-            </div>
-            <div class="quotes-item">
-              <span class="quote-label">申购费率</span>
-              <span class="quote-value">{{ selectedFund.feeRate != null ? selectedFund.feeRate + '%' : '-' }}</span>
-            </div>
-            <div class="quotes-item" v-if="selectedFund.latestNetValueReportDate">
-              <span class="quote-label">净值日期</span>
-              <span class="quote-value quote-time">{{ selectedFund.latestNetValueReportDate }}</span>
-            </div>
-            <div class="quotes-item" v-if="selectedFund.officialPurchaseSourceName">
-              <span class="quote-label">官方渠道</span>
-              <span class="quote-value">{{ selectedFund.officialPurchaseSourceName }}</span>
-            </div>
-            <div class="quotes-item" v-if="selectedFund.officialPurchaseStatus">
-              <span class="quote-label">官方状态</span>
-              <span class="quote-value" :class="getLimitStatusClass(selectedFund)">
-                {{ selectedFund.officialPurchaseStatus === 'LIMITED' ? '限额申购' : selectedFund.officialPurchaseStatus === 'SUSPENDED' ? '暂停申购' : '开放申购' }}
-              </span>
-            </div>
-            <div class="quotes-item" v-if="selectedFund.officialPurchaseLimitAmount != null">
-              <span class="quote-label">官方限额</span>
-              <span class="quote-value">{{ formatAmount(selectedFund.officialPurchaseLimitAmount) }}</span>
-            </div>
-            <div class="quotes-item" v-if="selectedFund.officialPurchaseEffectiveDate">
-              <span class="quote-label">生效日期</span>
-              <span class="quote-value quote-time">{{ selectedFund.officialPurchaseEffectiveDate }}</span>
-            </div>
           </div>
         </div>
       </div>
@@ -1010,26 +965,6 @@ onMounted(() => {
 .tab-table-container {
   height: 100%;
   overflow-y: auto;
-}
-
-/* 右侧基金档案看板微调 */
-.market-quotes-panel {
-  padding-left: 16px;
-}
-
-.quotes-list {
-  gap: 10px;
-}
-
-.quotes-item {
-  font-size: 12px;
-}
-
-.quote-value {
-  text-align: right;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .limit-text-warn {
