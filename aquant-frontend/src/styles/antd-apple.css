@@ -198,6 +198,21 @@
   color: #64748b;
 }
 
+/* 自选分组下拉菜单微调（复用原生 a-dropdown + a-menu） */
+.watchlist-btn-caret {
+  font-size: 10px;
+  margin-left: 2px;
+  opacity: 0.7;
+}
+
+.watchlist-menu-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 140px;
+}
+
 /* 表格展开按钮 - 浅色主题 */
 .ant-table-row-expand-icon {
   color: var(--color-text-secondary) !important;
@@ -439,18 +454,32 @@
 }
 
 .ant-select-dropdown {
-  background: var(--color-bg-secondary) !important;
-  border: 1px solid var(--color-border) !important;
-  box-shadow: var(--shadow-lg) !important;
-  border-radius: var(--radius-lg) !important;
-  padding: 0 !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05) !important;
+  border-radius: 8px !important;
+  padding: 4px !important;
   overflow: hidden;
 }
 
 .ant-select-item {
-  color: var(--color-text-primary) !important;
-  border-radius: 0 !important;
-  margin: 0 !important;
+  color: #1e293b !important;
+  border-radius: 6px !important;
+  margin: 2px 0 !important;
+  padding: 6px 12px !important;
+  font-size: 13px !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+.ant-select-item-group {
+  padding: 6px 12px 4px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #94a3b8 !important;
+}
+
+.ant-select-item-option-grouped {
+  padding-inline-start: 12px !important;
 }
 
 .ant-select-item-option-selected {
@@ -927,6 +956,61 @@
 .ant-dropdown .ant-menu-item-divider {
   margin: 4px 0 !important;
   background-color: #f1f5f9 !important;
+}
+
+.ant-dropdown-menu-item-group-title,
+.ant-dropdown .ant-menu-item-group-title {
+  padding: 6px 12px 4px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #94a3b8 !important;
+}
+
+.ant-dropdown-menu-item-group-list,
+.ant-dropdown .ant-menu-item-group-list {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.ant-dropdown-menu-item-group-list .ant-dropdown-menu-item,
+.ant-dropdown .ant-menu-item-group-list .ant-menu-item {
+  padding-left: 12px !important;
+  padding-inline-start: 12px !important;
+}
+
+.ant-dropdown-menu-item-danger,
+.ant-dropdown .ant-menu-item-danger {
+  color: #ef4444 !important;
+}
+
+.ant-dropdown-menu-item-danger:hover,
+.ant-dropdown .ant-menu-item-danger:hover {
+  background: #fef2f2 !important;
+  color: #ef4444 !important;
+}
+
+/* Select 下拉底部操作项（与 Dropdown 菜单项视觉完全对齐） */
+.select-dropdown-divider {
+  margin: 4px 0 !important;
+  border-color: #f1f5f9 !important;
+}
+
+.select-dropdown-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  margin: 2px 0;
+  font-size: 13px;
+  color: #1e293b;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.select-dropdown-action:hover {
+  background: #f8fafc;
+  color: #0f172a;
 }
 
 /* ========================================

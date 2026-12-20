@@ -210,18 +210,12 @@
             </div>
           </a-tooltip>
 
-          <!-- 加入自选按钮 -->
-          <a-button
-            :type="isInWatchlist ? 'default' : 'primary'"
-            @click="showAddWatchlist"
-            :loading="addLoading"
-          >
-            <template #icon>
-              <check-outlined v-if="isInWatchlist" />
-              <plus-outlined v-else />
-            </template>
-            {{ isInWatchlist ? '已自选' : '加自选' }}
-          </a-button>
+          <!-- 加入/管理自选下拉菜单 -->
+          <WatchlistActionDropdown
+            ref="watchlistActionRef"
+            :code="selectedFund.fundCode"
+            asset-type="FUND"
+          />
         </div>
       </div>
 
@@ -330,39 +324,11 @@
       <!-- 无选中基金时空状态 -->
       <a-empty v-else description="请从左侧选择基金查看详情" class="main-terminal-empty" />
     </a-card>
-
-    <!-- 加入自选模态框 -->
-    <a-modal
-      v-model:open="watchlistVisible"
-      title="加入自选"
-      centered
-      destroy-on-close
-      @ok="handleConfirmAdd"
-      :confirm-loading="addLoading"
-    >
-      <a-form layout="vertical">
-        <a-form-item label="选择分组">
-          <a-select
-            v-model:value="targetGroupId"
-            placeholder="请选择自选分组"
-            :loading="watchlistGroupsLoading"
-          >
-            <a-select-option
-              v-for="group in watchlistGroups"
-              :key="group.id"
-              :value="group.id"
-            >
-              {{ group.name }}
-            </a-select-option>
-          </a-select>
-        </a-form-item>
-      </a-form>
-    </a-modal>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed, watch, onMounted } from 'vue';
+import { ref, reactive, watch, onMounted } from 'vue';
 import {
   getFundPage,
   getFundPurchaseLimits,
@@ -374,43 +340,23 @@ import {
   type StockFundPurchaseLimitVO,
   type StockFundPortfolioHoldingVO
 } from '@/api/fund';
-import {
-  getWatchlistGroups,
-  getWatchlistStocks,
-  addStockToWatchlist,
-  type WatchlistGroupVO
-} from '@/api/watchlist';
 import { message } from 'ant-design-vue';
 import FundNetValueChart from './components/FundNetValueChart.vue';
+import WatchlistActionDropdown from '@/components/WatchlistActionDropdown.vue';
 import {
   SearchOutlined,
   SyncOutlined,
   FilterOutlined,
-  SortDescendingOutlined,
-  PlusOutlined,
-  CheckOutlined
+  SortDescendingOutlined
 } from '@ant-design/icons-vue';
 
 // 挂载状态
 const isMounted = ref(false);
 
+const watchlistActionRef = ref<InstanceType<typeof WatchlistActionDropdown> | null>(null);
+
 // 刷新状态与时间
 const lastRefreshTime = ref('');
-
-// 用户登录状态与自选
-const isLoggedIn = ref(!!localStorage.getItem('token'));
-const watchlistGroups = ref<WatchlistGroupVO[]>([]);
-const watchlistStockCodes = ref<Set<string>>(new Set());
-const watchlistVisible = ref(false);
-const addLoading = ref(false);
-const watchlistGroupsLoading = ref(false);
-const targetGroupId = ref<number | undefined>(undefined);
-
-// 判断当前选中的基金是否在自选列表中
-const isInWatchlist = computed(() => {
-  if (!selectedFund.value?.fundCode) return false;
-  return watchlistStockCodes.value.has(selectedFund.value.fundCode);
-});
 
 // 搜索参数
 const queryParams = reactive<FundInfoPageReqVO>({
@@ -625,85 +571,6 @@ watch(selectedFund, async (newVal) => {
   }
 });
 
-// 加载自选分组及所有自选基金代码
-const fetchWatchlistStockCodes = async () => {
-  if (!isLoggedIn.value) return;
-  try {
-    const res = await getWatchlistGroups('FUND');
-    if (res.data.success && res.data.data) {
-      watchlistGroups.value = res.data.data;
-      const codes = new Set<string>();
-      await Promise.all(
-        res.data.data.map(async (g) => {
-          try {
-            const stockRes = await getWatchlistStocks(g.id);
-            if (stockRes.data.success && stockRes.data.data) {
-              stockRes.data.data.forEach(s => codes.add(s.stockCode));
-            }
-          } catch (e) {
-            // ignore
-          }
-        })
-      );
-      watchlistStockCodes.value = codes;
-    }
-  } catch (error) {
-    console.error('Failed to fetch watchlist:', error);
-  }
-};
-
-// 弹出加入自选弹窗
-const showAddWatchlist = async () => {
-  if (!isLoggedIn.value) {
-    message.info('请先登录后再加入自选');
-    return;
-  }
-  if (!selectedFund.value) return;
-
-  targetGroupId.value = watchlistGroups.value[0]?.id;
-  watchlistVisible.value = true;
-
-  if (watchlistGroups.value.length === 0) {
-    watchlistGroupsLoading.value = true;
-    try {
-      const res = await getWatchlistGroups('FUND');
-      if (res.data.success && res.data.data) {
-        watchlistGroups.value = res.data.data;
-        targetGroupId.value = watchlistGroups.value[0]?.id;
-      }
-    } catch (e) {
-      console.error(e);
-    } finally {
-      watchlistGroupsLoading.value = false;
-    }
-  }
-};
-
-// 确认加入自选
-const handleConfirmAdd = async () => {
-  if (!targetGroupId.value || !selectedFund.value) {
-    message.warning('请选择一个自选分组');
-    return;
-  }
-
-  addLoading.value = true;
-  try {
-    const res = await addStockToWatchlist({
-      groupId: targetGroupId.value,
-      stockCode: selectedFund.value.fundCode,
-    });
-    if (res.data.success) {
-      message.success('已成功加入自选');
-      watchlistStockCodes.value.add(selectedFund.value.fundCode);
-      watchlistVisible.value = false;
-    }
-  } catch (error) {
-    console.error(error);
-  } finally {
-    addLoading.value = false;
-  }
-};
-
 // 获取最新同步时间
 const fetchRefreshTime = async () => {
   try {
@@ -720,6 +587,7 @@ const fetchRefreshTime = async () => {
 const handleRefresh = async () => {
   await loadData();
   await fetchRefreshTime();
+  await watchlistActionRef.value?.refresh();
   message.success('基金数据已刷新');
 };
 
@@ -728,7 +596,6 @@ onMounted(() => {
   fetchFundTypes();
   loadData();
   fetchRefreshTime();
-  fetchWatchlistStockCodes();
 });
 </script>
 

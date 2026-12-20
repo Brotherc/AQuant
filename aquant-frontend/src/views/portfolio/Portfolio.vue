@@ -31,8 +31,8 @@
           >
             <template #dropdownRender="{ menuNode: menu }">
               <VNodes :vnodes="menu" />
-              <a-divider class="portfolio-dropdown-divider" />
-              <div class="portfolio-dropdown-footer" @mousedown.prevent @click="openPortfolioManageModal">
+              <a-divider class="select-dropdown-divider" />
+              <div class="select-dropdown-action" @mousedown.prevent @click="openPortfolioManageModal">
                 <setting-outlined />
                 <span>管理组合</span>
               </div>
@@ -741,27 +741,5 @@ const handleBrokerSyncStarted = () => {
 
 .overview-history-section {
   margin-top: 16px;
-}
-
-.portfolio-dropdown-divider {
-  margin: 4px 0;
-  border-color: #f1f5f9 !important;
-}
-
-.portfolio-dropdown-footer {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
-  font-size: 13px;
-  color: #334155;
-  cursor: pointer;
-  border-radius: 4px;
-  transition: background 0.15s, color 0.15s;
-}
-
-.portfolio-dropdown-footer:hover {
-  background: #f1f5f9;
-  color: #0f172a;
 }
 </style>

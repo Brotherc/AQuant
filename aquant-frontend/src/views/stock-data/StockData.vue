@@ -116,18 +116,12 @@
         </div>
 
         <div class="header-right">
-          <!-- 加入自选按钮 -->
-          <a-button
-            :type="isInWatchlist ? 'default' : 'primary'"
-            @click="showAddWatchlist"
-            :loading="addLoading"
-          >
-            <template #icon>
-              <check-outlined v-if="isInWatchlist" />
-              <plus-outlined v-else />
-            </template>
-            {{ isInWatchlist ? '已自选' : '加自选' }}
-          </a-button>
+          <!-- 加入/管理自选下拉菜单 -->
+          <WatchlistActionDropdown
+            ref="watchlistActionRef"
+            :code="selectedStock.code"
+            asset-type="STOCK"
+          />
         </div>
       </div>
 
@@ -192,34 +186,6 @@
       <!-- 无选中股票时空状态 -->
       <a-empty v-else description="请从左侧选择股票查看详情" class="main-terminal-empty" />
     </a-card>
-
-    <!-- 加入自选模态框 -->
-    <a-modal
-      v-model:open="watchlistVisible"
-      title="加入自选"
-      centered
-      destroy-on-close
-      @ok="handleConfirmAdd"
-      :confirm-loading="addLoading"
-    >
-      <a-form layout="vertical">
-        <a-form-item label="选择分组">
-          <a-select
-            v-model:value="targetGroupId"
-            placeholder="请选择自选分组"
-            :loading="watchlistGroupsLoading"
-          >
-            <a-select-option
-              v-for="group in watchlistGroups"
-              :key="group.id"
-              :value="group.id"
-            >
-              {{ group.name }}
-            </a-select-option>
-          </a-select>
-        </a-form-item>
-      </a-form>
-    </a-modal>
   </div>
 </template>
 
@@ -230,22 +196,16 @@ import {
   getStockDailyLatest,
   type StockQuoteVO
 } from '@/api/stock';
-import {
-  getWatchlistGroups,
-  getWatchlistStocks,
-  addStockToWatchlist,
-  type WatchlistGroupVO
-} from '@/api/watchlist';
 import { message } from 'ant-design-vue';
 import StockHistoryChart from './components/StockHistoryChart.vue';
-import { SearchOutlined, SyncOutlined, PlusOutlined, CheckOutlined } from '@ant-design/icons-vue';
+import WatchlistActionDropdown from '@/components/WatchlistActionDropdown.vue';
+import { SearchOutlined, SyncOutlined } from '@ant-design/icons-vue';
 import { formatCurrencyAmount, formatVolume } from '@/utils/format';
 
 // 挂载状态
 const isMounted = ref(false);
 
-// 用户登录状态
-const isLoggedIn = ref(!!localStorage.getItem('token'));
+const watchlistActionRef = ref<InstanceType<typeof WatchlistActionDropdown> | null>(null);
 const refreshLoading = ref(false);
 const lastRefreshTime = ref('');
 
@@ -265,29 +225,6 @@ const pagination = reactive({
 const selectedStock = ref<StockQuoteVO | null>(null);
 const currentStockCode = computed(() => selectedStock.value?.code || '');
 const currentStockName = computed(() => selectedStock.value?.name || '');
-
-// 自选分组与当前股票自选状态缓存
-const watchlistGroups = ref<WatchlistGroupVO[]>([]);
-const watchlistStockCodes = ref<Set<string>>(new Set());
-const watchlistVisible = ref(false);
-const addLoading = ref(false);
-const watchlistGroupsLoading = ref(false);
-const targetGroupId = ref<number | undefined>(undefined);
-
-// 辅助函数：标准化股票代码（提取纯6位数字代码）
-const normalizeCode = (code: string | undefined | null) => {
-  if (!code) return '';
-  const c = code.trim().toLowerCase();
-  return c.length > 6 ? c.substring(c.length - 6) : c;
-};
-
-// 判断当前股票是否在自选股中
-const isInWatchlist = computed(() => {
-  if (!selectedStock.value?.code) return false;
-  const raw = selectedStock.value.code.trim().toLowerCase();
-  const clean = normalizeCode(raw);
-  return watchlistStockCodes.value.has(raw) || watchlistStockCodes.value.has(clean);
-});
 
 // 全局分页数据源
 const filteredStockList = computed(() => dataSource.value);
@@ -314,44 +251,6 @@ const fetchRefreshTime = async () => {
     }
   } catch (error) {
     console.error('Failed to fetch refresh time:', error);
-  }
-};
-
-// 加载自选分组及所有自选股票代码（用于准确判定是否已自选）
-const fetchWatchlistStockCodes = async () => {
-  if (!isLoggedIn.value) return;
-  try {
-    const res = await getWatchlistGroups();
-    if (res.data.success && res.data.data) {
-      watchlistGroups.value = res.data.data;
-      const codes = new Set<string>();
-      // 批量查询各分组自选股票
-      await Promise.all(
-        res.data.data.map(async (g) => {
-          try {
-            const stockRes = await getWatchlistStocks(g.id);
-            if (stockRes.data.success && stockRes.data.data) {
-              stockRes.data.data.forEach(s => {
-                if (s.stockCode) {
-                  const raw = s.stockCode.trim().toLowerCase();
-                  const clean = normalizeCode(raw);
-                  codes.add(raw);
-                  codes.add(clean);
-                  codes.add('sh' + clean);
-                  codes.add('sz' + clean);
-                  codes.add('bj' + clean);
-                }
-              });
-            }
-          } catch (e) {
-            // ignore
-          }
-        })
-      );
-      watchlistStockCodes.value = codes;
-    }
-  } catch (error) {
-    console.error('Failed to fetch watchlist:', error);
   }
 };
 
@@ -411,68 +310,10 @@ const handleRefresh = async () => {
   try {
     await fetchData(true);
     await fetchRefreshTime();
-    await fetchWatchlistStockCodes();
+    await watchlistActionRef.value?.refresh();
     message.success('行情数据已刷新');
   } finally {
     refreshLoading.value = false;
-  }
-};
-
-// 加入自选弹窗
-const showAddWatchlist = async () => {
-  if (!isLoggedIn.value) {
-    message.info('请先登录后再加入自选');
-    return;
-  }
-  if (!selectedStock.value) return;
-
-  targetGroupId.value = watchlistGroups.value[0]?.id;
-  watchlistVisible.value = true;
-
-  if (watchlistGroups.value.length === 0) {
-    watchlistGroupsLoading.value = true;
-    try {
-      const res = await getWatchlistGroups();
-      if (res.data.success) {
-        watchlistGroups.value = res.data.data;
-        targetGroupId.value = watchlistGroups.value[0]?.id;
-      }
-    } catch (e) {
-      console.error(e);
-    } finally {
-      watchlistGroupsLoading.value = false;
-    }
-  }
-};
-
-// 确认加入自选
-const handleConfirmAdd = async () => {
-  if (!targetGroupId.value || !selectedStock.value) {
-    message.warning('请选择一个自选分组');
-    return;
-  }
-
-  addLoading.value = true;
-  try {
-    const res = await addStockToWatchlist({
-      groupId: targetGroupId.value,
-      stockCode: selectedStock.value.code,
-    });
-    if (res.data.success) {
-      message.success('已成功加入自选');
-      const raw = selectedStock.value.code.trim().toLowerCase();
-      const clean = normalizeCode(raw);
-      watchlistStockCodes.value.add(raw);
-      watchlistStockCodes.value.add(clean);
-      watchlistStockCodes.value.add('sh' + clean);
-      watchlistStockCodes.value.add('sz' + clean);
-      watchlistStockCodes.value.add('bj' + clean);
-      watchlistVisible.value = false;
-    }
-  } catch (error) {
-    console.error(error);
-  } finally {
-    addLoading.value = false;
   }
 };
 
@@ -480,7 +321,6 @@ onMounted(() => {
   isMounted.value = true;
   fetchData();
   fetchRefreshTime();
-  fetchWatchlistStockCodes();
 });
 </script>
 
