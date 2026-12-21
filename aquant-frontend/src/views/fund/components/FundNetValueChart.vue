@@ -111,14 +111,14 @@ const cleanDate = (dateStr?: string) => {
   return dateStr.split('T')[0]!.split(' ')[0]!;
 };
 
-const filterDataByRange = (data: StockFundNetValue[]) => {
-  if (timeRange.value === 'ALL' || data.length === 0) return data;
+const getRangeStartIndex = (data: StockFundNetValue[]) => {
+  if (timeRange.value === 'ALL' || data.length === 0) return 0;
 
   const lastDateStr = data[data.length - 1]?.navDate;
-  if (!lastDateStr) return data;
+  if (!lastDateStr) return 0;
 
   const lastDate = new Date(cleanDate(lastDateStr));
-  if (isNaN(lastDate.getTime())) return data;
+  if (isNaN(lastDate.getTime())) return 0;
 
   const targetDate = new Date(lastDate);
   if (timeRange.value === '1M') targetDate.setMonth(targetDate.getMonth() - 1);
@@ -128,28 +128,38 @@ const filterDataByRange = (data: StockFundNetValue[]) => {
   else if (timeRange.value === '3Y') targetDate.setFullYear(targetDate.getFullYear() - 3);
 
   const targetDateStr = targetDate.toISOString().split('T')[0]!;
-  return data.filter(item => {
-    const d = cleanDate(item.navDate);
-    return d >= targetDateStr;
-  });
+  const idx = data.findIndex(item => cleanDate(item.navDate) >= targetDateStr);
+  return idx === -1 ? data.length : idx;
 };
 
 const renderChart = (allData: StockFundNetValue[]) => {
   if (!chartInstance) initChart();
 
-  const data = filterDataByRange(allData);
+  if (allData.length === 0) {
+    chartInstance?.clear();
+    return;
+  }
+
+  // 先基于全量历史净值计算均线，再按所选时间区间切片，避免短区间左侧均线断裂或缺失
+  const allValues = allData.map(item => item.unitNav || 0);
+  const fullMa5 = calculateMA(5, allValues);
+  const fullMa10 = calculateMA(10, allValues);
+  const fullMa20 = calculateMA(20, allValues);
+  const fullMa60 = calculateMA(60, allValues);
+
+  const startIdx = getRangeStartIndex(allData);
+  const data = allData.slice(startIdx);
   if (data.length === 0) {
     chartInstance?.clear();
     return;
   }
 
   const dates = data.map(item => cleanDate(item.navDate));
-  const values = data.map(item => item.unitNav || 0);
-
-  const ma5 = calculateMA(5, values);
-  const ma10 = calculateMA(10, values);
-  const ma20 = calculateMA(20, values);
-  const ma60 = calculateMA(60, values);
+  const values = allValues.slice(startIdx);
+  const ma5 = fullMa5.slice(startIdx);
+  const ma10 = fullMa10.slice(startIdx);
+  const ma20 = fullMa20.slice(startIdx);
+  const ma60 = fullMa60.slice(startIdx);
 
   const lastIdx = data.length - 1;
   if (lastIdx >= 0) {
