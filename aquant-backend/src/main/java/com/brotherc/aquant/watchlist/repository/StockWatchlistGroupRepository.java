@@ -14,6 +14,8 @@ public interface StockWatchlistGroupRepository extends JpaRepository<StockWatchl
 
     List<StockWatchlistGroup> findAllByUserIdAndTypeOrderBySortNoAsc(Long userId, String type);
 
+    List<StockWatchlistGroup> findAllByType(String type);
+
     Optional<StockWatchlistGroup> findById(Long id);
 
     Optional<StockWatchlistGroup> findByIdAndUserId(Long id, Long userId);

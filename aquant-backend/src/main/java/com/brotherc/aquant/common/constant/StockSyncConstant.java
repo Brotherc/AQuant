@@ -37,6 +37,8 @@ public class StockSyncConstant {
 
     public static final String STOCK_FUND_INFO_LATEST = "stock_fund_info_latest";
 
+    public static final String STOCK_FUND_SYNC_SCOPES = "stock_fund_sync_scopes";
+
     public static final String STOCK_FUND_PORTFOLIO_HOLDING_LATEST = "stock_fund_portfolio_holding_latest";
 
     public static final String STOCK_CCB_FUND_PURCHASE_LIMIT_LATEST = "stock_ccb_fund_purchase_limit_latest";

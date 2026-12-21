@@ -1,6 +1,7 @@
 package com.brotherc.aquant.sync.service;
 
 import com.brotherc.aquant.common.constant.StockSyncConstant;
+import com.brotherc.aquant.fund.enums.FundSyncScopeEnum;
 import com.brotherc.aquant.dividend.entity.StockDividend;
 import com.brotherc.aquant.stock.entity.StockQuote;
 import com.brotherc.aquant.stock.entity.StockQuoteHistory;
@@ -325,6 +326,40 @@ public class StockSyncService {
                 .map(Long::parseLong)
                 .map(DateUtils::formatEpochMilli)
                 .orElse("");
+    }
+
+    /**
+     * 获取基金同步范围配置（存储在 stock_sync 表，不存在时自动初始化默认值 OVERSEAS）
+     */
+    public List<FundSyncScopeEnum> getFundSyncScopes() {
+        StockSync stockSync = stockSyncRepository.findByName(StockSyncConstant.STOCK_FUND_SYNC_SCOPES);
+        if (stockSync == null) {
+            stockSync = new StockSync();
+            stockSync.setName(StockSyncConstant.STOCK_FUND_SYNC_SCOPES);
+            stockSync.setValue(FundSyncScopeEnum.OVERSEAS.name());
+            stockSyncRepository.save(stockSync);
+            return List.of(FundSyncScopeEnum.OVERSEAS);
+        }
+        return FundSyncScopeEnum.parseOrDefault(stockSync.getValue());
+    }
+
+    /**
+     * 更新基金同步范围配置（ALL 与其他选项互斥，其余支持多选）
+     */
+    @Transactional(rollbackFor = Exception.class)
+    public List<FundSyncScopeEnum> updateFundSyncScopes(List<FundSyncScopeEnum> scopes) {
+        if (CollectionUtils.isEmpty(scopes)) {
+            throw new IllegalArgumentException("基金同步范围不能为空");
+        }
+        List<FundSyncScopeEnum> normalized = FundSyncScopeEnum.normalize(scopes);
+        StockSync stockSync = stockSyncRepository.findByName(StockSyncConstant.STOCK_FUND_SYNC_SCOPES);
+        if (stockSync == null) {
+            stockSync = new StockSync();
+            stockSync.setName(StockSyncConstant.STOCK_FUND_SYNC_SCOPES);
+        }
+        stockSync.setValue(FundSyncScopeEnum.format(normalized));
+        stockSyncRepository.save(stockSync);
+        return normalized;
     }
 
     @Transactional(rollbackFor = Exception.class)

@@ -5,8 +5,15 @@ import com.brotherc.aquant.common.constant.StockSyncConstant;
 import com.brotherc.aquant.common.exception.ExternalDataNotFoundException;
 import com.brotherc.aquant.industry.entity.StockIndustryBoard;
 import com.brotherc.aquant.fund.entity.StockFundInfo;
+import com.brotherc.aquant.fund.enums.FundSyncScopeEnum;
+import com.brotherc.aquant.portfolio.entity.UserPortfolioPosition;
+import com.brotherc.aquant.portfolio.repository.UserPortfolioPositionRepository;
 import com.brotherc.aquant.portfolio.service.UserPortfolioService;
 import com.brotherc.aquant.stock.entity.StockQuote;
+import com.brotherc.aquant.watchlist.entity.StockWatchlistGroup;
+import com.brotherc.aquant.watchlist.entity.StockWatchlistStock;
+import com.brotherc.aquant.watchlist.repository.StockWatchlistGroupRepository;
+import com.brotherc.aquant.watchlist.repository.StockWatchlistStockRepository;
 import com.brotherc.aquant.sync.entity.StockSync;
 import com.brotherc.aquant.common.enums.CoreIndexEnum;
 import com.brotherc.aquant.integration.akshare.model.*;
@@ -103,6 +110,9 @@ public class StockSyncTask {
     private final StockIndustryBoardHistoryRepository stockIndustryBoardHistoryRepository;
     private final StockFundInfoRepository stockFundInfoRepository;
     private final UserPortfolioService userPortfolioService;
+    private final StockWatchlistGroupRepository stockWatchlistGroupRepository;
+    private final StockWatchlistStockRepository stockWatchlistStockRepository;
+    private final UserPortfolioPositionRepository userPortfolioPositionRepository;
 
     private final AtomicBoolean fundSyncRunning = new AtomicBoolean(false);
 
@@ -951,22 +961,22 @@ public class StockSyncTask {
     }
 
     /**
-     * 手动异步触发所有基金同步（基本信息、历史净值、重仓持仓、官方申购限额）
+     * 手动异步触发基金同步（按 stock_sync 表的 stock_fund_sync_scopes 配置执行）
      *
      * @return true 表示已启动新任务；false 表示当前已有基金同步任务正在执行
      */
     public boolean triggerFundSyncAsync() {
         if (!fundSyncRunning.compareAndSet(false, true)) {
-            log.info("全量基金同步任务正在执行中，忽略重复触发");
+            log.info("基金同步任务正在执行中，忽略重复触发");
             return false;
         }
         CompletableFuture.runAsync(() -> {
             try {
-                log.info("开始执行手动触发的全量基金同步任务");
+                log.info("开始执行手动触发的基金同步任务");
                 doSyncFundInfo(LocalDateTime.now());
-                log.info("手动触发的全量基金同步任务执行完成");
+                log.info("手动触发的基金同步任务执行完成");
             } catch (Exception e) {
-                log.error("手动触发的全量基金同步任务执行异常", e);
+                log.error("手动触发的基金同步任务执行异常", e);
             } finally {
                 fundSyncRunning.set(false);
             }
@@ -975,11 +985,11 @@ public class StockSyncTask {
     }
 
     /**
-     * 同步基金基本信息（定时任务调用）
+     * 同步基金基本信息（定时任务调用，自动读取 stock_sync 表配置范围）
      */
     public void syncFundInfo(LocalDateTime now) {
         if (!fundSyncRunning.compareAndSet(false, true)) {
-            log.info("全量基金同步任务正在执行中，跳过本次定时同步");
+            log.info("基金同步任务正在执行中，跳过本次定时同步");
             return;
         }
         try {
@@ -990,6 +1000,9 @@ public class StockSyncTask {
     }
 
     private void doSyncFundInfo(LocalDateTime now) {
+        List<FundSyncScopeEnum> effectiveScopes = stockSyncService.getFundSyncScopes();
+        log.info("开始执行基金同步，effectiveScopes={}", effectiveScopes);
+
         // 获取【基金净值】最新同步时间
         StockSync stockSync = stockSyncRepository.findByName(StockSyncConstant.STOCK_FUND_INFO_LATEST);
         // 获取最近一个收盘交易日
@@ -997,16 +1010,11 @@ public class StockSyncTask {
 
         boolean shouldRefreshLatestFund = shouldRefreshLatestFund(stockSync, now);
 
-        Map<String, StockFundInfo> localHistoryTargets = stockFundInfoRepository.findAll().stream()
-                .filter(stockFundInfo -> StockUtils.isOverseasFund(stockFundInfo.getFundType(), stockFundInfo.getFundName()))
-                .collect(LinkedHashMap::new,
-                        (map, stockFundInfo) ->
-                                map.put(stockFundInfo.getFundCode(), stockFundInfo),
-                        Map::putAll
-                );
+        List<StockFundInfo> allLocalFunds = stockFundInfoRepository.findAll();
+        Map<String, StockFundInfo> targetFunds = resolveFundSyncTargets(allLocalFunds, effectiveScopes);
 
         if (!shouldRefreshLatestFund) {
-            if (CollectionUtils.isEmpty(localHistoryTargets)) {
+            if (CollectionUtils.isEmpty(allLocalFunds)) {
                 log.warn("基金同步标记已满足，但本地 stock_fund_info 为空，重新拉取基金基本信息");
                 shouldRefreshLatestFund = true;
             } else {
@@ -1019,7 +1027,7 @@ public class StockSyncTask {
             List<FundNameEm> fundNameEms = aKShareFundService.fundNameEm();
             List<FundPurchaseEm> fundPurchaseEms = aKShareFundService.fundPurchaseEm();
             if (CollectionUtils.isEmpty(fundNameEms) && CollectionUtils.isEmpty(fundPurchaseEms)) {
-                log.warn("获取到的基金基础数据为空，尝试使用本地基金清单补齐海外基金历史净值");
+                log.warn("获取到的基金基础数据为空，尝试使用本地基金清单补齐目标基金历史净值");
             } else {
                 long timestamp = now.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli();
                 stockSyncService.syncFundInfo(fundNameEms, fundPurchaseEms, stockSync, timestamp);
@@ -1028,16 +1036,100 @@ public class StockSyncTask {
         }
 
         if (latestFundRefreshed) {
-            localHistoryTargets = stockFundInfoRepository.findAll().stream()
-                    .filter(stockFundInfo -> StockUtils.isOverseasFund(stockFundInfo.getFundType(), stockFundInfo.getFundName()))
-                    .collect(LinkedHashMap::new,
-                            (map, stockFundInfo) -> map.put(stockFundInfo.getFundCode(), stockFundInfo),
-                            Map::putAll);
+            targetFunds = resolveFundSyncTargets(stockFundInfoRepository.findAll(), effectiveScopes);
         }
 
-        backfillMissingFundNetValues(localHistoryTargets, latestClosedTradeDay);
-        syncFundPortfolioHoldings(now);
+        log.info("基金同步目标数量解析完成，effectiveScopes={}, targetCount={}", effectiveScopes, targetFunds.size());
+        backfillMissingFundNetValues(targetFunds, latestClosedTradeDay);
+        syncFundPortfolioHoldings(now, targetFunds, effectiveScopes);
         fundPurchaseLimitSyncManager.sync(now);
+    }
+
+    /**
+     * 按配置的同步范围解析目标基金集合（ALL 互斥；OVERSEAS / WATCHLIST / PORTFOLIO 多选取并集）
+     */
+    private Map<String, StockFundInfo> resolveFundSyncTargets(
+            List<StockFundInfo> allFunds, List<FundSyncScopeEnum> scopes
+    ) {
+        Map<String, StockFundInfo> result = new LinkedHashMap<>();
+        if (CollectionUtils.isEmpty(allFunds)) {
+            return result;
+        }
+
+        List<FundSyncScopeEnum> normalizedScopes = FundSyncScopeEnum.normalize(scopes);
+        boolean includeAll = normalizedScopes.contains(FundSyncScopeEnum.ALL);
+        boolean includeOverseas = normalizedScopes.contains(FundSyncScopeEnum.OVERSEAS);
+        boolean includeWatchlist = normalizedScopes.contains(FundSyncScopeEnum.WATCHLIST);
+        boolean includePortfolio = normalizedScopes.contains(FundSyncScopeEnum.PORTFOLIO);
+
+        Set<String> watchlistCodes = includeWatchlist ? loadWatchlistFundCodes() : Collections.emptySet();
+        Set<String> portfolioCodes = includePortfolio ? loadPortfolioFundCodes() : Collections.emptySet();
+
+        for (StockFundInfo fund : allFunds) {
+            if (fund == null || StringUtils.isBlank(fund.getFundCode())) {
+                continue;
+            }
+            String code = fund.getFundCode().trim();
+            boolean matched = includeAll
+                    || (includeOverseas && StockUtils.isOverseasFund(fund.getFundType(), fund.getFundName()))
+                    || (includeWatchlist && watchlistCodes.contains(code))
+                    || (includePortfolio && portfolioCodes.contains(code));
+            if (matched) {
+                result.put(code, fund);
+            }
+        }
+        return result;
+    }
+
+    private Set<String> loadWatchlistFundCodes() {
+        List<StockWatchlistGroup> fundGroups = stockWatchlistGroupRepository.findAllByType("FUND");
+        if (CollectionUtils.isEmpty(fundGroups)) {
+            return Collections.emptySet();
+        }
+        List<Long> groupIds = fundGroups.stream()
+                .map(StockWatchlistGroup::getId)
+                .filter(Objects::nonNull)
+                .toList();
+        if (CollectionUtils.isEmpty(groupIds)) {
+            return Collections.emptySet();
+        }
+        Set<String> codes = new HashSet<>();
+        for (StockWatchlistStock item : stockWatchlistStockRepository.findByGroupIdIn(groupIds)) {
+            String normalized = normalizeFundCode(item.getStockCode());
+            if (StringUtils.isNotBlank(normalized)) {
+                codes.add(normalized);
+            }
+        }
+        return codes;
+    }
+
+    private Set<String> loadPortfolioFundCodes() {
+        List<UserPortfolioPosition> positions = userPortfolioPositionRepository.findAll();
+        if (CollectionUtils.isEmpty(positions)) {
+            return Collections.emptySet();
+        }
+        Set<String> codes = new HashSet<>();
+        for (UserPortfolioPosition position : positions) {
+            if (position == null || StringUtils.isBlank(position.getAssetCode())) {
+                continue;
+            }
+            if (position.getQuantity() != null && position.getQuantity().compareTo(BigDecimal.ZERO) <= 0) {
+                continue;
+            }
+            String normalized = normalizeFundCode(position.getAssetCode());
+            if (StringUtils.isNotBlank(normalized)) {
+                codes.add(normalized);
+            }
+        }
+        return codes;
+    }
+
+    private String normalizeFundCode(String rawCode) {
+        if (StringUtils.isBlank(rawCode)) {
+            return "";
+        }
+        String trimmed = rawCode.trim();
+        return trimmed.length() > 6 ? trimmed.substring(trimmed.length() - 6) : trimmed;
     }
 
     private boolean shouldRefreshLatestFund(StockSync stockSync, LocalDateTime syncTime) {
@@ -1077,14 +1169,18 @@ public class StockSyncTask {
             try {
                 List<FundOpenFundInfoEm> fundNetValues = aKShareFundService.fundOpenFundInfoEm(fundCode, "单位净值走势", null);
                 stockFundNetValueService.saveFundNetValues(fundCode, fundNetValues);
-                log.info("同步海外基金历史净值完成，fundCode={}, fundName={}", fundCode, fundName);
+                log.info("同步基金历史净值完成，fundCode={}, fundName={}", fundCode, fundName);
             } catch (Exception e) {
-                log.error("同步海外基金历史净值失败，fundCode={}, fundName={}", fundCode, fundName);
+                log.error("同步基金历史净值失败，fundCode={}, fundName={}", fundCode, fundName);
             }
         }
     }
 
-    private void syncFundPortfolioHoldings(LocalDateTime syncTime) {
+    private void syncFundPortfolioHoldings(
+            LocalDateTime syncTime,
+            Map<String, StockFundInfo> targetFunds,
+            List<FundSyncScopeEnum> scopes
+    ) {
         StockSync holdingSync = stockSyncRepository.findByName(StockSyncConstant.STOCK_FUND_PORTFOLIO_HOLDING_LATEST);
         Long lastSyncTimestamp = StockUtils.parseSyncTimestamp(holdingSync);
         if (lastSyncTimestamp != null) {
@@ -1095,15 +1191,11 @@ public class StockSyncTask {
             }
         }
 
-        List<StockFundInfo> stockFundInfos = stockFundInfoRepository.findAll().stream()
-                .filter(Objects::nonNull)
-                .filter(stockFundInfo -> StringUtils.isNotBlank(stockFundInfo.getFundCode()))
-                .filter(o -> StockUtils.isOverseasFund(o.getFundType(), o.getFundName()))
-                .toList();
-        if (CollectionUtils.isEmpty(stockFundInfos)) {
-            log.info("没有需要同步持仓的海外基金");
+        if (CollectionUtils.isEmpty(targetFunds)) {
+            log.info("当前同步范围下没有需要同步持仓的基金，scopes={}", scopes);
             return;
         }
+        List<StockFundInfo> stockFundInfos = new ArrayList<>(targetFunds.values());
 
         FundHoldingSyncWindow syncWindow = buildLatestFundHoldingSyncWindow(syncTime.toLocalDate());
         List<String> fundCodes = stockFundInfos.stream()
