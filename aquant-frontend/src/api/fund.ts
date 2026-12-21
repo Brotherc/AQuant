@@ -148,3 +148,20 @@ export function getFundSyncStatus() {
     method: 'GET'
   })
 }
+
+export type FundSyncScope = 'ALL' | 'OVERSEAS' | 'WATCHLIST' | 'PORTFOLIO'
+
+export function getFundSyncScopes() {
+  return request<ResponseDTO<FundSyncScope[]>>({
+    url: '/stockSync/fundSyncScopes',
+    method: 'GET'
+  })
+}
+
+export function updateFundSyncScopes(scopes: FundSyncScope[]) {
+  return request<ResponseDTO<FundSyncScope[]>>({
+    url: '/stockSync/fundSyncScopes',
+    method: 'POST',
+    data: { scopes }
+  })
+}

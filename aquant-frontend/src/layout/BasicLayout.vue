@@ -87,6 +87,10 @@
                     <robot-outlined />
                     <span style="margin-left: 8px;">模型配置</span>
                   </a-menu-item>
+                  <a-menu-item key="paramConfig" @click="showParamConfigModal">
+                    <setting-outlined />
+                    <span style="margin-left: 8px;">参数配置</span>
+                  </a-menu-item>
                   <a-menu-divider />
                   <a-menu-item key="logout" @click="handleLogout">
                     <logout-outlined />
@@ -242,6 +246,46 @@
       <model-settings v-if="modelSettingsModalVisible" embedded />
     </a-modal>
 
+    <!-- 参数配置 Modal -->
+    <a-modal
+      v-model:open="paramConfigModalVisible"
+      title="参数配置"
+      width="560px"
+      centered
+      destroy-on-close
+      :confirm-loading="paramConfigSaving"
+      @ok="handleSaveParamConfig"
+    >
+      <a-spin :spinning="paramConfigLoading">
+        <a-form layout="vertical">
+          <a-form-item required>
+            <template #label>
+              <span class="param-config-label">
+                <span>基金同步范围</span>
+                <a-tooltip title="控制定时任务与手动刷新时同步「历史净值」和「季度重仓持仓」的基金范围；「全部」与其他选项互斥，其余选项支持多选。">
+                  <question-circle-outlined class="param-config-help-icon" />
+                </a-tooltip>
+              </span>
+            </template>
+            <a-checkbox-group
+              :value="fundSyncScopes"
+              @change="handleFundSyncScopesChange"
+            >
+              <a-space :size="16" wrap>
+                <a-checkbox
+                  v-for="opt in fundSyncScopeOptions"
+                  :key="opt.value"
+                  :value="opt.value"
+                >
+                  {{ opt.label }}
+                </a-checkbox>
+              </a-space>
+            </a-checkbox-group>
+          </a-form-item>
+        </a-form>
+      </a-spin>
+    </a-modal>
+
     <a-drawer
       v-model:open="navDrawerVisible"
       placement="right"
@@ -302,12 +346,15 @@ import {
   MenuOutlined,
   FileTextOutlined,
   KeyOutlined,
-  RobotOutlined
+  RobotOutlined,
+  SettingOutlined,
+  QuestionCircleOutlined
 } from '@ant-design/icons-vue';
 import { message } from 'ant-design-vue';
 import { updateEmail } from '@/api/auth';
 import { getEastmoneyCookieStatus, updateEastmoneyCookie, getJywgCookieStatus, updateJywgCookie } from '@/api/eastmoney';
 import type { JywgCookieStatus } from '@/api/eastmoney';
+import { getFundSyncScopes, updateFundSyncScopes, type FundSyncScope } from '@/api/fund';
 
 const ModelSettings = defineAsyncComponent(() => import('@/views/settings/ModelSettings.vue'));
 
@@ -655,6 +702,76 @@ const handleUpdateJywgCookie = async () => {
   }
 };
 
+// 参数配置弹窗（基金同步范围等系统参数）
+const paramConfigModalVisible = ref(false);
+const paramConfigLoading = ref(false);
+const paramConfigSaving = ref(false);
+const fundSyncScopes = ref<FundSyncScope[]>(['OVERSEAS']);
+
+const fundSyncScopeOptions: { value: FundSyncScope; label: string }[] = [
+  { value: 'ALL', label: '全部' },
+  { value: 'OVERSEAS', label: '海外' },
+  { value: 'WATCHLIST', label: '自选' },
+  { value: 'PORTFOLIO', label: '持仓' }
+];
+
+const showParamConfigModal = async () => {
+  paramConfigModalVisible.value = true;
+  paramConfigLoading.value = true;
+  try {
+    const res = await getFundSyncScopes();
+    if (res.data?.success && Array.isArray(res.data.data) && res.data.data.length > 0) {
+      fundSyncScopes.value = res.data.data;
+    } else {
+      fundSyncScopes.value = ['OVERSEAS'];
+    }
+  } catch (error) {
+    console.error('Failed to load fund sync scopes:', error);
+    message.error('获取参数配置失败');
+  } finally {
+    paramConfigLoading.value = false;
+  }
+};
+
+const handleFundSyncScopesChange = (values: (string | number | boolean)[]) => {
+  const next = values.filter((v): v is FundSyncScope => typeof v === 'string');
+  const prevHadAll = fundSyncScopes.value.includes('ALL');
+  const nextHasAll = next.includes('ALL');
+
+  if (!prevHadAll && nextHasAll) {
+    fundSyncScopes.value = ['ALL'];
+  } else if (prevHadAll && nextHasAll && next.length > 1) {
+    fundSyncScopes.value = next.filter((item) => item !== 'ALL');
+  } else {
+    fundSyncScopes.value = next;
+  }
+};
+
+const handleSaveParamConfig = async () => {
+  if (fundSyncScopes.value.length === 0) {
+    message.warning('请至少选择一项基金同步范围');
+    return;
+  }
+  paramConfigSaving.value = true;
+  try {
+    const res = await updateFundSyncScopes(fundSyncScopes.value);
+    if (res.data?.success) {
+      if (Array.isArray(res.data.data) && res.data.data.length > 0) {
+        fundSyncScopes.value = res.data.data;
+      }
+      message.success('参数配置已保存');
+      paramConfigModalVisible.value = false;
+    } else {
+      message.error(res.data?.message || '保存参数配置失败');
+    }
+  } catch (error) {
+    console.error('Failed to save param config:', error);
+    message.error('保存参数配置失败');
+  } finally {
+    paramConfigSaving.value = false;
+  }
+};
+
 onUnmounted(() => {
   stopJywgCountdown();
 });
@@ -664,6 +781,23 @@ onUnmounted(() => {
 .c-end-layout {
   min-height: 100vh;
   background: var(--color-bg-primary);
+}
+
+.param-config-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.param-config-help-icon {
+  color: #94a3b8;
+  font-size: 13px;
+  cursor: help;
+  transition: color 0.15s ease;
+}
+
+.param-config-help-icon:hover {
+  color: #475569;
 }
 
 /* 顶部导航 - Apple Style */
