@@ -150,12 +150,22 @@ public class StockFundPurchaseLimitService {
         stockFundAnnouncementSyncRepository.save(entity);
     }
 
+    public Map<String, StockFundPurchaseLimit> getAllPurchaseSummaries() {
+        List<StockFundPurchaseLimit> limits = stockFundPurchaseLimitRepository
+                .findByBusinessType(FundPurchaseLimitConstant.BUSINESS_PURCHASE);
+        return toPurchaseSummaryMap(limits);
+    }
+
     public Map<String, StockFundPurchaseLimit> getPurchaseSummaries(Collection<String> fundCodes) {
         if (CollectionUtils.isEmpty(fundCodes)) {
             return Map.of();
         }
         List<StockFundPurchaseLimit> limits = stockFundPurchaseLimitRepository
                 .findByBusinessTypeAndFundCodeIn(FundPurchaseLimitConstant.BUSINESS_PURCHASE, fundCodes);
+        return toPurchaseSummaryMap(limits);
+    }
+
+    private Map<String, StockFundPurchaseLimit> toPurchaseSummaryMap(List<StockFundPurchaseLimit> limits) {
         Map<String, StockFundPurchaseLimit> result = new HashMap<>();
         for (StockFundPurchaseLimit limit : limits) {
             StockFundPurchaseLimit existing = result.get(limit.getFundCode());

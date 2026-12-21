@@ -13,6 +13,8 @@ public interface StockFundPurchaseLimitRepository extends JpaRepository<StockFun
             String source, String fundCode, String salesChannel, String businessType
     );
 
+    List<StockFundPurchaseLimit> findByBusinessType(String businessType);
+
     List<StockFundPurchaseLimit> findByBusinessTypeAndFundCodeIn(
             String businessType, Collection<String> fundCodes
     );
