@@ -88,12 +88,20 @@
                     海外
                   </a-checkbox>
                 </div>
+                <div class="filter-popover-item">
+                  <a-checkbox
+                    v-model:checked="queryParams.includeNasdaq"
+                    @change="onSearch"
+                  >
+                    纳斯达克
+                  </a-checkbox>
+                </div>
               </div>
             </template>
             <a-button
               size="small"
               class="sidebar-filter-btn"
-              :class="{ 'sidebar-filter-btn--active': queryParams.includeUsStock }"
+              :class="{ 'sidebar-filter-btn--active': queryParams.includeUsStock || queryParams.includeNasdaq }"
               title="过滤选项"
             >
               <template #icon>
@@ -128,18 +136,13 @@
               <div class="stock-name" :title="fund.fundName">{{ fund.fundName }}</div>
               <div class="fund-sub-row">
                 <span class="stock-code">{{ fund.fundCode }}</span>
-                <a-tag color="blue" :bordered="false" class="fund-type-tag" v-if="fund.fundType">{{ fund.fundType }}</a-tag>
+                <span
+                  class="fund-limit-status"
+                  :class="getLimitStatusTextClass(fund)"
+                >
+                  {{ getLimitStatusText(fund) }}
+                </span>
               </div>
-            </div>
-
-            <!-- 右侧限额状态 -->
-            <div class="fund-status-col">
-              <a-tag
-                :color="getLimitStatusColor(fund)"
-                class="fund-limit-badge"
-              >
-                {{ getLimitStatusText(fund) }}
-              </a-tag>
             </div>
           </a-list-item>
         </template>
@@ -376,6 +379,7 @@ const queryParams = reactive<FundInfoPageReqVO>({
   fundName: '',
   fundType: undefined,
   includeUsStock: false,
+  includeNasdaq: false,
   sort: undefined
 });
 
@@ -485,11 +489,11 @@ const formatOfficialLimit = (
 };
 
 // 状态样式与文本
-const getLimitStatusColor = (fund: FundInfoVO) => {
-  if (fund.officialPurchaseStatus === 'SUSPENDED') return 'red';
-  if (fund.officialPurchaseStatus === 'LIMITED') return 'orange';
-  if (fund.officialPurchaseStatus === 'OPEN') return 'green';
-  return 'default';
+const getLimitStatusTextClass = (fund: FundInfoVO) => {
+  if (fund.officialPurchaseStatus === 'SUSPENDED') return 'fund-limit-status--danger';
+  if (fund.officialPurchaseStatus === 'LIMITED') return 'fund-limit-status--warn';
+  if (fund.officialPurchaseStatus === 'OPEN') return 'fund-limit-status--success';
+  return 'fund-limit-status--neutral';
 };
 
 const getLimitStatusClass = (fund: FundInfoVO) => {
@@ -734,6 +738,9 @@ onUnmounted(() => {
 
 .filter-popover-content {
   padding: 4px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .filter-popover-item {
@@ -742,38 +749,58 @@ onUnmounted(() => {
   user-select: none;
 }
 
+.sidebar-stock-item {
+  align-items: flex-start;
+}
+
+.sidebar-stock-item .stock-rank {
+  line-height: 20px;
+}
+
+.sidebar-stock-item .stock-meta {
+  margin-right: 0;
+}
+
 .stock-name {
   font-size: 13px;
+  line-height: 20px;
 }
 
 .fund-sub-row {
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 8px;
   margin-top: 2px;
 }
 
-.stock-code {
+.fund-sub-row .stock-code {
   margin-top: 0;
 }
 
-.fund-type-tag {
-  font-size: 10px !important;
-  line-height: 16px !important;
-  padding: 0 4px !important;
-  margin: 0 !important;
-  border-radius: 3px !important;
-}
-
-.fund-status-col {
+.fund-limit-status {
   flex-shrink: 0;
+  font-size: 11px;
+  line-height: 16px;
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
 }
 
-.fund-limit-badge {
-  font-size: 11px !important;
-  line-height: 18px !important;
-  padding: 1px 6px !important;
-  margin: 0 !important;
+.fund-limit-status--danger {
+  color: #dc2626;
+}
+
+.fund-limit-status--warn {
+  color: #d97706;
+}
+
+.fund-limit-status--success {
+  color: #16a34a;
+}
+
+.fund-limit-status--neutral {
+  color: #64748b;
 }
 
 .limit-badge-warn {

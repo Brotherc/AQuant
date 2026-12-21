@@ -22,4 +22,7 @@ public class StockFundInfoPageReqVO {
     @Schema(description = "是否包含美股")
     private Boolean includeUsStock;
 
+    @Schema(description = "是否仅看纳斯达克相关基金")
+    private Boolean includeNasdaq;
+
 }

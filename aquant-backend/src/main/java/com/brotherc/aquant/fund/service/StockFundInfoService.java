@@ -170,6 +170,14 @@ public class StockFundInfoService {
                 predicates.add(cb.or(usStockPredicates.toArray(new Predicate[0])));
             }
 
+            if (Boolean.TRUE.equals(reqVO.getIncludeNasdaq())) {
+                predicates.add(cb.or(
+                        cb.like(cb.lower(root.get("fundName")), "%纳斯达克%"),
+                        cb.like(cb.lower(root.get("fundName")), "%纳指%"),
+                        cb.like(cb.lower(root.get("fundName")), "%nasdaq%")
+                ));
+            }
+
             return cb.and(predicates.toArray(new Predicate[0]));
         };
 

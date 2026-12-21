@@ -26,6 +26,7 @@ export interface FundInfoPageReqVO {
   fundName?: string
   fundType?: string
   includeUsStock?: boolean
+  includeNasdaq?: boolean
   sort?: string
 }
 
