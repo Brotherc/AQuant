@@ -56,8 +56,10 @@ import java.math.RoundingMode;
 import java.time.*;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 @Slf4j
 @Component
@@ -101,6 +103,8 @@ public class StockSyncTask {
     private final StockIndustryBoardHistoryRepository stockIndustryBoardHistoryRepository;
     private final StockFundInfoRepository stockFundInfoRepository;
     private final UserPortfolioService userPortfolioService;
+
+    private final AtomicBoolean fundSyncRunning = new AtomicBoolean(false);
 
     /**
      * 项目完全启动后，异步执行一次
@@ -940,9 +944,52 @@ public class StockSyncTask {
     }
 
     /**
-     * 同步基金基本信息
+     * 查询全量基金同步是否正在执行
+     */
+    public boolean isFundSyncRunning() {
+        return fundSyncRunning.get();
+    }
+
+    /**
+     * 手动异步触发所有基金同步（基本信息、历史净值、重仓持仓、官方申购限额）
+     *
+     * @return true 表示已启动新任务；false 表示当前已有基金同步任务正在执行
+     */
+    public boolean triggerFundSyncAsync() {
+        if (!fundSyncRunning.compareAndSet(false, true)) {
+            log.info("全量基金同步任务正在执行中，忽略重复触发");
+            return false;
+        }
+        CompletableFuture.runAsync(() -> {
+            try {
+                log.info("开始执行手动触发的全量基金同步任务");
+                doSyncFundInfo(LocalDateTime.now());
+                log.info("手动触发的全量基金同步任务执行完成");
+            } catch (Exception e) {
+                log.error("手动触发的全量基金同步任务执行异常", e);
+            } finally {
+                fundSyncRunning.set(false);
+            }
+        });
+        return true;
+    }
+
+    /**
+     * 同步基金基本信息（定时任务调用）
      */
     public void syncFundInfo(LocalDateTime now) {
+        if (!fundSyncRunning.compareAndSet(false, true)) {
+            log.info("全量基金同步任务正在执行中，跳过本次定时同步");
+            return;
+        }
+        try {
+            doSyncFundInfo(now);
+        } finally {
+            fundSyncRunning.set(false);
+        }
+    }
+
+    private void doSyncFundInfo(LocalDateTime now) {
         // 获取【基金净值】最新同步时间
         StockSync stockSync = stockSyncRepository.findByName(StockSyncConstant.STOCK_FUND_INFO_LATEST);
         // 获取最近一个收盘交易日

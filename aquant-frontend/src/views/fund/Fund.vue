@@ -7,9 +7,9 @@
           更新于 {{ lastRefreshTime }}
         </span>
         <a-button
-          :loading="loading"
+          :loading="syncRunning || loading"
           @click="handleRefresh"
-          title="刷新基金数据"
+          :title="syncRunning ? '正在同步所有基金数据...' : '同步所有基金数据'"
         >
           <template #icon>
             <sync-outlined />
@@ -224,7 +224,11 @@
         <div class="fund-main-content">
           <!-- 上方：净值走势图 -->
           <div class="fund-chart-card">
-            <FundNetValueChart :fundCode="selectedFund.fundCode" :showMA="true" />
+            <FundNetValueChart
+              :key="`${selectedFund.fundCode}-${detailRefreshKey}`"
+              :fundCode="selectedFund.fundCode"
+              :showMA="true"
+            />
           </div>
 
           <!-- 下方：Tab 切换（官方额度明细 vs 重仓持仓明细） -->
@@ -328,13 +332,15 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, watch, onMounted } from 'vue';
+import { ref, reactive, watch, onMounted, onUnmounted } from 'vue';
 import {
   getFundPage,
   getFundPurchaseLimits,
   getLatestFundHoldings,
   getFundTypes,
   getStockFundInfoLatest,
+  syncAllFunds,
+  getFundSyncStatus,
   type FundInfoVO,
   type FundInfoPageReqVO,
   type StockFundPurchaseLimitVO,
@@ -357,6 +363,9 @@ const watchlistActionRef = ref<InstanceType<typeof WatchlistActionDropdown> | nu
 
 // 刷新状态与时间
 const lastRefreshTime = ref('');
+const syncRunning = ref(false);
+const detailRefreshKey = ref(0);
+let syncPollTimer: ReturnType<typeof setInterval> | null = null;
 
 // 搜索参数
 const queryParams = reactive<FundInfoPageReqVO>({
@@ -540,31 +549,35 @@ const handlePageChange = (page: number) => {
   loadData();
 };
 
+// 拉取指定基金的官方额度及重仓持仓明细
+const loadSelectedFundDetails = async (fundCode: string) => {
+  holdingLoading.value = true;
+  purchaseLimitLoading.value = true;
+  const [holdingResult, purchaseLimitResult] = await Promise.allSettled([
+    getLatestFundHoldings(fundCode),
+    getFundPurchaseLimits(fundCode)
+  ]);
+  if (selectedFund.value?.fundCode !== fundCode) return;
+
+  if (holdingResult.status === 'fulfilled' && holdingResult.value.data?.success) {
+    holdingList.value = holdingResult.value.data.data || [];
+  } else {
+    holdingList.value = [];
+  }
+
+  if (purchaseLimitResult.status === 'fulfilled' && purchaseLimitResult.value.data?.success) {
+    purchaseLimitList.value = purchaseLimitResult.value.data.data || [];
+  } else {
+    purchaseLimitList.value = [];
+  }
+  holdingLoading.value = false;
+  purchaseLimitLoading.value = false;
+};
+
 // 监听当前选中的基金，并行拉取官方额度及重仓持仓
 watch(selectedFund, async (newVal) => {
   if (newVal) {
-    const selectedFundCode = newVal.fundCode;
-    holdingLoading.value = true;
-    purchaseLimitLoading.value = true;
-    const [holdingResult, purchaseLimitResult] = await Promise.allSettled([
-      getLatestFundHoldings(newVal.fundCode),
-      getFundPurchaseLimits(newVal.fundCode)
-    ]);
-    if (selectedFund.value?.fundCode !== selectedFundCode) return;
-
-    if (holdingResult.status === 'fulfilled' && holdingResult.value.data?.success) {
-      holdingList.value = holdingResult.value.data.data || [];
-    } else {
-      holdingList.value = [];
-    }
-
-    if (purchaseLimitResult.status === 'fulfilled' && purchaseLimitResult.value.data?.success) {
-      purchaseLimitList.value = purchaseLimitResult.value.data.data || [];
-    } else {
-      purchaseLimitList.value = [];
-    }
-    holdingLoading.value = false;
-    purchaseLimitLoading.value = false;
+    await loadSelectedFundDetails(newVal.fundCode);
   } else {
     holdingList.value = [];
     purchaseLimitList.value = [];
@@ -583,12 +596,80 @@ const fetchRefreshTime = async () => {
   }
 };
 
-// 刷新基金数据
+const stopSyncPolling = () => {
+  if (syncPollTimer !== null) {
+    clearInterval(syncPollTimer);
+    syncPollTimer = null;
+  }
+};
+
+const refreshPageAfterSync = async () => {
+  await Promise.all([
+    loadData(),
+    fetchRefreshTime(),
+    watchlistActionRef.value?.refresh()
+  ]);
+  if (selectedFund.value?.fundCode) {
+    detailRefreshKey.value += 1;
+    await loadSelectedFundDetails(selectedFund.value.fundCode);
+  }
+};
+
+const startSyncPolling = () => {
+  stopSyncPolling();
+  syncPollTimer = setInterval(async () => {
+    try {
+      const res = await getFundSyncStatus();
+      const running = Boolean(res.data?.data?.running);
+      if (!running) {
+        stopSyncPolling();
+        syncRunning.value = false;
+        await refreshPageAfterSync();
+        message.success('所有基金数据同步完成');
+      }
+    } catch (error) {
+      console.error('Failed to poll fund sync status:', error);
+      stopSyncPolling();
+      syncRunning.value = false;
+    }
+  }, 3000);
+};
+
+// 触发全量基金异步同步
 const handleRefresh = async () => {
-  await loadData();
-  await fetchRefreshTime();
-  await watchlistActionRef.value?.refresh();
-  message.success('基金数据已刷新');
+  if (syncRunning.value) {
+    message.info('所有基金数据正在同步中，请稍候');
+    return;
+  }
+  syncRunning.value = true;
+  try {
+    const res = await syncAllFunds();
+    if (res.data?.success) {
+      message.info(
+        res.data.data?.started ? '已开始同步所有基金数据，请稍候' : '基金数据正在同步中，请稍候'
+      );
+      startSyncPolling();
+    } else {
+      syncRunning.value = false;
+      message.error(res.data?.message || '触发基金同步失败');
+    }
+  } catch (error) {
+    console.error('Failed to trigger fund sync:', error);
+    syncRunning.value = false;
+    message.error('触发基金同步失败');
+  }
+};
+
+const checkInitialSyncStatus = async () => {
+  try {
+    const res = await getFundSyncStatus();
+    if (res.data?.success && res.data.data?.running) {
+      syncRunning.value = true;
+      startSyncPolling();
+    }
+  } catch {
+    // ignore
+  }
 };
 
 onMounted(() => {
@@ -596,6 +677,11 @@ onMounted(() => {
   fetchFundTypes();
   loadData();
   fetchRefreshTime();
+  checkInitialSyncStatus();
+});
+
+onUnmounted(() => {
+  stopSyncPolling();
 });
 </script>
 

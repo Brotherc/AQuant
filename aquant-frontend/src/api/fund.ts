@@ -125,3 +125,26 @@ export function getFundTypes() {
     method: 'GET'
   })
 }
+
+export interface FundSyncTriggerVO {
+  started: boolean
+  running: boolean
+}
+
+export interface FundSyncStatusVO {
+  running: boolean
+}
+
+export function syncAllFunds() {
+  return request<ResponseDTO<FundSyncTriggerVO>>({
+    url: '/stockFund/sync',
+    method: 'POST'
+  })
+}
+
+export function getFundSyncStatus() {
+  return request<ResponseDTO<FundSyncStatusVO>>({
+    url: '/stockFund/sync/status',
+    method: 'GET'
+  })
+}
