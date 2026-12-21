@@ -65,7 +65,7 @@ description: AQuant 前端样式与交互统一规范，覆盖表格、操作列
 ## 3. 弹窗与交互规范
 
 ### 3.1 弹窗基础外观与通用属性（强制统一）
-- **样式原则**：除 `src/styles/antd-apple.css` 中保留的 `.ant-modal-mask` 毛玻璃遮罩与 `.ant-modal-header` 标题底部分割线外，全站 `<a-modal>` 与确认框默认使用 Ant Design Vue 原生样式，禁止在全局或页面 `<style>` 中自定义 `.ant-modal-content`、`.ant-modal-header`、`.ant-modal-title`、`.ant-modal-body`、`.ant-modal-footer`、`.ant-modal-close` 等外观（仅允许在必要时控制 `width`、`max-height`、`overflow-y`、`flex` 等尺寸/滚动布局）。
+- **样式原则**：全站 `<a-modal>` 复用 `src/styles/antd-apple.css` 全局 `.ant-modal-mask` 毛玻璃遮罩、舒展留白（`padding: 22px 26px`）及首尾 Slate 细分割线（`#f1f5f9`），其余沿用 Ant Design Vue 原生样式，禁止在页面 `<style>` 中局部自定义 `.ant-modal-*` 外观（仅允许在必要时控制 `width`、`max-height`、`overflow-y`、`flex` 等尺寸/滚动布局）。
 - **通用属性与文案**：所有 `<a-modal>` 统一使用 `v-model:open`（或 `:open`）、`centered`、`destroy-on-close` 与 `:confirm-loading`（避免再混用 `visible`、`destroyOnClose`、`confirmLoading`）；确认/取消按钮默认使用 AntD 中文语言包提供的「确定 / 取消」，非特殊语义场景不再单独写 `ok-text` / `cancel-text`。
 
 ### 3.2 明细查看弹窗

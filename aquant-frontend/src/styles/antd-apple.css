@@ -497,7 +497,7 @@
 }
 
 /* ========================================
-   Modal 模态框组件 - 保留毛玻璃遮罩与标题底部分割线，其余使用 AntD 原生样式
+   Modal 模态框组件 - 毛玻璃遮罩、舒展留白与首尾 Slate 细分割线
    ======================================== */
 
 .ant-modal-mask {
@@ -506,10 +506,25 @@
   -webkit-backdrop-filter: blur(6px);
 }
 
+.ant-modal-content {
+  padding: 22px 26px !important;
+}
+
+.ant-modal-close {
+  top: 18px !important;
+  inset-inline-end: 20px !important;
+}
+
 .ant-modal-header {
-  margin: 0 -24px 16px -24px !important;
-  padding: 0 24px 12px 24px !important;
-  border-bottom: 1px solid #f0f0f0 !important;
+  margin: 0 -26px 20px -26px !important;
+  padding: 0 26px 14px 26px !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+}
+
+.ant-modal-footer {
+  margin: 20px -26px 0 -26px !important;
+  padding: 14px 26px 0 26px !important;
+  border-top: 1px solid #f1f5f9 !important;
 }
 
 /* ========================================

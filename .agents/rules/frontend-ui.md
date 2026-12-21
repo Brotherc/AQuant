@@ -18,7 +18,7 @@ globs: aquant-frontend/**
    - **空值、标签与状态统一**：表格空值统一使用单横线 `-` 并套 `.text-muted`（禁止混用 `--` 或裸黑色 `-`）；表格内所有分类/类型/方向/行业/信号标签统一使用无边框 `<a-tag :bordered="false">`；状态列（正常、已冲正、导入成功/失败等）统一使用 `<a-badge status="..." text="..." />`；金额/数量/占比统一固定小数位与千分位格式。
 
 2. **弹窗与浮层规范**
-   - **外观与交互基准**：所有 `<a-modal>` 除全局保留 `.ant-modal-mask` 毛玻璃遮罩与 `.ant-modal-header` 标题底部分割线（`antd-apple.css`）外，统一使用 Ant Design Vue 原生默认外观（圆角、内边距、按钮区、关闭图标均不自定义覆写），并统一使用 `v-model:open` / `:open`、`centered`、`destroy-on-close` 与 `:confirm-loading`；确认/取消按钮默认使用中文语言包「确定 / 取消」，非特殊业务语义不再单独覆写 `ok-text` / `cancel-text`。
+   - **外观与交互基准**：所有 `<a-modal>` 复用 `antd-apple.css` 全局 `.ant-modal-mask` 毛玻璃遮罩、舒展留白（`padding: 22px 26px`）及首尾 Slate 细分割线（`#f1f5f9`），其余沿用 Ant Design Vue 原生默认外观，并统一使用 `v-model:open` / `:open`、`centered`、`destroy-on-close` 与 `:confirm-loading`；确认/取消按钮默认使用中文语言包「确定 / 取消」，非特殊业务语义不再单独覆写 `ok-text` / `cancel-text`。
    - 明细查看或复杂数据弹窗宽度使用响应式写法（如 `width="min(1240px, 92vw)"`），高度通过 `:body-style="{ maxHeight: '85vh', overflowY: 'auto' }"` 自适应内容且不溢出视口。
    - 顶部菜单及下拉浮层禁止使用脱离触发锚点的 `position: fixed` 定死坐标，避免页面滚动时浮层悬浮在原地。
 
