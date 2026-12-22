@@ -4,40 +4,30 @@
     <div class="detail-header">
       <div class="fund-main-info">
         <h2 class="fund-title">
-          {{ stock.stockName }}
-          <a-tag>{{ stock.stockCode }}</a-tag>
-          <a-tag v-if="stock.fundType" color="blue">{{ stock.fundType }}</a-tag>
+          <span class="fund-title-text" :title="stock.stockName">{{ stock.stockName }}</span>
+          <a-tag :bordered="false" class="fund-code-tag">{{ stock.stockCode }}</a-tag>
+          <a-tag v-if="stock.fundType" color="blue" :bordered="false">{{ stock.fundType }}</a-tag>
         </h2>
+      </div>
+
+      <div class="header-metrics">
         <div class="price-row" :class="getPriceColor(stock.changePercent)">
-          <span class="latest-price">{{ stock.latestPrice != null ? stock.latestPrice.toFixed(4) : '-' }}</span>
+          <span class="latest-price">{{ (stock.unitNetValue ?? stock.latestPrice) != null ? (stock.unitNetValue ?? stock.latestPrice)!.toFixed(4) : '-' }}</span>
           <span class="price-change">{{ stock.changePercent != null && stock.changePercent > 0 ? '+' : '' }}{{ stock.changePercent != null ? stock.changePercent.toFixed(2) + '%' : '-' }}</span>
         </div>
-      </div>
-      
-      <div class="metrics-grid">
-        <div class="metric-item">
-          <div class="label">单位净值</div>
-          <div class="value">{{ stock.unitNetValue != null ? stock.unitNetValue.toFixed(4) : (stock.latestPrice != null ? stock.latestPrice.toFixed(4) : '-') }}</div>
-        </div>
-        <div class="metric-item">
-          <div class="label">累计净值</div>
-          <div class="value">{{ stock.accumulatedNetValue != null ? stock.accumulatedNetValue.toFixed(4) : '-' }}</div>
-        </div>
-        <div class="metric-item">
-          <div class="label">净值日期</div>
-          <div class="value">{{ stock.netValueDate || '-' }}</div>
+        <a-divider type="vertical" class="header-metric-divider" />
+        <div class="nav-date-meta">
+          <span class="label">净值日期</span>
+          <span class="value">{{ stock.netValueDate || '-' }}</span>
         </div>
       </div>
     </div>
 
-    <a-divider style="margin: 16px 0 20px 0" />
+    <a-divider style="margin: 12px 0 16px 0" />
 
     <div class="detail-body">
       <!-- Left: Expanded Fund Net Value Chart -->
       <div class="chart-section">
-        <div class="chart-controls-left">
-          <span class="section-title">历史净值走势</span>
-        </div>
         <FundNetValueChart :fundCode="stock.stockCode" :showMA="true" class="fund-chart-item" />
       </div>
 
@@ -45,10 +35,10 @@
       <div class="info-sidebar">
         <div class="sidebar-section">
           <div class="section-title">
-            重仓股票
             <span v-if="holdingList[0]?.reportYear && holdingList[0]?.reportQuarter" class="holding-sub">
               ({{ holdingList[0].reportYear }}Q{{ holdingList[0].reportQuarter }})
             </span>
+            重仓股票
           </div>
           <a-table
             :columns="holdingColumns"
@@ -151,21 +141,41 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
+}
+
+.fund-main-info {
+  min-width: 0;
 }
 
 .fund-title {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 700;
-  margin: 0 0 6px 0;
+  margin: 0;
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fund-code-tag {
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  margin-inline-end: 0;
+}
+
+.header-metrics {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
 .price-row {
   display: flex;
   align-items: baseline;
-  gap: 12px;
+  gap: 8px;
 }
 
 .price-row.up { color: var(--color-up, #ef4444); }
@@ -173,42 +183,35 @@ onMounted(() => {
 .price-row.neutral { color: var(--color-text-secondary); }
 
 .latest-price {
-  font-size: 28px;
+  font-size: 22px;
   font-weight: 700;
+  line-height: 1.2;
   font-family: var(--font-family-num);
   font-variant-numeric: tabular-nums;
 }
 
 .price-change {
-  font-size: 18px;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
 }
 
-.metrics-grid {
-  display: flex;
-  gap: 24px;
-  background: rgba(255, 255, 255, 0.03);
-  padding: 12px 20px;
-  border-radius: 8px;
-  border: 1px solid var(--color-border);
+.header-metric-divider {
+  margin: 0;
+  height: 14px;
+  align-self: center;
 }
 
-.metric-item {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-}
-
-.metric-item .label {
+.nav-date-meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
   font-size: 12px;
   color: var(--color-text-tertiary);
-  margin-bottom: 4px;
 }
 
-.metric-item .value {
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--color-text-primary);
+.nav-date-meta .value {
   font-family: var(--font-family-num);
   font-variant-numeric: tabular-nums;
 }
@@ -234,20 +237,18 @@ onMounted(() => {
   min-height: 320px;
 }
 
-.chart-controls-left {
-  margin-bottom: 8px;
-}
-
 .section-title {
   font-size: 16px;
   font-weight: 600;
+  text-align: right;
+  margin-bottom: 8px;
 }
 
 .holding-sub {
   font-size: 12px;
   font-weight: normal;
   color: var(--color-text-tertiary);
-  margin-left: 6px;
+  margin-right: 6px;
 }
 
 .info-sidebar {

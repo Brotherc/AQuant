@@ -46,9 +46,6 @@ public class WatchlistStockVO {
     @Schema(description = "单位净值(基金)")
     private BigDecimal unitNetValue;
 
-    @Schema(description = "累计净值(基金)")
-    private BigDecimal accumulatedNetValue;
-
     @Schema(description = "日增长率(%)")
     private BigDecimal dailyGrowthRate;
 

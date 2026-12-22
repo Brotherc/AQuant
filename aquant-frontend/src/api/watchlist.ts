@@ -23,7 +23,6 @@ export interface WatchlistStockVO {
     // 基金特有属性
     targetType?: 'STOCK' | 'FUND';
     unitNetValue?: number;
-    accumulatedNetValue?: number;
     dailyGrowthRate?: number;
     netValueDate?: string;
     fundType?: string;

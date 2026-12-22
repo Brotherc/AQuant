@@ -125,9 +125,6 @@
         <span class="ctrl-item" :class="{ active: currentSortKey === 'changePercent' }" @click="handleSortClick('changePercent')">
           日增长率 <caret-up-outlined v-if="currentSortKey === 'changePercent' && currentSortOrder === 'asc'"/><caret-down-outlined v-else />
         </span>
-        <span class="ctrl-item" :class="{ active: currentSortKey === 'accumulatedNetValue' }" @click="handleSortClick('accumulatedNetValue')">
-          累计净值 <caret-up-outlined v-if="currentSortKey === 'accumulatedNetValue' && currentSortOrder === 'asc'"/><caret-down-outlined v-else />
-        </span>
       </div>
       <!-- 股票排序选项 -->
       <div class="sort-options" v-else>
@@ -247,11 +244,7 @@
                 </div>
 
                 <!-- 基金核心指标 (基金) -->
-                <div class="fundamentals" v-else>
-                  <div class="fund-item">
-                    <span class="label">累计净值</span>
-                    <span class="val">{{ item.stock.accumulatedNetValue != null ? item.stock.accumulatedNetValue.toFixed(4) : '-' }}</span>
-                  </div>
+                <div class="fundamentals fundamentals--fund" v-else>
                   <div class="fund-item">
                     <span class="label">净值日期</span>
                     <span class="val">{{ item.stock.netValueDate || '-' }}</span>
@@ -399,11 +392,7 @@
                 </div>
 
                 <!-- 基金核心指标 (基金) -->
-                <div class="fundamentals" v-else>
-                  <div class="fund-item">
-                    <span class="label">累计净值</span>
-                    <span class="val">{{ stock.accumulatedNetValue != null ? stock.accumulatedNetValue.toFixed(4) : '-' }}</span>
-                  </div>
+                <div class="fundamentals fundamentals--fund" v-else>
                   <div class="fund-item">
                     <span class="label">净值日期</span>
                     <span class="val">{{ stock.netValueDate || '-' }}</span>
@@ -2336,6 +2325,21 @@ watch(() => groups.value.length, async () => {
   justify-content: space-between;
   font-size: var(--font-size-xs);
   padding-top: 4px;
+}
+
+.fundamentals--fund {
+  justify-content: flex-end;
+}
+
+.fundamentals--fund .fund-item {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.fundamentals--fund .fund-item .val {
+  color: var(--color-text-tertiary);
+  font-weight: var(--font-weight-normal);
 }
 
 .fund-item {
