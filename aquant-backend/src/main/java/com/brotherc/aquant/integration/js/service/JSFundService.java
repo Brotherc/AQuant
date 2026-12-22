@@ -67,8 +67,11 @@ public class JSFundService {
             for (JSFundPurchaseLimit limit : limits) {
                 actualFundCodes.add(limit.getFundCode());
             }
+            if (limits.isEmpty()) {
+                throw new IllegalStateException("嘉实纳指100额度页面未解析到任何目标份额");
+            }
             if (!actualFundCodes.equals(TARGET_FUND_CODES)) {
-                throw new IllegalStateException("嘉实纳指100额度页面目标份额不完整，fundCodes=" + actualFundCodes);
+                log.warn("嘉实纳指100额度页面目标份额不完整，仅保存已识别份额，fundCodes={}", actualFundCodes);
             }
             return limits;
         } catch (Exception e) {
@@ -80,7 +83,7 @@ public class JSFundService {
         List<JSFundPurchaseLimit> result = new ArrayList<>();
         for (Element row : Jsoup.parse(new String(response, StandardCharsets.UTF_8)).select("tr")) {
             Elements cells = row.select("td");
-            if (cells.size() >= 6 && cells.get(1).text().contains("嘉实纳斯达克100ETF发起联接")) {
+            if (cells.size() >= 5 && cells.get(1).text().contains("嘉实纳斯达克100ETF发起联接")) {
                 String purchaseText = cells.get(2).text();
                 String recurringText = cells.get(4).text();
                 String salesChannel = isDirectChannel(purchaseText, cells)
@@ -154,8 +157,9 @@ public class JSFundService {
                 return parsed;
             }
         }
+        String tailCell = cells.size() > 5 ? cells.get(5).text() : "";
         log.warn("嘉实基金额度行未识别到生效日期，忽略生效日期字段，fundName={}, tailCell={}",
-                cells.get(1).text(), cells.get(5).text());
+                cells.get(1).text(), tailCell);
         return null;
     }
 
