@@ -447,7 +447,6 @@ const purchaseLimitColumns = [
 ];
 
 const holdingColumns = [
-  { title: '序号', dataIndex: 'seqNo', key: 'seqNo', width: 60, align: 'center' as const },
   { title: '股票', dataIndex: 'stockName', key: 'stock', width: 140 },
   { title: '占净值比', dataIndex: 'netValueRatio', key: 'netValueRatio', width: 100, align: 'right' as const },
   { title: '持股数(万股)', dataIndex: 'holdShares', key: 'holdShares', width: 110, align: 'right' as const },
