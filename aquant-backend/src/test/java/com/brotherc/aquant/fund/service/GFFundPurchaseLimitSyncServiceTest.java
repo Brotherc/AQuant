@@ -85,7 +85,34 @@ class GFFundPurchaseLimitSyncServiceTest {
     }
 
     @Test
-    void shouldNotSavePartialResultWhenOneRequestFails() {
+    void shouldSkipFailedShareAndSaveRemainingLimits() {
+        LocalDateTime syncTime = LocalDateTime.of(2026, 8, 21, 10, 0);
+        when(stockSyncRepository.findByName(anyString())).thenReturn(null);
+        when(gfFundService.getPersonalPurchaseLimit(anyString())).thenAnswer(invocation -> {
+            String code = invocation.getArgument(0);
+            if ("000055".equals(code)) {
+                throw new IllegalStateException("广发基金申购额度接口返回失败，fundCode=000055, message=查无信息");
+            }
+            GFFundPurchaseLimit limit = new GFFundPurchaseLimit();
+            limit.setFundCode(code);
+            limit.setMaximumPurchaseAmount(new BigDecimal("10"));
+            return limit;
+        });
+
+        syncService.sync(syncTime);
+
+        @SuppressWarnings("unchecked")
+        ArgumentCaptor<List<FundPurchaseLimitRule>> rulesCaptor = ArgumentCaptor.forClass(List.class);
+        verify(stockFundPurchaseLimitService).saveCurrentRules(
+                anyString(), anyString(), rulesCaptor.capture()
+        );
+        assertThat(rulesCaptor.getValue()).extracting(FundPurchaseLimitRule::getFundCode)
+                .containsExactly("270042", "006479", "021778", "006480");
+        verify(stockSyncRepository).save(any(StockSync.class));
+    }
+
+    @Test
+    void shouldNotSavePartialResultWhenAllRequestsFail() {
         when(stockSyncRepository.findByName(anyString())).thenReturn(null);
         when(gfFundService.getPersonalPurchaseLimit(anyString()))
                 .thenThrow(new IllegalStateException("request failed"));

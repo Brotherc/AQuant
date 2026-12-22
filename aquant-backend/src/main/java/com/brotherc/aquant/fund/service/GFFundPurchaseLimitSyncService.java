@@ -56,8 +56,9 @@ public class GFFundPurchaseLimitSyncService implements FundPurchaseLimitSyncServ
         }
 
         List<FundPurchaseLimitRule> rules = new ArrayList<>();
-        try {
-            for (Map.Entry<String, String> target : TARGET_FUND_CURRENCIES.entrySet()) {
+        int failedCount = 0;
+        for (Map.Entry<String, String> target : TARGET_FUND_CURRENCIES.entrySet()) {
+            try {
                 GFFundPurchaseLimit limit = gfFundService.getPersonalPurchaseLimit(target.getKey());
                 FundPurchaseLimitRule rule = new FundPurchaseLimitRule();
                 rule.setFundCode(limit.getFundCode());
@@ -74,9 +75,15 @@ public class GFFundPurchaseLimitSyncService implements FundPurchaseLimitSyncServ
                 rule.setLimitAmount(maximum != null && maximum.compareTo(BigDecimal.ZERO) > 0 ? maximum : null);
                 rule.setCurrency(target.getValue());
                 rules.add(rule);
+            } catch (Exception e) {
+                failedCount++;
+                log.warn("获取广发基金单只份额官方额度失败，跳过该份额，fundCode={}, reason={}",
+                        target.getKey(), e.getMessage());
             }
-        } catch (Exception e) {
-            log.error("获取广发基金官方额度失败，本次不更新额度和同步水位", e);
+        }
+
+        if (rules.isEmpty()) {
+            log.error("获取广发基金官方额度全部失败，本次不更新额度和同步水位，failedCount={}", failedCount);
             return;
         }
 
@@ -90,7 +97,7 @@ public class GFFundPurchaseLimitSyncService implements FundPurchaseLimitSyncServ
         long timestamp = syncTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli();
         stockSync.setValue(String.valueOf(timestamp));
         stockSyncRepository.save(stockSync);
-        log.info("同步广发基金官方额度完成，targetFundCount={}", rules.size());
+        log.info("同步广发基金官方额度完成，targetFundCount={}, failedCount={}", rules.size(), failedCount);
     }
 
     private static Map<String, String> createTargetFundCurrencies() {

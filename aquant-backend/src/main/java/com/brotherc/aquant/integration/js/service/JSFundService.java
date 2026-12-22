@@ -4,6 +4,7 @@ import com.brotherc.aquant.common.constant.FundPurchaseLimitConstant;
 import com.brotherc.aquant.common.utils.StockUtils;
 import com.brotherc.aquant.integration.js.model.JSFundPurchaseLimit;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import okhttp3.HttpUrl;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -30,6 +31,7 @@ import java.util.regex.Pattern;
 /**
  * 嘉实基金官网当前申购上限表接入服务。
  */
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class JSFundService {
@@ -40,7 +42,7 @@ public class JSFundService {
     );
     private static final Pattern FUND_CODE_PATTERN = Pattern.compile("\\b\\d{6}\\b");
     private static final Pattern AMOUNT_PATTERN = Pattern.compile("([\\d,.]+)\\s*(万|亿)?\\s*(?:元|美元)");
-    private static final Pattern DATE_PATTERN = Pattern.compile("(20\\d{2})/(\\d{1,2})/(\\d{1,2})");
+    private static final Pattern DATE_PATTERN = Pattern.compile("(20\\d{2})[/\\-年](\\d{1,2})[/\\-月](\\d{1,2})");
 
     private final OkHttpClient okHttpClient;
 
@@ -81,10 +83,10 @@ public class JSFundService {
             if (cells.size() >= 6 && cells.get(1).text().contains("嘉实纳斯达克100ETF发起联接")) {
                 String purchaseText = cells.get(2).text();
                 String recurringText = cells.get(4).text();
-                String effectiveDateText = cells.get(5).text();
-                String salesChannel = purchaseText.contains("直销：") || effectiveDateText.contains("直销：")
+                String salesChannel = isDirectChannel(purchaseText, cells)
                         ? FundPurchaseLimitConstant.CHANNEL_DIRECT : FundPurchaseLimitConstant.CHANNEL_ALL;
                 String currency = cells.get(1).text().contains("美元") ? "USD" : "CNY";
+                LocalDate effectiveDate = parseEffectiveDate(cells);
                 Matcher codeMatcher = FUND_CODE_PATTERN.matcher(cells.get(0).text());
                 while (codeMatcher.find()) {
                     String fundCode = codeMatcher.group();
@@ -97,7 +99,7 @@ public class JSFundService {
                         limit.setPurchaseLimitAmount(parseLimitAmount(purchaseText));
                         limit.setRecurringStatus(parseStatus(recurringText));
                         limit.setRecurringLimitAmount(parseLimitAmount(recurringText));
-                        limit.setEffectiveDate(parseEffectiveDate(effectiveDateText));
+                        limit.setEffectiveDate(effectiveDate);
                         result.add(limit);
                     }
                 }
@@ -127,10 +129,40 @@ public class JSFundService {
         return StockUtils.toAmount(matcher.group(1), matcher.group(2));
     }
 
-    private LocalDate parseEffectiveDate(String text) {
+    private boolean isDirectChannel(String purchaseText, Elements cells) {
+        if (purchaseText.contains("直销：")) {
+            return true;
+        }
+        for (int i = 5; i < cells.size(); i++) {
+            if (cells.get(i).text().contains("直销：")) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private LocalDate parseEffectiveDate(Elements cells) {
+        for (int i = 5; i < cells.size(); i++) {
+            LocalDate parsed = tryParseDate(cells.get(i).text());
+            if (parsed != null) {
+                return parsed;
+            }
+        }
+        for (int i = 2; i < Math.min(5, cells.size()); i++) {
+            LocalDate parsed = tryParseDate(cells.get(i).text());
+            if (parsed != null) {
+                return parsed;
+            }
+        }
+        log.warn("嘉实基金额度行未识别到生效日期，忽略生效日期字段，fundName={}, tailCell={}",
+                cells.get(1).text(), cells.get(5).text());
+        return null;
+    }
+
+    private LocalDate tryParseDate(String text) {
         Matcher matcher = DATE_PATTERN.matcher(text);
         if (!matcher.find()) {
-            throw new IllegalStateException("无法识别嘉实基金额度生效日期，value=" + text);
+            return null;
         }
         return LocalDate.of(Integer.parseInt(matcher.group(1)),
                 Integer.parseInt(matcher.group(2)), Integer.parseInt(matcher.group(3)));
