@@ -197,20 +197,18 @@
         </div>
 
         <div class="header-right">
-          <!-- 官方渠道状态胶囊 -->
+          <!-- 官方渠道申购状态标签 -->
           <a-tooltip
             v-if="selectedFund.officialPurchaseStatus"
             :title="selectedFund.officialPurchaseEffectiveDate ? `生效日期：${selectedFund.officialPurchaseEffectiveDate}` : ''"
           >
-            <div class="official-limit-capsule">
-              <span class="capsule-label">{{ selectedFund.officialPurchaseSourceName || '官方直销' }}:</span>
-              <span
-                class="capsule-status"
-                :class="getLimitStatusClass(selectedFund)"
-              >
-                {{ formatOfficialLimit(selectedFund.officialPurchaseStatus, selectedFund.officialPurchaseLimitAmount, 'CNY', 'PURCHASE') }}
-              </span>
-            </div>
+            <a-tag
+              :color="getLimitTagColor(selectedFund.officialPurchaseStatus)"
+              :bordered="false"
+              class="official-limit-tag"
+            >
+              {{ selectedFund.officialPurchaseSourceName || '官方直销' }} · {{ formatOfficialLimit(selectedFund.officialPurchaseStatus, selectedFund.officialPurchaseLimitAmount, 'CNY', 'PURCHASE') }}
+            </a-tag>
           </a-tooltip>
 
           <!-- 加入/管理自选下拉菜单 -->
@@ -496,11 +494,11 @@ const getLimitStatusTextClass = (fund: FundInfoVO) => {
   return 'fund-limit-status--neutral';
 };
 
-const getLimitStatusClass = (fund: FundInfoVO) => {
-  if (fund.officialPurchaseStatus === 'SUSPENDED') return 'limit-badge-danger';
-  if (fund.officialPurchaseStatus === 'LIMITED') return 'limit-badge-warn';
-  if (fund.officialPurchaseStatus === 'OPEN') return 'limit-badge-success';
-  return 'limit-badge-neutral';
+const getLimitTagColor = (status?: FundInfoVO['officialPurchaseStatus']) => {
+  if (status === 'SUSPENDED') return 'red';
+  if (status === 'LIMITED') return 'orange';
+  if (status === 'OPEN') return 'green';
+  return 'default';
 };
 
 const getLimitStatusText = (fund: FundInfoVO) => {
@@ -803,29 +801,6 @@ onUnmounted(() => {
   color: #64748b;
 }
 
-.limit-badge-warn {
-  background: #fffbeb;
-  color: #d97706;
-  border: 1px solid #fef3c7;
-}
-
-.limit-badge-danger {
-  background: #fef2f2;
-  color: #ef4444;
-  border: 1px solid #fee2e2;
-}
-
-.limit-badge-success {
-  background: #f0fdf4;
-  color: #16a34a;
-  border: 1px solid #dcfce7;
-}
-
-.limit-badge-neutral {
-  background: #f1f5f9;
-  color: #64748b;
-}
-
 /* 顶部 Header 微调 */
 .stock-main-header {
   padding-bottom: 14px;
@@ -859,23 +834,12 @@ onUnmounted(() => {
   gap: 10px;
 }
 
-.official-limit-capsule {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 20px;
-  padding: 4px 12px;
-  font-size: 12px;
-}
-
-.capsule-label {
-  color: #64748b;
-}
-
-.capsule-status {
-  font-weight: 700;
+.official-limit-tag {
+  margin: 0;
+  padding: 3px 10px;
+  font-family: var(--font-family-num);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
 }
 
 /* 下部区域：图表 + Tab + 档案看板 */
