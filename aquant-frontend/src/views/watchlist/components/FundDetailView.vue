@@ -45,9 +45,9 @@
       <div class="info-sidebar">
         <div class="sidebar-section">
           <div class="section-title">
-            最新持仓明细
-            <span v-if="holdingList.length > 0" class="holding-sub">
-              ({{ holdingList[0]?.reportYear }}年第{{ holdingList[0]?.reportQuarter }}季度)
+            重仓股票
+            <span v-if="holdingList[0]?.reportYear && holdingList[0]?.reportQuarter" class="holding-sub">
+              ({{ holdingList[0].reportYear }}Q{{ holdingList[0].reportQuarter }})
             </span>
           </div>
           <a-table
@@ -89,7 +89,6 @@ const holdingList = ref<StockFundPortfolioHoldingVO[]>([]);
 const holdingLoading = ref(false);
 
 const holdingColumns = [
-  { title: '序号', dataIndex: 'seqNo', width: 55, align: 'center' },
   { title: '股票', dataIndex: 'stockName', key: 'stock', width: 130 },
   { 
     title: '占净值(%)', 

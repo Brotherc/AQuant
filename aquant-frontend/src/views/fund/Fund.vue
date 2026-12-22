@@ -281,7 +281,7 @@
                 </div>
               </a-tab-pane>
 
-              <a-tab-pane key="holdings" tab="最新重仓持仓明细">
+              <a-tab-pane key="holdings" :tab="holdingTabTitle">
                 <div class="tab-table-container table-flex-fill">
                   <a-table
                     :columns="holdingColumns"
@@ -333,7 +333,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, watch, onMounted, onUnmounted } from 'vue';
+import { ref, reactive, computed, watch, onMounted, onUnmounted } from 'vue';
 import {
   getFundPage,
   getFundPurchaseLimits,
@@ -433,6 +433,13 @@ const purchaseLimitList = ref<StockFundPurchaseLimitVO[]>([]);
 const purchaseLimitLoading = ref(false);
 const holdingList = ref<StockFundPortfolioHoldingVO[]>([]);
 const holdingLoading = ref(false);
+const holdingTabTitle = computed(() => {
+  const first = holdingList.value[0];
+  if (first?.reportYear && first?.reportQuarter) {
+    return `重仓股票 (${first.reportYear}Q${first.reportQuarter})`;
+  }
+  return '重仓股票';
+});
 
 const purchaseLimitRowKey = (record: StockFundPurchaseLimitVO, index?: number) =>
   `${record.source}-${record.salesChannel}-${record.businessType}-${index}`;
