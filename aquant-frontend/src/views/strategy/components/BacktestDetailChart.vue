@@ -188,11 +188,26 @@ const renderChart = () => {
       },
     ],
     series: [
-      { name: '收盘价', type: 'line', xAxisIndex: 0, yAxisIndex: 0, data: detail.value.closePrices, symbol: 'none', itemStyle: { color: '#3B82F6' }, lineStyle: { width: 1.8, color: '#3B82F6' } },
+      { name: '收盘价', type: 'line', xAxisIndex: 0, yAxisIndex: 0, data: detail.value.closePrices, symbol: 'none', itemStyle: { color: '#0F172A' }, lineStyle: { width: 1.8, color: '#0F172A' } },
       { ...scatterBase, name: '买入点', xAxisIndex: 0, yAxisIndex: 0, symbol: 'triangle', itemStyle: { color: '#EF4444' }, label: { ...scatterBase.label, position: 'top', color: '#EF4444' }, data: signalData('BUY', 'price') },
       { ...scatterBase, name: '卖出点', xAxisIndex: 0, yAxisIndex: 0, symbol: 'triangle', symbolRotate: 180, itemStyle: { color: '#10B981' }, label: { ...scatterBase.label, position: 'bottom', color: '#10B981' }, data: signalData('SELL', 'price') },
       ...indicatorSeries,
-      { name: '资金曲线', type: 'line', xAxisIndex: 2, yAxisIndex: 2, data: detail.value.capitalValues.map(value => value / 10000), symbol: 'none', itemStyle: { color: '#3B82F6' }, lineStyle: { width: 1.8, color: '#3B82F6' }, areaStyle: { color: 'rgba(59, 130, 246, 0.10)' } },
+      {
+        name: '资金曲线',
+        type: 'line',
+        xAxisIndex: 2,
+        yAxisIndex: 2,
+        data: detail.value.capitalValues.map(value => value / 10000),
+        symbol: 'none',
+        itemStyle: { color: '#0F172A' },
+        lineStyle: { width: 1.8, color: '#0F172A' },
+        areaStyle: {
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+            { offset: 0, color: 'rgba(15, 23, 42, 0.12)' },
+            { offset: 1, color: 'rgba(15, 23, 42, 0.01)' },
+          ]),
+        },
+      },
       { name: '初始资金', type: 'line', xAxisIndex: 2, yAxisIndex: 2, data: dates.map(() => detail.value!.initialCapital / 10000), symbol: 'none', itemStyle: { color: '#94a3b8' }, lineStyle: { width: 1, color: '#94a3b8', type: 'dashed' } },
       { ...scatterBase, name: '资金买点', xAxisIndex: 2, yAxisIndex: 2, symbol: 'triangle', itemStyle: { color: '#EF4444' }, label: { show: false }, data: signalData('BUY', 'capital', 10000) },
       { ...scatterBase, name: '资金卖点', xAxisIndex: 2, yAxisIndex: 2, symbol: 'triangle', symbolRotate: 180, itemStyle: { color: '#10B981' }, label: { show: false }, data: signalData('SELL', 'capital', 10000) },

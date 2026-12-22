@@ -1040,8 +1040,8 @@ const renderMinuteChart = (vo: StockMinuteRealtimeVO) => {
         type: 'line',
         data: prices,
         showSymbol: false,
-        lineStyle: { width: 1.5, color: '#1890ff' },
-        itemStyle: { color: '#1890ff' },
+        lineStyle: { width: 1.5, color: '#3B82F6' },
+        itemStyle: { color: '#3B82F6' },
         markLine: {
           symbol: 'none',
           silent: true,
@@ -1055,8 +1055,8 @@ const renderMinuteChart = (vo: StockMinuteRealtimeVO) => {
         type: 'line',
         data: avgPrices,
         showSymbol: false,
-        lineStyle: { width: 1, color: '#e8b004' },
-        itemStyle: { color: '#e8b004' }
+        lineStyle: { width: 1, color: '#F59E0B' },
+        itemStyle: { color: '#F59E0B' }
       },
       {
         name: '成交量',
@@ -1082,7 +1082,7 @@ const renderMinuteChart = (vo: StockMinuteRealtimeVO) => {
         yAxisIndex: 2,
         data: showMacd ? macd.dif : [],
         showSymbol: false,
-        lineStyle: { width: 1, color: '#e8b004' }
+        lineStyle: { width: 1, color: '#F59E0B' }
       },
       {
         name: 'DEA',
@@ -1091,7 +1091,7 @@ const renderMinuteChart = (vo: StockMinuteRealtimeVO) => {
         yAxisIndex: 2,
         data: showMacd ? macd.dea : [],
         showSymbol: false,
-        lineStyle: { width: 1, color: '#1890ff' }
+        lineStyle: { width: 1, color: '#3B82F6' }
       },
       {
         name: 'K',
@@ -1100,7 +1100,7 @@ const renderMinuteChart = (vo: StockMinuteRealtimeVO) => {
         yAxisIndex: 3,
         data: showKdj ? kdj.k : [],
         showSymbol: false,
-        lineStyle: { width: 1, color: '#e8b004' }
+        lineStyle: { width: 1, color: '#F59E0B' }
       },
       {
         name: 'D',
@@ -1109,7 +1109,7 @@ const renderMinuteChart = (vo: StockMinuteRealtimeVO) => {
         yAxisIndex: 3,
         data: showKdj ? kdj.d : [],
         showSymbol: false,
-        lineStyle: { width: 1, color: '#1890ff' }
+        lineStyle: { width: 1, color: '#3B82F6' }
       },
       {
         name: 'J',
@@ -1425,7 +1425,7 @@ const renderFiveDayIntraday = () => {
 
         let res = `<div style="font-weight:bold;margin-bottom:8px;font-size:13px;color:${chartTooltipTheme.primaryTextColor};">${t.substring(5, 16)}</div>`;
         res += `<div style="display:flex;justify-content:space-between;gap:20px;margin-bottom:4px;color:${chartTooltipTheme.secondaryTextColor};"><span>价格:</span> <span style="color:${chartTooltipTheme.primaryTextColor};font-weight:600;">${price}</span></div>`;
-        res += `<div style="display:flex;justify-content:space-between;gap:20px;margin-bottom:4px;color:${chartTooltipTheme.secondaryTextColor};"><span>均价:</span> <span style="color:#e8b004;font-weight:500;">${avg ?? '-'}</span></div>`;
+        res += `<div style="display:flex;justify-content:space-between;gap:20px;margin-bottom:4px;color:${chartTooltipTheme.secondaryTextColor};"><span>均价:</span> <span style="color:#F59E0B;font-weight:500;">${avg ?? '-'}</span></div>`;
         res += `<div style="display:flex;justify-content:space-between;gap:20px;margin-bottom:4px;color:${chartTooltipTheme.secondaryTextColor};"><span>成交量(股):</span> <span style="font-weight:500;color:${chartTooltipTheme.primaryTextColor};">${vol ?? '-'}</span></div>`;
         if (pct != null) {
           res += `<div style="display:flex;justify-content:space-between;gap:20px;color:${chartTooltipTheme.secondaryTextColor};"><span>涨跌幅:</span> <span style="color:${pctColor};font-weight:600;">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</span></div>`;
@@ -1553,8 +1553,8 @@ const renderFiveDayIntraday = () => {
         type: 'line',
         data: prices,
         showSymbol: false,
-        lineStyle: { width: 1.5, color: '#1890ff' },
-        itemStyle: { color: '#1890ff' },
+        lineStyle: { width: 1.5, color: '#3B82F6' },
+        itemStyle: { color: '#3B82F6' },
         markLine: {
           symbol: 'none',
           silent: true,
@@ -1568,8 +1568,8 @@ const renderFiveDayIntraday = () => {
         type: 'line',
         data: avgPrices,
         showSymbol: false,
-        lineStyle: { width: 1, color: '#e8b004' },
-        itemStyle: { color: '#e8b004' }
+        lineStyle: { width: 1, color: '#F59E0B' },
+        itemStyle: { color: '#F59E0B' }
       },
       {
         name: '成交量',
@@ -1595,7 +1595,7 @@ const renderFiveDayIntraday = () => {
         yAxisIndex: 2,
         data: showMacd ? macd.dif : [],
         showSymbol: false,
-        lineStyle: { width: 1, color: '#e8b004' }
+        lineStyle: { width: 1, color: '#F59E0B' }
       },
       {
         name: 'DEA',
@@ -1604,7 +1604,7 @@ const renderFiveDayIntraday = () => {
         yAxisIndex: 2,
         data: showMacd ? macd.dea : [],
         showSymbol: false,
-        lineStyle: { width: 1, color: '#1890ff' }
+        lineStyle: { width: 1, color: '#3B82F6' }
       },
       {
         name: 'K',
@@ -1613,7 +1613,7 @@ const renderFiveDayIntraday = () => {
         yAxisIndex: 3,
         data: showKdj ? kdj.k : [],
         showSymbol: false,
-        lineStyle: { width: 1, color: '#e8b004' }
+        lineStyle: { width: 1, color: '#F59E0B' }
       },
       {
         name: 'D',
@@ -1622,7 +1622,7 @@ const renderFiveDayIntraday = () => {
         yAxisIndex: 3,
         data: showKdj ? kdj.d : [],
         showSymbol: false,
-        lineStyle: { width: 1, color: '#1890ff' }
+        lineStyle: { width: 1, color: '#3B82F6' }
       },
       {
         name: 'J',
@@ -2275,8 +2275,8 @@ const renderChart = (data: StockQuoteHistory[]) => {
         data: ma5,
         smooth: true,
         showSymbol: false,
-        lineStyle: { width: 1, color: '#e8b004' },
-        itemStyle: { color: '#e8b004' }
+        lineStyle: { width: 1, color: '#F59E0B' },
+        itemStyle: { color: '#F59E0B' }
       },
       {
         name: 'MA10',
@@ -2293,8 +2293,8 @@ const renderChart = (data: StockQuoteHistory[]) => {
         data: ma20,
         smooth: true,
         showSymbol: false,
-        lineStyle: { width: 1, color: '#1890ff' },
-        itemStyle: { color: '#1890ff' }
+        lineStyle: { width: 1, color: '#3B82F6' },
+        itemStyle: { color: '#3B82F6' }
       },
       {
         name: 'MA60',
@@ -2343,7 +2343,7 @@ const renderChart = (data: StockQuoteHistory[]) => {
         yAxisIndex: 4,
         data: indicatorVisibility.boll ? bollMiddle : [],
         showSymbol: false,
-        lineStyle: { width: 1, color: '#e8b004' }
+        lineStyle: { width: 1, color: '#F59E0B' }
       },
       {
         name: 'BOLL下轨',
@@ -2352,7 +2352,7 @@ const renderChart = (data: StockQuoteHistory[]) => {
         yAxisIndex: 4,
         data: indicatorVisibility.boll ? bollLower : [],
         showSymbol: false,
-        lineStyle: { width: 1, color: '#1890ff' }
+        lineStyle: { width: 1, color: '#3B82F6' }
       },
       {
         name: '成交量',
@@ -2386,7 +2386,7 @@ const renderChart = (data: StockQuoteHistory[]) => {
         yAxisIndex: 2,
         data: indicatorVisibility.macd ? dif : [],
         showSymbol: false,
-        lineStyle: { width: 1, color: '#e8b004' }
+        lineStyle: { width: 1, color: '#F59E0B' }
       },
       {
         name: 'DEA',
@@ -2395,7 +2395,7 @@ const renderChart = (data: StockQuoteHistory[]) => {
         yAxisIndex: 2,
         data: indicatorVisibility.macd ? dea : [],
         showSymbol: false,
-        lineStyle: { width: 1, color: '#1890ff' }
+        lineStyle: { width: 1, color: '#3B82F6' }
       },
       {
         name: 'K',
@@ -2404,7 +2404,7 @@ const renderChart = (data: StockQuoteHistory[]) => {
         yAxisIndex: 3,
         data: indicatorVisibility.kdj ? k : [],
         showSymbol: false,
-        lineStyle: { width: 1, color: '#e8b004' }
+        lineStyle: { width: 1, color: '#F59E0B' }
       },
       {
         name: 'D',
@@ -2413,7 +2413,7 @@ const renderChart = (data: StockQuoteHistory[]) => {
         yAxisIndex: 3,
         data: indicatorVisibility.kdj ? d : [],
         showSymbol: false,
-        lineStyle: { width: 1, color: '#1890ff' }
+        lineStyle: { width: 1, color: '#3B82F6' }
       },
       {
         name: 'J',
@@ -2954,7 +2954,7 @@ onUnmounted(() => {
 }
 
 .qs-avg {
-  color: #e8b004;
+  color: #F59E0B;
 }
 
 .ob-quote-time {

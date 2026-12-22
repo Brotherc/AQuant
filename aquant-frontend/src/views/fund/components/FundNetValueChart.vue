@@ -178,12 +178,13 @@ const renderChart = (allData: StockFundNetValue[]) => {
       data: values,
       smooth: true,
       showSymbol: false,
-      lineStyle: { width: 2, color: '#3B82F6' },
-      itemStyle: { color: '#3B82F6' },
+      lineStyle: { width: 2, color: '#0F172A' },
+      itemStyle: { color: '#0F172A' },
+      z: 3,
       areaStyle: {
         color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-          { offset: 0, color: 'rgba(59, 130, 246, 0.25)' },
-          { offset: 1, color: 'rgba(59, 130, 246, 0.01)' }
+          { offset: 0, color: 'rgba(15, 23, 42, 0.08)' },
+          { offset: 1, color: 'rgba(15, 23, 42, 0.005)' }
         ])
       }
     }

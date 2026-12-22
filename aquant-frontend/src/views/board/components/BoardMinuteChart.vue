@@ -305,7 +305,7 @@ const renderChart = (trends: StockBoardTrendsVO) => {
         let html = `<div style="min-width:150px;">`;
         html += `<div style="font-weight:bold;margin-bottom:6px;font-size:12px;color:${chartTooltipTheme.primaryTextColor};">${point.time}</div>`;
         html += `<div style="display:flex;justify-content:space-between;gap:15px;margin-bottom:2px;"><span style="color:${chartTooltipTheme.secondaryTextColor};">价格:</span><span style="color:${priceColor};font-weight:bold;">${point.price ?? '-'}</span></div>`;
-        html += `<div style="display:flex;justify-content:space-between;gap:15px;margin-bottom:2px;"><span style="color:${chartTooltipTheme.secondaryTextColor};">均价:</span><span style="color:#e8b004;font-weight:500;">${point.avgPrice ?? '-'}</span></div>`;
+        html += `<div style="display:flex;justify-content:space-between;gap:15px;margin-bottom:2px;"><span style="color:${chartTooltipTheme.secondaryTextColor};">均价:</span><span style="color:#F59E0B;font-weight:500;">${point.avgPrice ?? '-'}</span></div>`;
         if (changePercent != null) {
           html += `<div style="display:flex;justify-content:space-between;gap:15px;margin-bottom:2px;"><span style="color:${chartTooltipTheme.secondaryTextColor};">涨跌幅:</span><span style="color:${priceColor};font-weight:500;">${changePercent >= 0 ? '+' : ''}${changePercent.toFixed(2)}%</span></div>`;
         }
@@ -462,8 +462,8 @@ const renderChart = (trends: StockBoardTrendsVO) => {
         type: 'line',
         data: avgPrices,
         showSymbol: false,
-        lineStyle: { width: 1.2, color: '#e8b004' },
-        itemStyle: { color: '#e8b004' },
+        lineStyle: { width: 1.2, color: '#F59E0B' },
+        itemStyle: { color: '#F59E0B' },
         markLine: {
           symbol: 'none',
           silent: true,
